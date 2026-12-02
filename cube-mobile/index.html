@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e131b" />
+    <meta name="description" content="2×2・3×3・4×4対応の3Dルービックキューブ攻略スマホアプリ。片手操作でスワイプ回転＆最短解法ガイド再生。" />
+    <title>キューブ攻略 — 3Dルービックキューブ</title>
+    <script type="module" crossorigin src="./assets/index-DWRQVL4i.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQKVoXUC.css">
+  </head>
+  <body>
+    <div id="app" class="mobile-shell">
+      <!-- トップバー: サイズ切替 & クイックアイコン -->
+      <header class="top-bar">
+        <div class="size-segment" role="tablist" aria-label="キューブサイズ選択">
+          <button type="button" class="size-btn" data-size="2" role="tab" aria-selected="false">2×2</button>
+          <button type="button" class="size-btn active" data-size="3" role="tab" aria-selected="true">3×3</button>
+          <button type="button" class="size-btn" data-size="4" role="tab" aria-selected="false">4×4</button>
+        </div>
+
+        <div class="top-actions">
+          <button id="reset-view-btn" type="button" class="icon-btn" title="視点を標準位置に戻す" aria-label="視点リセット">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          </button>
+          <button id="sound-toggle-btn" type="button" class="icon-btn active" title="効果音 ON/OFF" aria-label="効果音切替">
+            <svg id="sound-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="sound-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- トースト通知 -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- メイン 3D ステージ -->
+      <main class="stage-area">
+        <h1 class="sr-only">3Dルービックキューブ攻略アプリ</h1>
+        <div id="canvas-container" class="canvas-container"></div>
+
+        <!-- 解法ガイド中のフローティング次手表示 -->
+        <div id="guide-hud" class="guide-hud" style="display: none;">
+          <div class="guide-hud-row">
+            <span id="hud-phase-label" class="hud-phase">最短解法</span>
+            <span id="hud-step-counter" class="hud-counter">0 / 0</span>
+          </div>
+          <div class="guide-hud-move">
+            <span id="hud-next-notation" class="hud-notation">R</span>
+            <span id="hud-next-desc" class="hud-desc">右面を時計回りに90°</span>
+          </div>
+        </div>
+
+        <!-- フリー操作時の控えめなヒント -->
+        <div id="stage-hint" class="stage-hint">
+          <span>面をスワイプで回転</span>
+          <span class="hint-dot">·</span>
+          <span>背景ドラッグで視点変更</span>
+        </div>
+
+        <!-- 解析中オーバーレイ -->
+        <div id="solving-overlay" class="solving-overlay" style="display: none;">
+          <div class="solving-card">
+            <div class="spinner"></div>
+            <div class="solving-text">
+              <strong id="solving-title">最短手順を解析中...</strong>
+              <span id="solving-sub">しばらくお待ちください</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 下部ボトムドック（親指操作ゾーン） -->
+      <section class="bottom-dock" aria-label="操作パネル">
+        <!-- ① 通常（フリー操作）パネル -->
+        <div id="free-dock" class="dock-panel">
+          <!-- オプション行（スクランブル手数 & 3×3解法モード） -->
+          <div class="option-strip">
+            <div class="option-group">
+              <span class="option-label">崩し</span>
+              <div class="chip-group" role="group" aria-label="スクランブル手数">
+                <button type="button" class="chip-btn" data-scramble="15">15</button>
+                <button type="button" class="chip-btn active" data-scramble="25">25</button>
+                <button type="button" class="chip-btn" data-scramble="40">40</button>
+              </div>
+            </div>
+
+            <div id="method-3x3-group" class="option-group">
+              <span class="option-label">解法</span>
+              <div class="chip-group" role="group" aria-label="3×3解法方式">
+                <button type="button" class="chip-btn active" data-method="optimal">最短</button>
+                <button type="button" class="chip-btn" data-method="cfop">CFOP</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- メインボタン -->
+          <button id="solve-btn" type="button" class="primary-btn">
+            <span class="btn-icon">▶</span>
+            <span>解法ガイドを開始</span>
+          </button>
+
+          <!-- サブアクション行 -->
+          <div class="secondary-row">
+            <button id="scramble-btn" type="button" class="secondary-btn scramble-btn">
+              <span>🎲 ランダムに崩す</span>
+            </button>
+            <button id="reset-btn" type="button" class="secondary-btn">
+              <span>↺ 揃った状態へ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ② 解法ガイド再生パネル -->
+        <div id="guide-dock" class="dock-panel" style="display: none;">
+          <!-- 手順リボン（横スクロール） -->
+          <div id="moves-ribbon" class="moves-ribbon" aria-label="解法手順一覧"></div>
+
+          <!-- 進捗バー -->
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <!-- 再生コントロール（親指サイズ） -->
+          <div class="playback-row">
+            <button id="guide-restart-btn" type="button" class="ctrl-btn" title="最初の位置に戻す" aria-label="最初へ">↺</button>
+            <button id="guide-prev-btn" type="button" class="ctrl-btn" title="1手戻す" aria-label="1手戻す">◀</button>
+            <button id="guide-play-btn" type="button" class="ctrl-btn play-main" title="自動再生 / 一時停止" aria-label="自動再生">▶ 自動再生</button>
+            <button id="guide-next-btn" type="button" class="ctrl-btn step-forward" title="1手進む" aria-label="1手進む">▶</button>
+          </div>
+
+          <!-- 速度 & ガイド終了 -->
+          <div class="guide-footer-row">
+            <div class="chip-group speed-group" role="group" aria-label="再生速度">
+              <button type="button" class="chip-btn speed-btn" data-speed="0.5">0.5x</button>
+              <button type="button" class="chip-btn speed-btn active" data-speed="1">1x</button>
+              <button type="button" class="chip-btn speed-btn" data-speed="2">2x</button>
+              <button type="button" class="chip-btn speed-btn" data-speed="4">4x</button>
+            </div>
+            <button id="guide-exit-btn" type="button" class="exit-guide-btn">✕ ガイド終了</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 完成リザルト ボトムシート -->
+      <div id="complete-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card">
+          <div class="sheet-handle"></div>
+          <div class="sheet-badge">6面完成</div>
+          <h2 class="sheet-title">クリア達成！</h2>
+          <div class="sheet-stats">
+            <div class="stat-box">
+              <span class="stat-label">総手数</span>
+              <strong id="stat-moves" class="stat-val">0 手</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">サイズ</span>
+              <strong id="stat-size" class="stat-val">3×3</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">所要時間</span>
+              <strong id="stat-time" class="stat-val">0.0 秒</strong>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <button id="sheet-scramble-btn" type="button" class="primary-btn">🎲 もう一度崩して遊ぶ</button>
+            <button id="sheet-close-btn" type="button" class="secondary-btn">閉じる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
