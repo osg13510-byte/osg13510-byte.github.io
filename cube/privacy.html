@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プライバシーポリシー — 3Dキューブ攻略</title>
+  <meta name="description" content="3Dキューブ攻略（com.osg1.cubesolver）のプライバシーポリシー。本アプリは完全オフラインで動作し、個人情報を一切収集しません。" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .policy-main {
+      padding: 48px 0 72px;
+    }
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      max-width: 780px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .policy-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .policy-date {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      margin: 0 0 28px;
+    }
+    .policy-card h2 {
+      margin: 28px 0 10px;
+      font-size: 1.12rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .policy-card p, .policy-card li {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+    .policy-card ul {
+      padding-left: 20px;
+    }
+    .policy-en {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 2px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .policy-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+        </span>
+        <span>3Dキューブ攻略</span>
+      </a>
+      <nav class="header-nav">
+        <a href="./">アプリ紹介へ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="policy-main">
+    <div class="container">
+      <article class="policy-card">
+        <h1>プライバシーポリシー</h1>
+        <p class="policy-date">最終更新日：2026年12月3日 / 対象アプリ：3Dキューブ攻略（com.osg1.cubesolver）</p>
+
+        <h2>1. 個人情報の収集について</h2>
+        <p>
+          「3Dキューブ攻略」（以下「本アプリ」）は、ユーザーの個人情報、端末識別子、位置情報、利用履歴などのデータを一切収集・保存・送信しません。
+        </p>
+
+        <h2>2. オフライン動作とローカル保存</h2>
+        <p>
+          本アプリの3D描画および2×2・3×3・4×4の解法計算はすべて端末内で完結します。
+          4×4最短ソルバーの高速化のために生成される解析用テーブルファイル（<code>twophase.data</code> / <code>threephase.data</code>）のみを端末内のアプリ専用領域に保存しますが、これらは計算用キャッシュであり、個人情報を含まず外部へ送信されることもありません。
+        </p>
+
+        <h2>3. 広告・アナリティクス・第三者提供</h2>
+        <ul>
+          <li>本アプリには広告SDKおよびアクセス解析SDKは組み込まれていません。</li>
+          <li>ユーザーのデータを第三者に提供・共有することはありません。</li>
+        </ul>
+
+        <h2>4. オープンソースライセンス</h2>
+        <p>
+          本アプリは以下のオープンソースソフトウェア（MIT License）を使用しています。
+        </p>
+        <ul>
+          <li>TPR-4x4x4-Solver / min2phase — Copyright (c) 2023 Chen Shuang (MIT License)</li>
+          <li>Three.js — MIT License</li>
+          <li>Capacitor — MIT License</li>
+        </ul>
+
+        <h2>5. プライバシーポリシーの変更</h2>
+        <p>
+          本ポリシーの内容は必要に応じて改定される場合があります。重要な変更がある場合は本ページにてお知らせします。
+        </p>
+
+        <div class="policy-en">
+          <h1>Privacy Policy (English)</h1>
+          <p class="policy-date">Last Updated: December 3, 2026 / App: 3D Cube Solver (com.osg1.cubesolver)</p>
+
+          <h2>1. Data Collection</h2>
+          <p>
+            <strong>3D Cube Solver</strong> does not collect, store, or transmit any personal data, device identifiers, location data, or usage analytics.
+          </p>
+
+          <h2>2. Offline Processing &amp; Local Cache</h2>
+          <p>
+            All 3D rendering and 2×2 / 3×3 / 4×4 puzzle solving calculations run completely offline on your device.
+            The app stores only local solver lookup tables (<code>twophase.data</code> and <code>threephase.data</code>) inside the app's private storage to speed up 4×4 solving. These files contain no personal information and never leave your device.
+          </p>
+
+          <h2>3. Advertising &amp; Third-Party Sharing</h2>
+          <p>
+            The app contains no ads, no third-party tracking SDKs, and shares no user data with third parties.
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
