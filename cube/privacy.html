@@ -72,26 +72,32 @@
     <div class="container">
       <article class="policy-card">
         <h1>プライバシーポリシー</h1>
-        <p class="policy-date">最終更新日：2026年12月3日 / 対象アプリ：3Dキューブ攻略（com.osg1.cubesolver）</p>
+        <p class="policy-date">最終更新日：2026年12月4日 / 対象アプリ：3Dキューブ攻略（com.osg1.cubesolver）</p>
 
         <h2>1. 個人情報の収集について</h2>
         <p>
           「3Dキューブ攻略」（以下「本アプリ」）は、ユーザーの個人情報、端末識別子、位置情報、利用履歴などのデータを一切収集・保存・送信しません。
         </p>
 
-        <h2>2. オフライン動作とローカル保存</h2>
+        <h2>2. カメラ権限（CAMERA）の利用目的</h2>
+        <p>
+          本アプリのカメラ読み取り機能は、手元にある立体キューブの各面の色をリアルタイムで判定して3Dモデルへ反映するためにのみカメラ映像を使用します。
+          映像や静止画を端末のストレージに保存したり、外部サーバーへ送信・共有することは一切ありません。カメラ権限はいつでも端末の設定から取り消すことができ、カメラを使わずに画面上の展開図から手動で色を入力することも可能です。
+        </p>
+
+        <h2>3. オフライン動作とローカル保存</h2>
         <p>
           本アプリの3D描画および2×2・3×3・4×4の解法計算はすべて端末内で完結します。
           4×4最短ソルバーの高速化のために生成される解析用テーブルファイル（<code>twophase.data</code> / <code>threephase.data</code>）のみを端末内のアプリ専用領域に保存しますが、これらは計算用キャッシュであり、個人情報を含まず外部へ送信されることもありません。
         </p>
 
-        <h2>3. 広告・アナリティクス・第三者提供</h2>
+        <h2>4. 広告・アナリティクス・第三者提供</h2>
         <ul>
           <li>本アプリには広告SDKおよびアクセス解析SDKは組み込まれていません。</li>
           <li>ユーザーのデータを第三者に提供・共有することはありません。</li>
         </ul>
 
-        <h2>4. オープンソースライセンス</h2>
+        <h2>5. オープンソースライセンス</h2>
         <p>
           本アプリは以下のオープンソースソフトウェア（MIT License）を使用しています。
         </p>
@@ -101,27 +107,33 @@
           <li>Capacitor — MIT License</li>
         </ul>
 
-        <h2>5. プライバシーポリシーの変更</h2>
+        <h2>6. プライバシーポリシーの変更</h2>
         <p>
           本ポリシーの内容は必要に応じて改定される場合があります。重要な変更がある場合は本ページにてお知らせします。
         </p>
 
         <div class="policy-en">
           <h1>Privacy Policy (English)</h1>
-          <p class="policy-date">Last Updated: December 3, 2026 / App: 3D Cube Solver (com.osg1.cubesolver)</p>
+          <p class="policy-date">Last Updated: December 4, 2026 / App: 3D Cube Solver (com.osg1.cubesolver)</p>
 
           <h2>1. Data Collection</h2>
           <p>
             <strong>3D Cube Solver</strong> does not collect, store, or transmit any personal data, device identifiers, location data, or usage analytics.
           </p>
 
-          <h2>2. Offline Processing &amp; Local Cache</h2>
+          <h2>2. Camera Permission Usage</h2>
+          <p>
+            The camera permission (<code>CAMERA</code>) is used solely to sample puzzle sticker colors in real time on your device so you can scan a physical cube into the 3D solver.
+            No photos or video frames are saved to storage or transmitted off your device. Camera access is optional—you can also input colors manually at any time.
+          </p>
+
+          <h2>3. Offline Processing &amp; Local Cache</h2>
           <p>
             All 3D rendering and 2×2 / 3×3 / 4×4 puzzle solving calculations run completely offline on your device.
             The app stores only local solver lookup tables (<code>twophase.data</code> and <code>threephase.data</code>) inside the app's private storage to speed up 4×4 solving. These files contain no personal information and never leave your device.
           </p>
 
-          <h2>3. Advertising &amp; Third-Party Sharing</h2>
+          <h2>4. Advertising &amp; Third-Party Sharing</h2>
           <p>
             The app contains no ads, no third-party tracking SDKs, and shares no user data with third parties.
           </p>
