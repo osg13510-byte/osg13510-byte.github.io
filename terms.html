@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>利用規約 (Terms of Service) — Drive Size Pro</title>
     <meta name="description" content="ブラウザ拡張機能 Drive Size Pro の利用規約（Terms of Service）です。">
+    <link rel="canonical" href="https://os-g1.com/terms.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="icon32.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,25 +16,25 @@
     <!-- ナビゲーション -->
     <nav id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">
+            <a href="/" class="nav-logo">
                 <img src="icon48.png" alt="Drive Size Pro" class="nav-icon">
                 <span>Drive Size Pro</span>
             </a>
             <div class="nav-links">
-                <a href="index.html">ホーム (Home)</a>
+                <a href="/">ホーム (Home)</a>
                 <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
                 <a href="terms.html">利用規約 (Terms)</a>
-                <a href="https://chromewebstore.google.com/detail/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" class="nav-cta">Chrome Web Store</a>
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta">Chrome Web Store</a>
             </div>
             <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="メニュー">
                 <span></span><span></span><span></span>
             </button>
         </div>
         <div id="mobile-nav" class="mobile-nav">
-            <a href="index.html">ホーム (Home)</a>
+            <a href="/">ホーム (Home)</a>
             <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
             <a href="terms.html">利用規約 (Terms)</a>
-            <a href="https://chromewebstore.google.com/detail/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" class="nav-cta">Chrome Web Store</a>
+            <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta">Chrome Web Store</a>
         </div>
     </nav>
 
@@ -46,7 +47,7 @@
                     <h1>利用規約 / Terms of Service</h1>
                     <p class="legal-meta">
                         対象アプリ（Application）: <strong>Drive Size Pro</strong><br>
-                        最終更新日（Last Updated）: 2026年11月15日 / November 15, 2026
+                        最終更新日（Last Updated）: 2026年12月5日 / December 5, 2026
                     </p>
                 </header>
 
@@ -63,10 +64,10 @@
                 <section class="legal-section">
                     <h2>2. サービスの内容と提供形態 / Description of Service</h2>
                     <p>
-                        本サービスは、Google Drive API の読み取り専用メタデータ権限等を用いてフォルダ容量の算出・可視化を行う無料のブラウザ拡張機能です。ユーザーのファイル本体を変更・削除する機能は提供しておりません。
+                        本サービスは、ユーザー自身の Google アカウント内スキャナーおよびローカルブラウザ処理を用いて、Google Drive のフォルダ容量・ファイル内訳・重複候補・共有状態を算出・可視化する無料のブラウザ拡張機能です。加えて、ユーザーの明示的な対象選択および確認操作に基づき、Google Drive のゴミ箱への移動、0B ショートカットの作成、過去リビジョン履歴の削除を行う整理補助機能を提供します。ゴミ箱へ移動されたファイルは Google Drive の仕様上 30 日間復元可能ですが、過去リビジョンの削除等を含め、整理対象の確認はユーザー自身の責任で行うものとします。
                     </p>
                     <div class="legal-en">
-                        <strong>English:</strong> The Service is provided free of charge as a read-only storage analysis tool for Google Drive. It does not modify or delete user files.
+                        <strong>English:</strong> The Service calculates and visualizes Google Drive folder sizes, duplicates, and sharing status using your own private scanner and local browser storage. Based on your explicit item selection and confirmation, it also assists with moving items to Trash, creating 0-byte Google Drive shortcuts, and deleting historical binary file revisions. While trashed files remain restorable in Google Drive Trash for 30 days, you are solely responsible for verifying targets before confirming cleanup operations such as old revision deletion.
                     </div>
                 </section>
 
@@ -74,10 +75,10 @@
                     <h2>3. 禁止事項 / Prohibited Conduct</h2>
                     <ul>
                         <li>本サービスのソースコードの不正な改変、再配布、または悪意ある目的での悪用</li>
-                        <li>Google Drive API や関連インフラに過度の負荷を与える不正利用</li>
+                        <li>Google Drive API や Google Apps Script の関連インフラに過度の負荷を与える不正利用</li>
                     </ul>
                     <div class="legal-en">
-                        <strong>English:</strong> You agree not to misuse the Service, attempt unauthorized modification or redistribution, or abuse Google API rate limits through automated tampering.
+                        <strong>English:</strong> You agree not to misuse the Service, attempt unauthorized modification or redistribution, or abuse Google Drive or Apps Script infrastructure limits through automated tampering.
                     </div>
                 </section>
 
@@ -87,7 +88,7 @@
                         本サービスは「現状有姿（AS IS）」で提供されます。Google Drive 側の仕様変更・UI変更・API 制限等により一時的に正常動作しなくなる場合や、予告なく機能の変更・終了を行う場合があります。本サービスの利用または利用不能から生じた損害について、開発者は法令上の強行規定がある場合を除き責任を負いません。
                     </p>
                     <div class="legal-en">
-                        <strong>English:</strong> The Service is provided "AS IS" without warranties of any kind. Functionality may be affected by changes to Google Drive or Google APIs. To the maximum extent permitted by law, the developer shall not be liable for any indirect or incidental damages arising from use of the Service.
+                        <strong>English:</strong> The Service is provided "AS IS" without warranties of any kind. Functionality may be affected by changes to Google Drive or Google Apps Script. To the maximum extent permitted by law, the developer shall not be liable for any indirect or incidental damages arising from use of the Service.
                     </div>
                 </section>
 
@@ -110,9 +111,9 @@
                     <img src="icon48.png" alt="Drive Size Pro" class="footer-icon">
                     <span>Drive Size Pro</span>
                 </div>
-                <p class="footer-copy">&copy; 2026 Drive Size Pro. All rights reserved. Contact: foodos571@gmail.com</p>
+                <p class="footer-copy">&copy; 2026 Drive Size Pro. All rights reserved. Contact: <a href="mailto:foodos571@gmail.com">foodos571@gmail.com</a></p>
                 <div class="footer-links">
-                    <a href="index.html">ホーム (Home)</a>
+                    <a href="/">ホーム (Home)</a>
                     <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
                     <a href="terms.html">利用規約 (Terms of Service)</a>
                 </div>
