@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#0e131b" />
     <meta name="description" content="2×2〜6×6対応の3D立体キューブ攻略スマホアプリ。片手操作でスワイプ回転＆解法ガイド再生。" />
     <title>3Dキューブ攻略 — 2×2〜6×6 解法アプリ</title>
-    <script type="module" crossorigin src="./assets/index-B6di04iU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C5VyAJNG.css">
+    <script type="module" crossorigin src="./assets/index-xpc65Kfn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWBCGwPC.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -25,6 +25,16 @@
         </div>
 
         <div class="top-actions">
+          <button id="leaderboard-top-btn" type="button" class="icon-btn leaderboard-icon-btn" title="タイムアタック ランキング" aria-label="ランキング">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </button>
           <button id="camera-top-btn" type="button" class="icon-btn" title="カメラで色を読み取る" aria-label="カメラ読取">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -72,6 +82,22 @@
           </div>
         </div>
 
+        <!-- 手動タイムアタック HUD -->
+        <div id="ta-hud" class="ta-hud" style="display: none;">
+          <div class="ta-hud-top">
+            <span id="ta-phase-badge" class="ta-phase-badge inspection">観察中 (15秒)</span>
+            <span id="ta-size-badge" class="ta-size-badge">3×3 WCA</span>
+          </div>
+          <div id="ta-timer-display" class="ta-timer-display">15.0</div>
+          <div class="ta-hud-meta">
+            <span>手数 <strong id="ta-moves-val">0</strong></span>
+            <span class="hint-dot">·</span>
+            <span>TPS <strong id="ta-tps-val">0.0</strong></span>
+            <span class="hint-dot">·</span>
+            <span>自己ベスト <strong id="ta-pb-val">--</strong></span>
+          </div>
+        </div>
+
         <!-- フリー操作時の控えめなヒント -->
         <div id="stage-hint" class="stage-hint">
           <span>面をスワイプで回転</span>
@@ -115,11 +141,17 @@
             </div>
           </div>
 
-          <!-- メインボタン -->
-          <button id="solve-btn" type="button" class="primary-btn">
-            <span class="btn-icon">▶</span>
-            <span>解法ガイドを開始</span>
-          </button>
+          <!-- メインボタン行（解法ガイド & 手動タイムアタック） -->
+          <div class="primary-row">
+            <button id="solve-btn" type="button" class="primary-btn">
+              <span class="btn-icon">▶</span>
+              <span>解法ガイド</span>
+            </button>
+            <button id="time-attack-btn" type="button" class="primary-btn ta-launch-btn">
+              <span class="btn-icon">⏱</span>
+              <span>タイムアタック</span>
+            </button>
+          </div>
 
           <!-- サブアクション行 -->
           <div class="secondary-row">
@@ -164,9 +196,27 @@
             <button id="guide-exit-btn" type="button" class="exit-guide-btn">✕ ガイド終了</button>
           </div>
         </div>
+
+        <!-- ③ 手動タイムアタック操作パネル -->
+        <div id="ta-dock" class="dock-panel" style="display: none;">
+          <div id="ta-instruction" class="ta-instruction">
+            キューブを観察して、最初の1手をスワイプすると計測開始！
+          </div>
+          <div class="ta-action-row">
+            <button id="ta-start-now-btn" type="button" class="primary-btn ta-launch-btn">
+              <span>⚡ 今すぐ計測開始</span>
+            </button>
+            <button id="ta-retry-btn" type="button" class="secondary-btn scramble-btn">
+              <span>🎲 再スクランブル</span>
+            </button>
+            <button id="ta-cancel-btn" type="button" class="secondary-btn ta-cancel-btn">
+              <span>✕ 終了</span>
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- 完成リザルト ボトムシート -->
+      <!-- 完成リザルト ボトムシート（解法ガイド用） -->
       <div id="complete-sheet" class="sheet-backdrop" style="display: none;">
         <div class="sheet-card">
           <div class="sheet-handle"></div>
@@ -190,6 +240,114 @@
             <button id="sheet-scramble-btn" type="button" class="primary-btn">🎲 もう一度崩して遊ぶ</button>
             <button id="sheet-close-btn" type="button" class="secondary-btn">閉じる</button>
           </div>
+        </div>
+      </div>
+
+      <!-- タイムアタック完了＆ランキング登録シート -->
+      <div id="ta-result-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card ta-result-card">
+          <div class="sheet-handle"></div>
+          <div class="ta-result-badges">
+            <span class="sheet-badge ta-badge-done">⏱ TIME ATTACK CLEAR</span>
+            <span id="ta-new-best-badge" class="sheet-badge ta-badge-pb" style="display: none;">🏆 NEW BEST!</span>
+          </div>
+          <h2 id="ta-result-time" class="ta-result-time">0.00 秒</h2>
+          <p id="ta-result-penalty" class="ta-result-penalty" style="display: none;"></p>
+
+          <div class="sheet-stats">
+            <div class="stat-box">
+              <span class="stat-label">サイズ</span>
+              <strong id="ta-res-size" class="stat-val">3×3</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">手動手数</span>
+              <strong id="ta-res-moves" class="stat-val">0 手</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TPS</span>
+              <strong id="ta-res-tps" class="stat-val">0.0</strong>
+            </div>
+          </div>
+
+          <div class="ta-register-box">
+            <label for="ta-player-name" class="ta-name-label">ランキング表示名（最大16文字）</label>
+            <div class="ta-name-row">
+              <input
+                id="ta-player-name"
+                type="text"
+                class="ta-name-input"
+                maxlength="16"
+                placeholder="プレイヤー名を入力"
+                autocomplete="nickname"
+              />
+              <button id="ta-submit-score-btn" type="button" class="primary-btn ta-submit-btn">
+                🏆 登録
+              </button>
+            </div>
+            <p id="ta-submit-status" class="ta-submit-status"></p>
+          </div>
+
+          <div class="sheet-actions ta-sheet-actions">
+            <button id="ta-res-retry-btn" type="button" class="primary-btn ta-launch-btn">🎲 もう一度挑戦</button>
+            <div class="ta-res-sub-row">
+              <button id="ta-res-open-lb-btn" type="button" class="secondary-btn">🏆 ランキングを見る</button>
+              <button id="ta-res-close-btn" type="button" class="secondary-btn">閉じる</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- プレイヤーランキング モーダル -->
+      <div id="leaderboard-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card lb-sheet-card">
+          <div class="sheet-handle"></div>
+          <div class="lb-header">
+            <div>
+              <h2 class="lb-title">🏆 タイムアタックランキング</h2>
+              <span id="lb-mode-badge" class="lb-mode-badge local">📱 ローカル記録</span>
+            </div>
+            <div class="lb-header-btns">
+              <button id="lb-refresh-btn" type="button" class="icon-btn lb-mini-btn" title="更新" aria-label="ランキング更新">↻</button>
+              <button id="lb-close-btn" type="button" class="icon-btn lb-mini-btn" title="閉じる" aria-label="閉じる">✕</button>
+            </div>
+          </div>
+
+          <div class="lb-size-tabs" role="tablist" aria-label="ランキングサイズ切替">
+            <button type="button" class="lb-size-tab" data-lb-size="2">2×2</button>
+            <button type="button" class="lb-size-tab active" data-lb-size="3">3×3</button>
+            <button type="button" class="lb-size-tab" data-lb-size="4">4×4</button>
+            <button type="button" class="lb-size-tab" data-lb-size="5">5×5</button>
+            <button type="button" class="lb-size-tab" data-lb-size="6">6×6</button>
+          </div>
+
+          <div id="lb-my-summary" class="lb-my-summary">
+            <span>あなたの自己ベスト</span>
+            <strong id="lb-my-best-val">未記録</strong>
+          </div>
+
+          <div id="lb-status-msg" class="lb-status-msg" style="display: none;"></div>
+
+          <div id="lb-list" class="lb-list" role="list">
+            <div class="lb-empty">まだ記録がありません。タイムアタックに挑戦しよう！</div>
+          </div>
+
+          <details id="lb-firebase-details" class="lb-firebase-details">
+            <summary>⚙ オンラインランキング接続設定（Firebase）</summary>
+            <div class="lb-firebase-body">
+              <p class="lb-firebase-hint">
+                Firebase Realtime Database の URL を設定すると、全プレイヤー共通のオンラインランキングに接続されます。
+              </p>
+              <div class="lb-firebase-row">
+                <input
+                  id="lb-firebase-url-input"
+                  type="url"
+                  class="ta-name-input"
+                  placeholder="https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app"
+                />
+                <button id="lb-firebase-save-btn" type="button" class="secondary-btn lb-save-btn">接続</button>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
