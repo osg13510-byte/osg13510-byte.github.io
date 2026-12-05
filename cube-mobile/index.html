@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#0e131b" />
     <meta name="description" content="2×2〜6×6対応の3D立体キューブ攻略スマホアプリ。片手操作でスワイプ回転＆解法ガイド再生。" />
     <title>3Dキューブ攻略 — 2×2〜6×6 解法アプリ</title>
-    <script type="module" crossorigin src="./assets/index-BtfskYfi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BFTLl0Qv.css">
+    <script type="module" crossorigin src="./assets/index-CM-tPIuO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-c27llMQe.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -82,7 +82,7 @@
           </div>
         </div>
 
-        <!-- 手動タイムアタック HUD -->
+        <!-- 手動タイムアタック / デイリー / バトル HUD -->
         <div id="ta-hud" class="ta-hud" style="display: none;">
           <div class="ta-hud-top">
             <span id="ta-phase-badge" class="ta-phase-badge inspection">観察中 (15秒)</span>
@@ -90,12 +90,16 @@
           </div>
           <div id="ta-timer-display" class="ta-timer-display">15.0</div>
           <div class="ta-hud-meta">
-            <span>手数 <strong id="ta-moves-val">0</strong></span>
+            <span id="ta-moves-label">手数 <strong id="ta-moves-val">0</strong></span>
             <span class="hint-dot">·</span>
-            <span>TPS <strong id="ta-tps-val">0.0</strong></span>
+            <span id="ta-tps-label">TPS <strong id="ta-tps-val">0.0</strong></span>
             <span class="hint-dot">·</span>
-            <span>自己ベスト <strong id="ta-pb-val">--</strong></span>
+            <span id="ta-pb-label">自己ベスト <strong id="ta-pb-val">--</strong></span>
           </div>
+          <!-- 4人同時バトル ライブ順位グリッド -->
+          <div id="battle-live-bar" class="battle-live-bar" style="display: none;"></div>
+          <!-- 妨害デバフ状態表示（モノクロ / 操作反転の残り秒数） -->
+          <div id="battle-debuff-bar" class="battle-debuff-bar" style="display: none;"></div>
         </div>
 
         <!-- フリー操作時の控えめなヒント -->
@@ -153,6 +157,18 @@
             </button>
           </div>
 
+          <!-- 対戦・チャレンジ行（デイリーチャレンジ & 4人バトル） -->
+          <div class="challenge-row">
+            <button id="daily-btn" type="button" class="challenge-btn daily-btn">
+              <span>📅 デイリー</span>
+              <span id="daily-streak-pill" class="mini-pill" style="display: none;">🔥0</span>
+            </button>
+            <button id="battle-btn" type="button" class="challenge-btn battle-btn">
+              <span>⚔️ 4人バトル</span>
+              <span id="battle-rate-pill" class="mini-pill">Lv.1</span>
+            </button>
+          </div>
+
           <!-- サブアクション行 -->
           <div class="secondary-row">
             <button id="camera-btn" type="button" class="secondary-btn camera-btn">
@@ -197,8 +213,26 @@
           </div>
         </div>
 
-        <!-- ③ 手動タイムアタック操作パネル -->
+        <!-- ③ 手動タイムアタック / デイリー / バトル操作パネル -->
         <div id="ta-dock" class="dock-panel" style="display: none;">
+          <!-- バトル専用：💥ぷよゲージ・⚡スパーク攻撃ガイド & 💡初心者アシストバー -->
+          <div id="battle-tools-row" class="battle-tools-row" style="display: none;">
+            <div id="battle-spark-banner" class="battle-spark-banner">
+              💥 1列同色・1面・⚡光隣接でコンボ攻撃！
+            </div>
+            <button id="battle-assist-btn" type="button" class="assist-btn">
+              💡 1手アシスト (<span id="battle-assist-count">5</span>)
+            </button>
+          </div>
+          <!-- 💡 アシスト実行ガイド（ヒント表示時のみ出現） -->
+          <div id="battle-assist-hint-bar" class="battle-assist-hint-bar" style="display: none;">
+            <div class="assist-hint-text">
+              <strong id="assist-move-notation">R</strong>
+              <span id="assist-move-desc">右面を時計回りに90°</span>
+            </div>
+            <button id="battle-assist-exec-btn" type="button" class="assist-exec-btn">▶ 実行</button>
+          </div>
+
           <div id="ta-instruction" class="ta-instruction">
             キューブを観察して、最初の1手をスワイプすると計測開始！
           </div>
@@ -215,6 +249,11 @@
           </div>
         </div>
       </section>
+
+      <!-- バトル演出用フラッシュ＆テロップオーバーレイ -->
+      <div id="battle-fx-overlay" class="battle-fx-overlay" aria-hidden="true">
+        <div id="battle-fx-banner" class="battle-fx-banner"></div>
+      </div>
 
       <!-- 完成リザルト ボトムシート（解法ガイド用） -->
       <div id="complete-sheet" class="sheet-backdrop" style="display: none;">
@@ -243,13 +282,14 @@
         </div>
       </div>
 
-      <!-- タイムアタック完了＆ランキング登録シート -->
+      <!-- タイムアタック & デイリー完了＆ランキング登録シート -->
       <div id="ta-result-sheet" class="sheet-backdrop" style="display: none;">
         <div class="sheet-card ta-result-card">
           <div class="sheet-handle"></div>
           <div class="ta-result-badges">
-            <span class="sheet-badge ta-badge-done">⏱ TIME ATTACK CLEAR</span>
+            <span id="ta-mode-done-badge" class="sheet-badge ta-badge-done">⏱ TIME ATTACK CLEAR</span>
             <span id="ta-new-best-badge" class="sheet-badge ta-badge-pb" style="display: none;">🏆 NEW BEST!</span>
+            <span id="ta-streak-badge" class="sheet-badge ta-badge-streak" style="display: none;">🔥 1日連続</span>
           </div>
           <h2 id="ta-result-time" class="ta-result-time">0.00 秒</h2>
           <p id="ta-result-penalty" class="ta-result-penalty" style="display: none;"></p>
@@ -289,7 +329,10 @@
           </div>
 
           <div class="sheet-actions ta-sheet-actions">
-            <button id="ta-res-retry-btn" type="button" class="primary-btn ta-launch-btn">🎲 もう一度挑戦</button>
+            <div class="ta-res-top-row">
+              <button id="ta-res-retry-btn" type="button" class="primary-btn ta-launch-btn">🎲 もう一度挑戦</button>
+              <button id="ta-res-share-btn" type="button" class="secondary-btn share-btn">📤 シェア</button>
+            </div>
             <div class="ta-res-sub-row">
               <button id="ta-res-open-lb-btn" type="button" class="secondary-btn">🏆 ランキングを見る</button>
               <button id="ta-res-close-btn" type="button" class="secondary-btn">閉じる</button>
@@ -298,19 +341,164 @@
         </div>
       </div>
 
-      <!-- プレイヤーランキング モーダル -->
+      <!-- 4人バトル モード選択 & ロビーシート -->
+      <div id="battle-lobby-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card battle-lobby-card">
+          <div class="sheet-handle"></div>
+          <div class="lb-header">
+            <div>
+              <h2 class="lb-title">⚔️ 4人同時バトル</h2>
+              <span id="battle-profile-summary" class="lb-mode-badge online">Lv.1 · レート 1500 · 0勝/0戦</span>
+            </div>
+            <button id="battle-lobby-close-btn" type="button" class="icon-btn lb-mini-btn" aria-label="閉じる">✕</button>
+          </div>
+
+          <!-- ① バトル設定・開始メニュー -->
+          <div id="battle-menu-view" class="battle-menu-view">
+            <div id="battle-rule-card" class="battle-rule-card">
+              <div class="battle-rule-item">💥 <strong>6面不要！1列・1面・⚡光隣接</strong>で連鎖ポイント＆3種妨害攻撃！</div>
+              <div class="battle-rule-item">🌪️ 強制回転 · 🕶️ モノクロ化 · 🔄 操作反転の3種妨害＆💡1手アシスト！</div>
+            </div>
+
+            <div class="battle-diff-box">
+              <span class="ta-name-label">バトルルール（<strong id="battle-size-label">3×3</strong>）</span>
+              <div class="battle-diff-grid three-col" role="group" aria-label="バトルルール">
+                <button type="button" class="diff-btn active" data-battle-diff="puyo">
+                  <strong>💥 ぷよライン</strong>
+                  <span>60秒・1列消し連鎖</span>
+                </button>
+                <button type="button" class="diff-btn" data-battle-diff="beginner">
+                  <strong>🔰 初心者6面</strong>
+                  <span>5手崩し・早解き</span>
+                </button>
+                <button type="button" class="diff-btn" data-battle-diff="pro">
+                  <strong>🔥 ガチ6面</strong>
+                  <span>WCA標準・早解き</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 同時キューブ個数（基本1個 → レベルUPで最大3個同時スワイプ解放！） -->
+            <div class="battle-diff-box">
+              <div class="battle-level-head">
+                <span class="ta-name-label">同時キューブ数（<strong id="battle-level-progress">Lv.1 · 次Lvまで100XP</strong>）</span>
+              </div>
+              <div class="battle-cube-count-grid" role="group" aria-label="同時キューブ個数">
+                <button type="button" class="cube-cnt-btn active" data-cube-count="1">
+                  <strong>🧊 1個</strong>
+                  <span>基本 (Lv.1〜)</span>
+                </button>
+                <button type="button" class="cube-cnt-btn" data-cube-count="2">
+                  <strong>🧊×2個</strong>
+                  <span id="cube-cnt-2-sub">Lv.2解放 / お試し可</span>
+                </button>
+                <button type="button" class="cube-cnt-btn" data-cube-count="3">
+                  <strong>🧊×3個</strong>
+                  <span id="cube-cnt-3-sub">Lv.3解放 / お試し可</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="battle-quick-start-btn" type="button" class="primary-btn battle-primary-btn">
+              <span>🌐 クイック4人バトル開始</span>
+            </button>
+
+            <div class="battle-friend-box">
+              <span class="ta-name-label">👥 友達と複数人バトル（最大4人・同じ崩し方で同時勝負）</span>
+              <div class="battle-friend-row">
+                <button id="battle-create-room-btn" type="button" class="secondary-btn">🏠 ルーム作成</button>
+                <input
+                  id="battle-code-input"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  class="ta-name-input battle-code-input"
+                  placeholder="4桁コード"
+                />
+                <button id="battle-join-code-btn" type="button" class="secondary-btn">参加</button>
+              </div>
+              <p id="battle-join-status" class="ta-submit-status"></p>
+            </div>
+          </div>
+
+          <!-- ② マッチング待機ロビー（最大4人） -->
+          <div id="battle-waiting-view" class="battle-waiting-view" style="display: none;">
+            <div class="battle-room-banner">
+              <div>
+                <span class="lb-nick-caption">ルームコード（友達を最大4人まで招待）</span>
+                <div class="battle-code-row">
+                  <strong id="battle-room-code-val" class="battle-room-code">0000</strong>
+                  <span id="battle-room-diff-badge" class="sheet-badge ta-badge-done">💥 ぷよ</span>
+                </div>
+              </div>
+              <button id="battle-copy-invite-btn" type="button" class="lb-nick-edit-btn">🔗 招待リンク</button>
+            </div>
+
+            <div id="battle-wait-timer-msg" class="battle-wait-msg">
+              対戦相手を探しています...（残り 6秒・空席は実在プレイヤーのゴーストが自動参戦）
+            </div>
+
+            <div id="battle-slots-list" class="battle-slots-list"></div>
+
+            <div class="battle-lobby-actions">
+              <button id="battle-force-start-btn" type="button" class="primary-btn battle-primary-btn">
+                ⚡ 今すぐ4人でスタート！
+              </button>
+              <button id="battle-leave-lobby-btn" type="button" class="secondary-btn ta-cancel-btn">
+                キャンセル
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4人バトル 結果＆レート変動シート -->
+      <div id="battle-result-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card ta-result-card">
+          <div class="sheet-handle"></div>
+          <div class="ta-result-badges">
+            <span id="battle-rank-badge" class="sheet-badge ta-badge-done">🥇 1位 大勝利！</span>
+            <span id="battle-streak-badge" class="sheet-badge ta-badge-streak" style="display: none;">🔥 1連勝</span>
+            <span id="battle-levelup-badge" class="sheet-badge ta-badge-pb" style="display: none;">🎉 LEVEL UP!</span>
+          </div>
+          <h2 id="battle-rating-change" class="battle-rating-change">レート 1500 → 1524 (+24)</h2>
+          <p id="battle-attack-summary" class="battle-attack-summary">⚡ 攻撃 0回 · 💡 アシスト 0回</p>
+
+          <div id="battle-standings-list" class="battle-standings-list"></div>
+
+          <div class="sheet-actions ta-sheet-actions">
+            <div class="ta-res-top-row">
+              <button id="battle-res-rematch-btn" type="button" class="primary-btn battle-primary-btn">⚔️ もう1戦</button>
+              <button id="battle-res-share-btn" type="button" class="secondary-btn share-btn">📤 シェア</button>
+            </div>
+            <div class="ta-res-sub-row">
+              <button id="battle-res-open-lb-btn" type="button" class="secondary-btn">🏆 バトル順位を見る</button>
+              <button id="battle-res-close-btn" type="button" class="secondary-btn">閉じる</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- プレイヤーランキング モーダル（通算 / デイリー / バトル 3タブ） -->
       <div id="leaderboard-sheet" class="sheet-backdrop" style="display: none;">
         <div class="sheet-card lb-sheet-card">
           <div class="sheet-handle"></div>
           <div class="lb-header">
             <div>
-              <h2 class="lb-title">🏆 タイムアタックランキング</h2>
+              <h2 id="lb-title" class="lb-title">🏆 ランキング</h2>
               <span id="lb-mode-badge" class="lb-mode-badge online">🌐 オンラインランキング</span>
             </div>
             <div class="lb-header-btns">
               <button id="lb-refresh-btn" type="button" class="icon-btn lb-mini-btn" title="更新" aria-label="ランキング更新">↻</button>
               <button id="lb-close-btn" type="button" class="icon-btn lb-mini-btn" title="閉じる" aria-label="閉じる">✕</button>
             </div>
+          </div>
+
+          <!-- 3モード切替タブ（通算 / デイリー / バトル） -->
+          <div class="lb-board-tabs" role="tablist" aria-label="ランキング種別">
+            <button type="button" class="lb-board-tab active" data-lb-board="overall">🏆 通算</button>
+            <button type="button" class="lb-board-tab" data-lb-board="daily">📅 デイリー</button>
+            <button type="button" class="lb-board-tab" data-lb-board="battle">⚔️ バトル</button>
           </div>
 
           <!-- ニックネーム設定・変更カード -->
@@ -342,7 +530,7 @@
             </div>
           </div>
 
-          <div class="lb-size-tabs" role="tablist" aria-label="ランキングサイズ切替">
+          <div id="lb-size-tabs" class="lb-size-tabs" role="tablist" aria-label="ランキングサイズ切替">
             <button type="button" class="lb-size-tab" data-lb-size="2">2×2</button>
             <button type="button" class="lb-size-tab active" data-lb-size="3">3×3</button>
             <button type="button" class="lb-size-tab" data-lb-size="4">4×4</button>
@@ -351,7 +539,7 @@
           </div>
 
           <div id="lb-my-summary" class="lb-my-summary">
-            <span>あなたの自己ベスト（1人1枠）</span>
+            <span id="lb-my-label">あなたの自己ベスト（1人1枠）</span>
             <strong id="lb-my-best-val">未記録</strong>
           </div>
 
