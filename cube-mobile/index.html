@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#0e131b" />
     <meta name="description" content="2×2〜6×6対応の3D立体キューブ攻略スマホアプリ。片手操作でスワイプ回転＆解法ガイド再生。" />
     <title>3Dキューブ攻略 — 2×2〜6×6 解法アプリ</title>
-    <script type="module" crossorigin src="./assets/index-C8KjJ3ju.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bx0fGRdN.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BWBCGwPC.css">
   </head>
   <body>
@@ -304,7 +304,7 @@
           <div class="lb-header">
             <div>
               <h2 class="lb-title">🏆 タイムアタックランキング</h2>
-              <span id="lb-mode-badge" class="lb-mode-badge local">📱 ローカル記録</span>
+              <span id="lb-mode-badge" class="lb-mode-badge online">🌐 オンラインランキング</span>
             </div>
             <div class="lb-header-btns">
               <button id="lb-refresh-btn" type="button" class="icon-btn lb-mini-btn" title="更新" aria-label="ランキング更新">↻</button>
@@ -330,24 +330,6 @@
           <div id="lb-list" class="lb-list" role="list">
             <div class="lb-empty">まだ記録がありません。タイムアタックに挑戦しよう！</div>
           </div>
-
-          <details id="lb-firebase-details" class="lb-firebase-details">
-            <summary>⚙ オンラインランキング接続設定（Firebase）</summary>
-            <div class="lb-firebase-body">
-              <p class="lb-firebase-hint">
-                Firebase Realtime Database の URL を設定すると、全プレイヤー共通のオンラインランキングに接続されます。
-              </p>
-              <div class="lb-firebase-row">
-                <input
-                  id="lb-firebase-url-input"
-                  type="url"
-                  class="ta-name-input"
-                  placeholder="https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app"
-                />
-                <button id="lb-firebase-save-btn" type="button" class="secondary-btn lb-save-btn">接続</button>
-              </div>
-            </div>
-          </details>
         </div>
       </div>
     </div>
