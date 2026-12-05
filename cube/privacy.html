@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>プライバシーポリシー — 3Dキューブ攻略</title>
-  <meta name="description" content="3Dキューブ攻略（com.osg1.cubesolver）のプライバシーポリシー。本アプリは完全オフラインで動作し、個人情報を一切収集しません。" />
+  <title>プライバシーポリシー — 3Dキューブバトル＆攻略</title>
+  <meta name="description" content="3Dキューブバトル＆攻略（com.osg1.cubesolver）のプライバシーポリシー。カメラ映像の端末内処理、オンラインランキング・4人バトル機能のデータ取り扱いについて説明します。" />
   <link rel="stylesheet" href="./style.css" />
   <style>
     .policy-main {
@@ -60,7 +60,7 @@
           <span class="c1"></span><span class="c2"></span>
           <span class="c3"></span><span class="c4"></span>
         </span>
-        <span>3Dキューブ攻略</span>
+        <span>3Dキューブバトル＆攻略</span>
       </a>
       <nav class="header-nav">
         <a href="./">アプリ紹介へ戻る</a>
@@ -72,70 +72,97 @@
     <div class="container">
       <article class="policy-card">
         <h1>プライバシーポリシー</h1>
-        <p class="policy-date">最終更新日：2026年12月4日 / 対象アプリ：3Dキューブ攻略（com.osg1.cubesolver）</p>
+        <p class="policy-date">最終更新日：2026年12月5日 / 対象アプリ：3Dキューブバトル＆攻略（com.osg1.cubesolver）</p>
 
-        <h2>1. 個人情報の収集について</h2>
+        <h2>1. 個人を特定する情報の非収集</h2>
         <p>
-          「3Dキューブ攻略」（以下「本アプリ」）は、ユーザーの個人情報、端末識別子、位置情報、利用履歴などのデータを一切収集・保存・送信しません。
+          「3Dキューブバトル＆攻略」（以下「本アプリ」）は、アカウント登録やログインを必要とせず、本名・メールアドレス・電話番号・位置情報・広告IDなどの個人を特定できる情報（PII）を一切収集しません。
         </p>
 
-        <h2>2. カメラ権限（CAMERA）の利用目的</h2>
+        <h2>2. オンラインランキング・デイリー・4人バトル機能で送信するデータ</h2>
+        <p>
+          タイムアタックランキング、デイリーチャレンジ、4人オンラインバトル機能を利用した場合に限り、Google LLC が提供する <strong>Firebase Realtime Database</strong> へ暗号化通信（HTTPS）経由で以下のゲームデータのみを送信・保存します。
+        </p>
+        <ul>
+          <li>ユーザーが任意に設定したニックネーム（最大16文字・本名を入力する必要はありません）</li>
+          <li>端末ごとにランダム生成される匿名プレイヤーID（重複防止および1人1枠のベスト記録管理のため）</li>
+          <li>パズルのクリアタイム・手数・スコア・バトルレート・レベル・連勝数・対戦ルームの一時的な進行状態</li>
+        </ul>
+        <p>
+          これらのデータはランキング表示・オンライン対戦機能の提供のみに使用し、マーケティングや第三者への販売・提供には一切使用しません。
+        </p>
+
+        <h2>3. カメラ権限（CAMERA）の利用目的</h2>
         <p>
           本アプリのカメラ読み取り機能は、手元にある立体キューブの各面の色をリアルタイムで判定して3Dモデルへ反映するためにのみカメラ映像を使用します。
-          映像や静止画を端末のストレージに保存したり、外部サーバーへ送信・共有することは一切ありません。カメラ権限はいつでも端末の設定から取り消すことができ、カメラを使わずに画面上の展開図から手動で色を入力することも可能です。
+          映像や静止画を端末のストレージに保存したり、外部サーバーへ送信・共有することは一切ありません。カメラ権限はいつでも端末の設定から取り消すことができ、展開図から手動で色を入力することも可能です。
         </p>
 
-        <h2>3. オフライン動作とローカル保存</h2>
+        <h2>4. 端末内処理とローカル保存</h2>
         <p>
-          本アプリの3D描画および2×2・3×3・4×4の解法計算はすべて端末内で完結します。
-          4×4最短ソルバーの高速化のために生成される解析用テーブルファイル（<code>twophase.data</code> / <code>threephase.data</code>）のみを端末内のアプリ専用領域に保存しますが、これらは計算用キャッシュであり、個人情報を含まず外部へ送信されることもありません。
+          3D描画および2×2〜6×6の解法ガイド計算はすべて端末内で完結します。
+          4×4最短ソルバーの高速化用キャッシュファイル（<code>twophase.data</code> / <code>threephase.data</code>）および自己ベスト・レベル情報（ローカルストレージ）を端末内のアプリ専用領域に保存します。
         </p>
 
-        <h2>4. 広告・アナリティクス・第三者提供</h2>
+        <h2>5. データの削除について</h2>
+        <p>
+          アプリをアンインストールするか、端末設定（またはブラウザ設定）からアプリデータを消去することで、端末内のすべての記録・匿名プレイヤーIDを削除できます。オンラインランキング上のニックネームは、アプリ内のランキング画面「✏️ 変更」からいつでも変更できます。
+        </p>
+
+        <h2>6. 広告・トラッキング・第三者提供</h2>
         <ul>
-          <li>本アプリには広告SDKおよびアクセス解析SDKは組み込まれていません。</li>
-          <li>ユーザーのデータを第三者に提供・共有することはありません。</li>
+          <li>現バージョンの本アプリには広告SDKおよび行動追跡トラッキングSDKは組み込まれていません。</li>
+          <li>ユーザーのデータを第三者に販売・共有することはありません（インフラ提供元である Google Firebase Realtime Database への通信を除く）。</li>
         </ul>
 
-        <h2>5. オープンソースライセンス</h2>
-        <p>
-          本アプリは以下のオープンソースソフトウェア（MIT License）を使用しています。
-        </p>
+        <h2>7. オープンソースライセンス</h2>
         <ul>
           <li>TPR-4x4x4-Solver / min2phase — Copyright (c) 2023 Chen Shuang (MIT License)</li>
           <li>Three.js — MIT License</li>
           <li>Capacitor — MIT License</li>
         </ul>
 
-        <h2>6. プライバシーポリシーの変更</h2>
+        <h2>8. プライバシーポリシーの変更</h2>
         <p>
-          本ポリシーの内容は必要に応じて改定される場合があります。重要な変更がある場合は本ページにてお知らせします。
+          本ポリシーの内容は機能追加等に応じて改定される場合があります。重要な変更がある場合は本ページにてお知らせします。
         </p>
 
         <div class="policy-en">
           <h1>Privacy Policy (English)</h1>
-          <p class="policy-date">Last Updated: December 4, 2026 / App: 3D Cube Solver (com.osg1.cubesolver)</p>
+          <p class="policy-date">Last Updated: December 5, 2026 / App: 3D Cube Battle &amp; Solver (com.osg1.cubesolver)</p>
 
-          <h2>1. Data Collection</h2>
+          <h2>1. No Personal Identity Collection</h2>
           <p>
-            <strong>3D Cube Solver</strong> does not collect, store, or transmit any personal data, device identifiers, location data, or usage analytics.
+            <strong>3D Cube Battle &amp; Solver</strong> requires no account sign-up and does not collect real names, email addresses, phone numbers, precise location data, or advertising IDs.
           </p>
 
-          <h2>2. Camera Permission Usage</h2>
+          <h2>2. Online Leaderboard, Daily Challenge &amp; Battle Data</h2>
+          <p>
+            When you use the optional online Leaderboard, Daily Challenge, or 4-Player Battle features, the app transmits only the following gameplay data over encrypted HTTPS to <strong>Firebase Realtime Database</strong> (operated by Google LLC):
+          </p>
+          <ul>
+            <li>A user-chosen display nickname (up to 16 characters; do not enter personal info)</li>
+            <li>A randomly generated anonymous player ID used solely to deduplicate leaderboard entries and prevent nickname collisions</li>
+            <li>Solve times, move counts, battle scores, ratings, player level, streaks, and temporary match room state</li>
+          </ul>
+          <p>
+            This data is used strictly to operate leaderboard and multiplayer gameplay features and is never sold or shared for advertising.
+          </p>
+
+          <h2>3. Camera Permission Usage</h2>
           <p>
             The camera permission (<code>CAMERA</code>) is used solely to sample puzzle sticker colors in real time on your device so you can scan a physical cube into the 3D solver.
             No photos or video frames are saved to storage or transmitted off your device. Camera access is optional—you can also input colors manually at any time.
           </p>
 
-          <h2>3. Offline Processing &amp; Local Cache</h2>
+          <h2>4. Local Processing &amp; Data Deletion</h2>
           <p>
-            All 3D rendering and 2×2 / 3×3 / 4×4 puzzle solving calculations run completely offline on your device.
-            The app stores only local solver lookup tables (<code>twophase.data</code> and <code>threephase.data</code>) inside the app's private storage to speed up 4×4 solving. These files contain no personal information and never leave your device.
+            All 3D rendering and puzzle solving calculations run locally on your device. Local solver lookup caches (<code>twophase.data</code>, <code>threephase.data</code>) and local progress are stored in app-private storage and can be completely removed at any time by clearing app data or uninstalling the app.
           </p>
 
-          <h2>4. Advertising &amp; Third-Party Sharing</h2>
+          <h2>5. Advertising &amp; Tracking</h2>
           <p>
-            The app contains no ads, no third-party tracking SDKs, and shares no user data with third parties.
+            The current release contains no ad SDKs and no third-party analytics or cross-app tracking SDKs.
           </p>
         </div>
       </article>
