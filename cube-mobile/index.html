@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#0e131b" />
     <meta name="description" content="2×2〜6×6対応の3D立体キューブ攻略スマホアプリ。片手操作でスワイプ回転＆解法ガイド再生。" />
     <title>3Dキューブ攻略 — 2×2〜6×6 解法アプリ</title>
-    <script type="module" crossorigin src="./assets/index-Bx0fGRdN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BWBCGwPC.css">
+    <script type="module" crossorigin src="./assets/index-D2KVIMqX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFTLl0Qv.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -270,14 +270,14 @@
           </div>
 
           <div class="ta-register-box">
-            <label for="ta-player-name" class="ta-name-label">ランキング表示名（最大16文字）</label>
+            <label for="ta-player-name" class="ta-name-label">ニックネーム（最大16文字・他プレイヤーと重複不可）</label>
             <div class="ta-name-row">
               <input
                 id="ta-player-name"
                 type="text"
                 class="ta-name-input"
                 maxlength="16"
-                placeholder="プレイヤー名を入力"
+                placeholder="ニックネームを入力"
                 autocomplete="nickname"
               />
               <button id="ta-submit-score-btn" type="button" class="primary-btn ta-submit-btn">
@@ -285,6 +285,7 @@
               </button>
             </div>
             <p id="ta-submit-status" class="ta-submit-status"></p>
+            <button id="ta-suggest-btn" type="button" class="nick-suggest-btn" style="display: none;"></button>
           </div>
 
           <div class="sheet-actions ta-sheet-actions">
@@ -312,6 +313,35 @@
             </div>
           </div>
 
+          <!-- ニックネーム設定・変更カード -->
+          <div class="lb-nick-card">
+            <div class="lb-nick-view">
+              <div class="lb-nick-info">
+                <span class="lb-nick-caption">あなたのニックネーム</span>
+                <div class="lb-nick-current-row">
+                  <strong id="lb-nick-display">未設定</strong>
+                  <span id="lb-nick-tag" class="player-tag-chip">#0000</span>
+                </div>
+              </div>
+              <button id="lb-nick-edit-toggle" type="button" class="lb-nick-edit-btn">✏️ 変更</button>
+            </div>
+            <div id="lb-nick-editor" class="lb-nick-editor" style="display: none;">
+              <div class="ta-name-row">
+                <input
+                  id="lb-nick-input"
+                  type="text"
+                  class="ta-name-input"
+                  maxlength="16"
+                  placeholder="新しいニックネーム（最大16文字）"
+                  autocomplete="nickname"
+                />
+                <button id="lb-nick-save-btn" type="button" class="primary-btn ta-submit-btn">保存</button>
+              </div>
+              <p id="lb-nick-status" class="ta-submit-status"></p>
+              <button id="lb-nick-suggest-btn" type="button" class="nick-suggest-btn" style="display: none;"></button>
+            </div>
+          </div>
+
           <div class="lb-size-tabs" role="tablist" aria-label="ランキングサイズ切替">
             <button type="button" class="lb-size-tab" data-lb-size="2">2×2</button>
             <button type="button" class="lb-size-tab active" data-lb-size="3">3×3</button>
@@ -321,7 +351,7 @@
           </div>
 
           <div id="lb-my-summary" class="lb-my-summary">
-            <span>あなたの自己ベスト</span>
+            <span>あなたの自己ベスト（1人1枠）</span>
             <strong id="lb-my-best-val">未記録</strong>
           </div>
 
