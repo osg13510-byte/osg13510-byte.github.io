@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cube-battle-v154';
+const CACHE_NAME = 'cube-battle-v155';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
