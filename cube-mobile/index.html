@@ -10,13 +10,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="キューブバトル" />
-    <meta name="description" content="2×2〜6×6対応！初心者でも6面不要で遊べる60秒ぷよライン4人バトル・最大3キューブ同時スワイプ・デイリーチャレンジ・カメラ読取＆解法ガイド搭載アプリ。" />
-    <title>3Dキューブバトル＆攻略 — 4人対戦＆2×2〜6×6解法アプリ</title>
+    <meta name="description" content="2×2〜6×6対応！本物の3Dキューブ表面をなぞって全色ブラックアウトを競う1対1VSバトル・最大3キューブ同時操作・デイリーチャレンジ・カメラ読取＆解法ガイド搭載アプリ。" />
+    <title>3Dキューブバトル＆攻略 — 1対1対戦＆2×2〜6×6解法アプリ</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-BVzwXrQm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CpeVrAaJ.css">
+    <script type="module" crossorigin src="./assets/index-CxXp0m9r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0j_veYw.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -170,7 +170,7 @@
               <span id="daily-streak-pill" class="mini-pill" style="display: none;">🔥0</span>
             </button>
             <button id="battle-btn" type="button" class="challenge-btn battle-btn">
-              <span>⚔️ 4人バトル</span>
+              <span>⚔️ VSバトル</span>
               <span id="battle-rate-pill" class="mini-pill">Lv.1</span>
             </button>
           </div>
@@ -353,7 +353,7 @@
           <div class="sheet-handle"></div>
           <div class="lb-header">
             <div>
-              <h2 class="lb-title">⚔️ 4人同時バトル</h2>
+              <h2 class="lb-title">⚔️ 1対1 VSバトル</h2>
               <span id="battle-profile-summary" class="lb-mode-badge online">Lv.1 · レート 1500 · 0勝/0戦</span>
             </div>
             <button id="battle-lobby-close-btn" type="button" class="icon-btn lb-mini-btn" aria-label="閉じる">✕</button>
@@ -362,8 +362,8 @@
           <!-- ① バトル設定・開始メニュー -->
           <div id="battle-menu-view" class="battle-menu-view">
             <div id="battle-rule-card" class="battle-rule-card">
-              <div class="battle-rule-item">⚔️ <strong>本物の3Dキューブ表面を指でなぞって色を入替！</strong>各色の枚数は完全固定！</div>
-              <div class="battle-rule-item">🛡️ 1列・1面でビーム攻撃＆K.O.！予告を2連鎖で<strong>相殺1.5倍返し</strong>＆<strong>⚡必殺バースト</strong>！</div>
+              <div class="battle-rule-item">🖤 <strong>3Dキューブ表面をなぞって3個以上揃え、全色ブラックアウト勝負！</strong></div>
+              <div class="battle-rule-item">🎁 端数はアイテム化！相手のCUBEを見ながら<strong>先に全消し</strong>で勝利！</div>
             </div>
 
             <div class="battle-diff-box">
@@ -406,11 +406,11 @@
             </div>
 
             <button id="battle-quick-start-btn" type="button" class="primary-btn battle-primary-btn">
-              <span>🌐 クイック4人バトル開始</span>
+              <span>🌐 クイック1対1バトル開始</span>
             </button>
 
             <div class="battle-friend-box">
-              <span class="ta-name-label">👥 友達と複数人バトル（最大4人・同じ崩し方で同時勝負）</span>
+              <span class="ta-name-label">👥 友達とカスタム対戦（2〜4人・同じ盤面で同時勝負）</span>
               <div class="battle-friend-row">
                 <button id="battle-create-room-btn" type="button" class="secondary-btn">🏠 ルーム作成</button>
                 <input
@@ -427,14 +427,14 @@
             </div>
           </div>
 
-          <!-- ② マッチング待機ロビー（最大4人） -->
+          <!-- ② マッチング待機ロビー -->
           <div id="battle-waiting-view" class="battle-waiting-view" style="display: none;">
             <div class="battle-room-banner">
               <div>
-                <span class="lb-nick-caption">ルームコード（友達を最大4人まで招待）</span>
+                <span class="lb-nick-caption">ルームコード（友達を招待して対戦）</span>
                 <div class="battle-code-row">
                   <strong id="battle-room-code-val" class="battle-room-code">0000</strong>
-                  <span id="battle-room-diff-badge" class="sheet-badge ta-badge-done">💥 ぷよ</span>
+                  <span id="battle-room-diff-badge" class="sheet-badge ta-badge-done">🖤 3D全消し</span>
                 </div>
               </div>
               <button id="battle-copy-invite-btn" type="button" class="lb-nick-edit-btn">🔗 招待リンク</button>
@@ -448,7 +448,7 @@
 
             <div class="battle-lobby-actions">
               <button id="battle-force-start-btn" type="button" class="primary-btn battle-primary-btn">
-                ⚡ 今すぐ4人でスタート！
+                ⚡ 今すぐバトル開始！
               </button>
               <button id="battle-leave-lobby-btn" type="button" class="secondary-btn ta-cancel-btn">
                 キャンセル
@@ -556,7 +556,7 @@
           </div>
 
           <div class="lb-footer-bar">
-            <span>3Dキューブバトル＆攻略 v1.4.9</span>
+            <span>3Dキューブバトル＆攻略 v1.5.0</span>
             <a href="https://os-g1.com/cube/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
           </div>
         </div>
