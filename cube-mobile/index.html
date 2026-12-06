@@ -15,8 +15,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-Q7qlT_ah.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bl2IMKEf.css">
+    <script type="module" crossorigin src="./assets/index-CG5hsldz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LAAHqIpy.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -362,16 +362,16 @@
           <!-- ① バトル設定・開始メニュー -->
           <div id="battle-menu-view" class="battle-menu-view">
             <div id="battle-rule-card" class="battle-rule-card">
-              <div class="battle-rule-item">💥 <strong>6面不要！1列・1面・⚡光隣接</strong>で連鎖ポイント＆3種妨害攻撃！</div>
-              <div class="battle-rule-item">🌪️ 強制回転 · 🕶️ モノクロ化 · 🔄 操作反転の3種妨害＆💡1手アシスト！</div>
+              <div class="battle-rule-item">⚔️ <strong>指で自由に動かして3個以上消し！</strong>連鎖ビームで相手HPを削りK.O.せよ！</div>
+              <div class="battle-rule-item">🛡️ 攻撃予告を2連鎖で<strong>相殺1.5倍返し</strong>＆満タンで<strong>⚡必殺バースト</strong>発射！</div>
             </div>
 
             <div class="battle-diff-box">
               <span class="ta-name-label">バトルルール（<strong id="battle-size-label">3×3</strong>）</span>
               <div class="battle-diff-grid three-col" role="group" aria-label="バトルルール">
                 <button type="button" class="diff-btn active" data-battle-diff="puyo">
-                  <strong>💥 ぷよライン</strong>
-                  <span>60秒・1列消し連鎖</span>
+                  <strong>⚔️ パズル対戦</strong>
+                  <span>動かして連鎖・K.O.</span>
                 </button>
                 <button type="button" class="diff-btn" data-battle-diff="beginner">
                   <strong>🔰 初心者6面</strong>
@@ -384,22 +384,22 @@
               </div>
             </div>
 
-            <!-- 同時キューブ個数（基本1個 → レベルUPで最大3個同時スワイプ解放！） -->
+            <!-- バトル強化枠（パズル対戦＝⚡スパーク数＆操作時間UP / 6面対戦＝同時キューブ数1〜3個） -->
             <div class="battle-diff-box">
               <div class="battle-level-head">
-                <span class="ta-name-label">同時キューブ数（<strong id="battle-level-progress">Lv.1 · 次Lvまで100XP</strong>）</span>
+                <span class="ta-name-label"><span id="battle-tier-title">⚡ スパーク強化</span>（<strong id="battle-level-progress">Lv.1 · 次Lvまで100XP</strong>）</span>
               </div>
-              <div class="battle-cube-count-grid" role="group" aria-label="同時キューブ個数">
+              <div class="battle-cube-count-grid" role="group" aria-label="レベル強化選択">
                 <button type="button" class="cube-cnt-btn active" data-cube-count="1">
-                  <strong>🧊 1個</strong>
+                  <strong id="cube-cnt-1-title">⚡×1個</strong>
                   <span>基本 (Lv.1〜)</span>
                 </button>
                 <button type="button" class="cube-cnt-btn" data-cube-count="2">
-                  <strong>🧊×2個</strong>
+                  <strong id="cube-cnt-2-title">⚡×2個</strong>
                   <span id="cube-cnt-2-sub">Lv.2解放 / お試し可</span>
                 </button>
                 <button type="button" class="cube-cnt-btn" data-cube-count="3">
-                  <strong>🧊×3個</strong>
+                  <strong id="cube-cnt-3-title">⚡×3個</strong>
                   <span id="cube-cnt-3-sub">Lv.3解放 / お試し可</span>
                 </button>
               </div>
@@ -556,11 +556,14 @@
           </div>
 
           <div class="lb-footer-bar">
-            <span>3Dキューブバトル＆攻略 v1.3.1</span>
+            <span>3Dキューブバトル＆攻略 v1.4.0</span>
             <a href="https://os-g1.com/cube/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
           </div>
         </div>
       </div>
+
+      <!-- パズドラ式 4人対戦バトルアリーナ（HP/K.O.・予告相殺・必殺バースト） -->
+      <div id="puzzle-battle-arena" class="pb-arena" style="display: none;"></div>
     </div>
 
   </body>
