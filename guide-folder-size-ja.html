@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Googleドライブのフォルダ容量を確認する3つの方法【2026年最新・無料】 | Drive Size Pro</title>
+    <meta name="description" content="Googleドライブでフォルダごとの容量（サイズ）が見えない原因と、無料で安全に確認・整理する3つの方法を徹底比較。外部サーバー送信ゼロで400万ファイルに対応し、重複の0Bショートカット置換・隠れ容量（ゴミ箱/迷子/0B破損）まで整理できる方法も解説します。">
+    <meta name="keywords" content="Googleドライブ, フォルダ 容量 見る, フォルダ サイズ 確認, Googleドライブ 容量 いっぱい, 容量 減らない, 重複ファイル 削除, Chrome拡張機能, Drive Size Pro">
+    <link rel="canonical" href="https://os-g1.com/guide-folder-size-ja.html">
+    <link rel="alternate" hreflang="ja" href="https://os-g1.com/guide-folder-size-ja.html">
+    <link rel="alternate" hreflang="en" href="https://os-g1.com/how-to-see-folder-size-google-drive.html">
+    <link rel="alternate" hreflang="x-default" href="https://os-g1.com/how-to-see-folder-size-google-drive.html">
+    <meta property="og:title" content="Googleドライブのフォルダ容量を確認する3つの方法【2026年最新・無料】">
+    <meta property="og:description" content="フォルダごとの合計容量を一目で確認し、外部サーバーに一切データを送らず安全にGoogleドライブの空き容量を増やす方法を解説。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://os-g1.com/guide-folder-size-ja.html">
+    <meta property="og:image" content="https://os-g1.com/ogp_banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://os-g1.com/ogp_banner.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="icon32.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .seo-article { max-width: 860px; margin: 110px auto 80px; padding: 0 20px; color: #e2e8f0; line-height: 1.85; }
+        .seo-breadcrumb { font-size: 13px; color: #94a3b8; margin-bottom: 18px; }
+        .seo-breadcrumb a { color: #7dd3fc; text-decoration: none; }
+        .seo-article h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.3; margin-bottom: 16px; color: #f8fafc; font-weight: 800; }
+        .seo-meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; color: #94a3b8; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .seo-lead { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 20px 24px; margin-bottom: 34px; font-size: 15px; color: #e0f2fe; }
+        .seo-article h2 { font-size: clamp(20px, 3vw, 26px); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 2px solid rgba(56,189,248,0.35); color: #f8fafc; }
+        .seo-article h3 { font-size: 18px; margin: 28px 0 10px; color: #7dd3fc; }
+        .seo-article p { margin-bottom: 16px; color: #cbd5e1; font-size: 15.5px; }
+        .seo-article ul, .seo-article ol { margin: 0 0 20px 22px; color: #cbd5e1; }
+        .seo-article li { margin-bottom: 8px; }
+        .seo-table-wrap { overflow-x: auto; margin: 24px 0 32px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 14px; background: rgba(15,23,42,0.7); }
+        .seo-table th, .seo-table td { padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+        .seo-table th { background: rgba(30,41,59,0.95); color: #f8fafc; font-weight: 700; white-space: nowrap; }
+        .seo-table tr.highlight-row { background: rgba(16,185,129,0.12); }
+        .seo-cta-box { margin: 36px 0; padding: 28px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(16,185,129,0.15)); border: 1px solid rgba(56,189,248,0.45); text-align: center; }
+        .seo-cta-box h3 { color: #f8fafc; margin-top: 0; font-size: 21px; }
+        .seo-cta-box p { color: #e2e8f0; margin-bottom: 18px; }
+        .seo-shot { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); margin: 20px 0 28px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+        .seo-faq-item { background: rgba(30,41,59,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+        .seo-faq-item h3 { margin: 0 0 8px; font-size: 16px; color: #f8fafc; }
+        .seo-faq-item p { margin: 0; font-size: 14.5px; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Googleドライブ公式画面でフォルダの容量が表示されないのはなぜですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googleドライブの標準Web画面ではファイル単体のサイズしか表示されず、フォルダ配下のサブフォルダを含めた合計サイズを自動計算する機能が用意されていないためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Drive Size Pro はファイル名やデータを外部サーバーに送信しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。スキャン処理はご自身のGoogleアカウント内のApps Scriptだけで完結し、集計・表示はすべてブラウザのIndexedDB上で動作するため、外部サーバーへのデータ送信は一切ありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "重複ファイルを整理するとき、フォルダ構成を壊さずに容量を減らせますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。Drive Size Pro の「0Bショートカット置換」を使うと、原本ファイルを1つ残して他のコピーをGoogle公式の0バイトショートカットに置き換えるため、元のフォルダ構成やリンク導線を保ったまま空き容量を回復できます。30日間の1クリックUndoとJSONバックアップにも対応しています。"
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="icon48.png" alt="Drive Size Pro" class="nav-icon">
+                <span>Drive Size Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">トップ</a>
+                <a href="how-to-see-folder-size-google-drive.html">🌐 English Guide</a>
+                <a href="privacy.html">プライバシー</a>
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc?utm_source=osg1_seo&utm_medium=guide&utm_campaign=ja_folder_size_nav" target="_blank" rel="noopener noreferrer" class="nav-cta">無料で追加</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="seo-article">
+        <div class="seo-breadcrumb">
+            <a href="/">Drive Size Pro トップ</a> &rsaquo; Googleドライブのフォルダ容量を確認する方法
+        </div>
+
+        <h1>Googleドライブのフォルダ容量を確認する3つの方法【2026年最新・無料】</h1>
+        <div class="seo-meta">
+            <span>📅 最終更新：2026年12月</span>
+            <span>🏷️ Google Drive 容量管理ガイド</span>
+            <a href="how-to-see-folder-size-google-drive.html" style="color:#7dd3fc;">🌐 Read in English</a>
+        </div>
+
+        <div class="seo-lead">
+            <strong>結論：</strong>Googleドライブの標準画面ではフォルダごとの合計容量は表示されません。<br>
+            もっとも手軽かつ安全に「どのフォルダが何GB使っているか」を画面上で直接確認するには、<strong>外部サーバー送信ゼロの無料Chrome拡張機能「Drive Size Pro」</strong>を使う方法が最短です。
+        </div>
+
+        <h2>なぜGoogleドライブ公式ではフォルダ容量が見えないのか？</h2>
+        <p>Googleドライブの無料枠（15GB）やGoogle Oneの契約容量がいっぱいになったとき、「どのフォルダが原因なのか」を調べようとしても、ファイル一覧の「ファイルサイズ」列はフォルダに対して<strong>「—（ハイフン）」</strong>としか表示されません。</p>
+        <p>そのため、何階層もあるサブフォルダを1つずつ開いて確認する羽目になりがちです。さらに厄介なことに、以下のような<strong>「公式画面の死角」</strong>も容量を圧迫します。</p>
+        <ul>
+            <li><strong>小粒大量フォルダ（スウォーム）</strong>：1枚数MBの写真やログが数千〜数万個集まり、気づかぬうちに数十GBを消費しているフォルダ</li>
+            <li><strong>過去リビジョン（古い版）</strong>：動画・PDF・PSD・CADなどを上書き保存した裏側に溜まる過去バージョン</li>
+            <li><strong>迷子ファイル（孤立ファイル）</strong>：親フォルダが消えて画面から見えないのに自分の容量だけ消費しているファイル</li>
+            <li><strong>ゴミ箱の消し忘れ</strong>：削除したつもりでも30日間ゴミ箱に残り、契約容量を消費し続けているデータ</li>
+        </ul>
+
+        <h2>Googleドライブのフォルダ容量を確認する3つの方法【比較表】</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>方法</th>
+                        <th>フォルダ合計容量</th>
+                        <th>PC空き容量不要</th>
+                        <th>外部サーバー送信</th>
+                        <th>重複・隠れ容量整理</th>
+                        <th>料金</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>① 公式「保存容量」画面</td>
+                        <td>❌ 非対応（単体のみ）</td>
+                        <td>✅ 不要</td>
+                        <td>なし</td>
+                        <td>❌ なし</td>
+                        <td>無料</td>
+                    </tr>
+                    <tr>
+                        <td>② パソコン版 Google ドライブ</td>
+                        <td>△ ミラー同期が必要</td>
+                        <td>❌ 大量消費</td>
+                        <td>なし</td>
+                        <td>❌ なし</td>
+                        <td>無料</td>
+                    </tr>
+                    <tr>
+                        <td>外部Webクリーナー（SaaS型）</td>
+                        <td>✅ 対応</td>
+                        <td>✅ 不要</td>
+                        <td>⚠️ 外部OAuth付与</td>
+                        <td>△ 無料枠に件数制限</td>
+                        <td>有料中心</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>③ Drive Size Pro（Chrome拡張）</strong></td>
+                        <td><strong>✅ 画面上に直接表示</strong></td>
+                        <td><strong>✅ 不要（IndexedDB）</strong></td>
+                        <td><strong>✅ 完全ゼロ</strong></td>
+                        <td><strong>✅ 0Bショートカット・Undo・過去版</strong></td>
+                        <td><strong>✅ 全機能無料</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>方法1：Google公式の「保存容量」画面を見る（単体巨大ファイルのみ）</h3>
+        <p>Googleドライブ左メニューの「保存容量」を開くと、容量の大きい<strong>単体ファイル順</strong>に並び替えられます。数GBの動画ファイルが数本あるだけならこれでも見つかりますが、フォルダごとの合計サイズや小ファイル大量フォルダは一切わかりません。</p>
+
+        <h3>方法2：パソコン版 Google ドライブでローカルから調べる</h3>
+        <p>PCに「パソコン版 Google ドライブ」を入れてミラーリング同期すれば、WindowsのエクスプローラーやMacのFinderからフォルダのプロパティを確認できます。ただし、<strong>ドライブと同じ容量だけPC本体のSSD/HDDを消費する</strong>ため、100GB〜数TBのドライブには不向きです。</p>
+
+        <h3>方法3：Drive Size Pro でGoogleドライブ画面上に直接表示する（おすすめ）</h3>
+        <p><strong>Drive Size Pro</strong> は、Googleドライブの通常の画面を開いたまま、各フォルダ名の横に<strong>合計容量とファイル数を直接表示</strong>できる無料のChrome拡張機能です。</p>
+        <img src="store_screenshot_1.png" alt="Drive Size Pro でGoogleドライブのフォルダ容量と内訳グラフを表示した画面" class="seo-shot" loading="lazy">
+
+        <ul>
+            <li><strong>外部サーバー送信ゼロの完全自己完結設計</strong>：ご自身のGoogleアカウント内（個人コピーのApps Script）とブラウザのIndexedDBだけで完結。ファイル名やデータが開発者・第三者のサーバーへ送られることは一切ありません。</li>
+            <li><strong>400万ファイル・数TB規模に対応</strong>：省メモリ設計（約50MB）でタブが落ちず、2回目以降は差分同期（Delta Sync）で数秒で最新化できます。</li>
+            <li><strong>超高速「複合詳細フィルタ」（v4.8新機能）</strong>：サイズ範囲・種類・放置期間・消費区分（消費あり／0B無料枠）を組み合わせて追加通信ゼロで瞬時に絞り込めます。</li>
+            <li><strong>隠れ容量専用ビュー</strong>：ゴミ箱の消費容量と公式ゴミ箱ジャンプ、迷子ファイル（<code>is:unorganized</code>）、0B破損ファイル候補、空フォルダを1画面で総点検できます。</li>
+            <li><strong>0Bショートカット置換 ＆ 30日1クリックUndo（JSONバックアップ対応）</strong>：重複ファイルを消してもフォルダ構成が壊れないよう、原本を1つ残してコピーをGoogle公式の0バイトショートカットへ置換できます。万が一戻したくなっても30日間いつでも1クリックで復元可能です。</li>
+        </ul>
+
+        <div class="seo-cta-box">
+            <h3>Googleドライブの「どこが重い？」を今すぐ解決</h3>
+            <p>全機能無料・広告なし・外部サーバー送信ゼロ。Chromeに追加して数分でドライブ全体が丸見えになります。</p>
+            <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc?utm_source=osg1_seo&utm_medium=guide&utm_campaign=ja_folder_size_cta" target="_blank" rel="noopener noreferrer" class="btn-primary btn-large">
+                Chrome Web Store で無料追加する ↗
+            </a>
+        </div>
+
+        <h2>よくある質問（FAQ）</h2>
+        <div class="seo-faq-item">
+            <h3>Q. 自分のGoogleドライブのデータが外部に漏れる心配はありませんか？</h3>
+            <p>ありません。Drive Size Pro は外部サーバーを一切持たず、あなた自身のGoogleアカウント内にコピーした専用スキャナーとブラウザ内IndexedDBだけで処理が完結します。</p>
+        </div>
+        <div class="seo-faq-item">
+            <h3>Q. 「消したのに容量が増えない」ファイルを見分けられますか？</h3>
+            <p>はい。Googleドライブでは共有元オーナー負担のファイルや2021年以前の特典写真など、実サイズがあっても自分の契約容量を0Bしか消費しないデータがあります。Drive Size Pro は「消費容量」と「0B無料枠」を明確に区別して表示するため、本当に空き容量が増えるファイルだけに絞って整理できます。</p>
+        </div>
+        <div class="seo-faq-item">
+            <h3>Q. 誤って消してしまった場合は元に戻せますか？</h3>
+            <p>整理機能はすべて完全削除ではなく安全にゴミ箱へ移動します。さらに30日間の1クリックUndo復元履歴を備えており、履歴をJSONファイルとしてローカル保存・復元することも可能です。</p>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="icon48.png" alt="Drive Size Pro" class="footer-icon">
+                    <span>Drive Size Pro</span>
+                </div>
+                <p class="footer-copy">&copy; 2026 Drive Size Pro. All rights reserved. Contact: <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a></p>
+                <div class="footer-links">
+                    <a href="/">トップ</a>
+                    <a href="how-to-see-folder-size-google-drive.html">English Guide</a>
+                    <a href="privacy.html">プライバシーポリシー</a>
+                    <a href="terms.html">利用規約</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
