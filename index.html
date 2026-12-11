@@ -67,7 +67,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
-                    <span data-ja="Chrome Web Store 公開中 · v4.7.1" data-en="Live on Chrome Web Store · v4.7.1">Chrome Web Store 公開中 · v4.7.1</span>
+                    <span data-ja="Chrome Web Store 公開中 · v4.7.2" data-en="Live on Chrome Web Store · v4.7.2">Chrome Web Store 公開中 · v4.7.2</span>
                 </div>
                 <h1 data-html-ja='Google Drive の<br><span class="gradient-text">容量の謎を</span><br>一瞬で解き明かす'
                     data-html-en='See Google Drive<br><span class="gradient-text">Folder Sizes</span><br>at a Glance'>
@@ -225,10 +225,10 @@
                     <div class="feature-icon-wrap">
                         <div class="feature-icon">🐜</div>
                     </div>
-                    <h3 data-ja="小粒大量 ＆ 0B無料枠 判別" data-en="Small-File Swarms &amp; 0B Free Filter">小粒大量 ＆ 0B無料枠 判別</h3>
-                    <p data-ja="5MB未満の小ファイルが密集してギガ単位を食う死角フォルダを抽出。さらに「消しても容量が増えない 0B 無料枠」も明確に見分けます。"
-                       data-en="Spot folders packed with thousands of small (<5MB) files, and clearly separate 0-byte quota-exempt items so you only delete what actually frees space.">
-                        5MB未満の小ファイルが密集してギガ単位を食う死角フォルダを抽出。さらに「消しても容量が増えない 0B 無料枠」も明確に見分けます。
+                    <h3 data-ja="小粒大量・迷子（孤立）・0B無料枠 判別" data-en="Small Swarms, Orphaned &amp; 0B Free">小粒大量・迷子（孤立）・0B無料枠 判別</h3>
+                    <p data-ja="5MB未満の小ファイル密集フォルダ、親を失った迷子ファイル（is:unorganized）、空フォルダ、さらに「消しても容量が増えない 0B 無料枠」まで一発で炙り出します。"
+                       data-en="Spot small-file (<5MB) swarms, parentless orphaned files (is:unorganized), empty folders, and 0-byte quota-exempt items so you only delete what actually frees space.">
+                        5MB未満の小ファイル密集フォルダ、親を失った迷子ファイル（is:unorganized）、空フォルダ、さらに「消しても容量が増えない 0B 無料枠」まで一発で炙り出します。
                     </p>
                 </div>
                 <div class="feature-card">
@@ -455,6 +455,13 @@
                     </p>
                 </div>
                 <div class="data-safety-card">
+                    <h3 data-ja="👁️ コード 100% 目視監査可能" data-en="👁️ 100% Inspectable Scanner Code">👁️ コード 100% 目視監査可能</h3>
+                    <p data-ja="スキャナーはあなたの Google スプレッドシート内の Apps Script として動くため、「拡張機能 → Apps Script」から全コードを1行残らず確認できます。要求する具体的な OAuth スコープもポリシーに全開示しています。"
+                       data-en="Because the scanner runs inside your own Google Sheet, you can audit every single line under Extensions → Apps Script. All exact OAuth scopes are transparently documented in our Privacy Policy.">
+                        スキャナーはあなたの Google スプレッドシート内の Apps Script として動くため、「拡張機能 → Apps Script」から全コードを1行残らず確認できます。要求する具体的な OAuth スコープもポリシーに全開示しています。
+                    </p>
+                </div>
+                <div class="data-safety-card">
                     <h3 data-ja="🛡️ 確認時のみの安全な整理動作" data-en="🛡️ Safe, User-Initiated Cleanup">🛡️ 確認時のみの安全な整理動作</h3>
                     <p data-ja="スキャン時はメタデータのみを読み取りファイルに一切触れません。ゴミ箱移動・0Bショートカット置換・過去版削除は、画面上で対象を選択し確認ボタンを押した時だけ実行されます。"
                        data-en="Scanning strictly reads metadata without modifying files. Moving items to Trash, creating 0B shortcuts, or removing old revisions only run when you explicitly select and confirm.">
@@ -527,13 +534,25 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        <span data-ja="Google Workspace（会社・学校アカウント）でも使えますか？" data-en="Does it work with Google Workspace accounts?">Google Workspace（会社・学校アカウント）でも使えますか？</span>
+                        <span data-ja="Apps Script の 6 分実行制限や API 上限で途中で止まりませんか？" data-en="Will it hit Apps Script's 6-minute execution limit or API quotas?">Apps Script の 6 分実行制限や API 上限で途中で止まりませんか？</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p data-ja="はい、個人の Google アカウントと Google Workspace アカウントの両方に対応しており、/u/0/・/u/1/ 等の複数アカウント切り替え時もデータを自動分離して保持します。"
-                           data-en="Yes! It works with both personal Google accounts and Google Workspace accounts, automatically isolating data when switching between /u/0/, /u/1/, etc.">
-                            はい、個人の Google アカウントと Google Workspace アカウントの両方に対応しており、/u/0/・/u/1/ 等の複数アカウント切り替え時もデータを自動分離して保持します。
+                        <p data-ja="ご安心ください。ネイティブ Drive v3 サービスを使用することで UrlFetch 制限（1日2万回）を 0 回消費でバイパスし、さらに並列タイムシャード分割と自動チェックポイント再開により 6 分上限を跨ぐ超巨大ドライブでも安全に完走します。"
+                           data-en="No worries! By using Google's native Advanced Drive Service (v3), it bypasses the 20k/day UrlFetch quota (0 calls used), and parallel time-sharded checkpointing safely resumes across Apps Script's 6-minute limit.">
+                            ご安心ください。ネイティブ Drive v3 サービスを使用することで UrlFetch 制限（1日2万回）を 0 回消費でバイパスし、さらに並列タイムシャード分割と自動チェックポイント再開により 6 分上限を跨ぐ超巨大ドライブでも安全に完走します。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span data-ja="Google Workspace や共有ドライブ（Shared Drives）でも使えますか？" data-en="Does it work with Google Workspace and Shared Drives?">Google Workspace や共有ドライブ（Shared Drives）でも使えますか？</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-ja="個人アカウント・Google Workspace アカウントの「マイドライブ」に完全対応しており、/u/0/・/u/1/ 等の複数アカウントも自動分離して保持します。（※チーム用の「共有ドライブ / Shared Drives」対応は今後のロードマップで検討中です）"
+                           data-en="It fully supports My Drive on both personal and Google Workspace accounts with automatic /u/0/, /u/1/ isolation. (Organization Shared Drives support is currently on our future roadmap.)">
+                            個人アカウント・Google Workspace アカウントの「マイドライブ」に完全対応しており、/u/0/・/u/1/ 等の複数アカウントも自動分離して保持します。（※チーム用の「共有ドライブ / Shared Drives」対応は今後のロードマップで検討中です）
                         </p>
                     </div>
                 </div>

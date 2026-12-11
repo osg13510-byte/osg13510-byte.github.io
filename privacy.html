@@ -47,7 +47,7 @@
                     <h1>プライバシーポリシー / Privacy Policy</h1>
                     <p class="legal-meta">
                         対象アプリ（Application）: <strong>Drive Size Pro</strong>（Extension ID: <code>hoicecmnedhbmppcciljddgcfgcpcboc</code>）<br>
-                        最終更新日（Last Updated）: 2026年12月5日 / December 5, 2026
+                        最終更新日（Last Updated）: 2026年12月10日 / December 10, 2026
                     </p>
                 </header>
 
@@ -87,6 +87,55 @@
                             </tr>
                         </tbody>
                     </table>
+                </section>
+
+                <section class="legal-section">
+                    <h2>1.5. 使用する具体的な権限（OAuth スコープ・拡張機能権限）と透明性 / Exact Permissions &amp; Code Transparency</h2>
+                    <p>
+                        本拡張機能およびユーザー専用スキャナーシートが要求する権限は以下の通りです。なお、スキャナーの Google Apps Script コードは<strong>ご自身のスプレッドシート内「拡張機能 → Apps Script」から全行そのまま目視で確認・監査</strong>できます。
+                    </p>
+                    <table class="scope-table">
+                        <thead>
+                            <tr>
+                                <th>権限 / Scope or Permission</th>
+                                <th>利用目的 / Exact Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/drive</span></td>
+                                <td>
+                                    ユーザー自身の Google ドライブ（マイドライブ）のメタデータ集計、およびユーザーが画面上で明示的に承認した「ゴミ箱移動」「0B ショートカット作成」「過去リビジョン削除」「Undo 復元」の実行。<br>
+                                    <em>(Reads file metadata in your My Drive, and executes user-confirmed Trash, 0-byte Shortcut creation, old revision deletion, and Undo restoration.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/spreadsheets</span></td>
+                                <td>
+                                    コピーした専用スキャナーシート上の進捗表示セルおよび結果出力セルの更新のみに使用します。<br>
+                                    <em>(Updates progress and output cells strictly inside your copied scanner spreadsheet.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/script.external_request</span></td>
+                                <td>
+                                    Advanced Drive Service（Drive v3）が無効な環境でのフォールバック API 呼び出し専用です。Drive v3 有効時はネイティブ API により <code>UrlFetchApp</code> クォータを消費せず（0回）動作します。<br>
+                                    <em>(Fallback API transport only when Advanced Drive Service v3 is disabled; consumes 0 UrlFetch quota when Drive v3 is enabled.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">Chrome: storage / unlimitedStorage / alarms</span></td>
+                                <td>
+                                    ブラウザ内 IndexedDB / <code>chrome.storage.local</code> への大容量キャッシュ・Undo 履歴保存およびバックグラウンド差分同期スケジューリングに使用します。<br>
+                                    <em>(Local IndexedDB caching, 30-day Undo history storage, and lightweight delta-sync scheduling.)</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:12px;">
+                        <strong>対象範囲とクォータ設計（Scope &amp; Quotas）:</strong> 現在は個人の「マイドライブ（My Drive）」を対象としています（共有ドライブ／Shared Drives 対応は今後のロードマップで検討中）。Google Apps Script の 1 回 6 分実行上限に対しては、<strong>並列タイムシャード分割スキャン＋自動中断・再開（チェックポイント）＋2回目以降の約2秒差分同期</strong>により、数百万ファイル規模でも安全に完走する設計を採用しています。<br>
+                        <em>(Currently supports personal &amp; Workspace My Drive; Shared Drives support is on our roadmap. Apps Script's 6-minute execution limit is handled via parallel time-sharded scanning, checkpoint resume, and 2-second delta sync.)</em>
+                    </p>
                 </section>
 
                 <section class="legal-section">
