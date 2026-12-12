@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drive Size Pro — Google Drive Folder Size Analyzer &amp; Smart 0B Cleanup</title>
-    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。外部サーバー送信ゼロの完全自己完結設計で400万ファイルに対応し、重複の0Bショートカット置換・30日Undo・過去リビジョン整理まで完結する無料Chrome拡張機能。">
-    <meta name="keywords" content="Google Drive, フォルダサイズ, Folder Size, Chrome拡張機能, 容量管理, 重複ファイル, ショートカット置換, 過去リビジョン, Drive Size Pro">
+    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。v5.0.0では新タブ「📸 メディア」で写真・動画をEXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロの無料Chrome拡張機能。">
+    <meta name="keywords" content="Google Drive, フォルダサイズ, Folder Size, Chrome拡張機能, 容量管理, 重複ファイル, ショートカット置換, 過去リビジョン, 写真整理, Googleフォト移行, Drive Size Pro">
     <link rel="canonical" href="https://os-g1.com/drive-size-pro/">
-    <meta property="og:title" content="Drive Size Pro — Google Drive Folder Size Analyzer &amp; 0B Cleanup">
-    <meta property="og:description" content="See Google Drive folder sizes inline, scale to 4M+ files with zero external servers, and replace duplicates with 0-byte shortcuts backed by 1-click Undo.">
+    <meta property="og:title" content="Drive Size Pro v5.0 — Google Drive Folder Size Analyzer &amp; Media Organizer">
+    <meta property="og:description" content="See Google Drive folder sizes inline, organize photos &amp; videos by EXIF date/GPS/camera with Google Photos staging, and replace duplicates with 0-byte shortcuts backed by 1-click Undo.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://os-g1.com/drive-size-pro/">
     <meta property="og:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
@@ -67,7 +67,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
-                    <span data-ja="Chrome Web Store 公開中 · v4.8.0" data-en="Live on Chrome Web Store · v4.8.0">Chrome Web Store 公開中 · v4.8.0</span>
+                    <span data-ja="Chrome Web Store 公開中 · v5.0.0 大型アップデート" data-en="Live on Chrome Web Store · v5.0.0 Major Update">Chrome Web Store 公開中 · v5.0.0 大型アップデート</span>
                 </div>
                 <h1 data-html-ja='Google Drive の<br><span class="gradient-text">容量の謎を</span><br>一瞬で解き明かす'
                     data-html-en='See Google Drive<br><span class="gradient-text">Folder Sizes</span><br>at a Glance'>
@@ -76,10 +76,10 @@
                     一瞬で解き明かす
                 </h1>
                 <p class="hero-subtitle"
-                   data-html-ja="どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>外部サーバー送信ゼロで 400万ファイル・数TB規模に対応し、重複コピーの「0Bショートカット置換」や過去リビジョン整理まで完結します。"
-                   data-html-en="Displays aggregated folder sizes and file counts directly inside Google Drive.<br>100% self-contained with zero external servers—scales to 4M+ files &amp; multi-TB Drives, with 0-byte shortcut replacement and 1-click Undo.">
+                   data-html-ja="どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>v5.0 では新タブ「📸 メディア」で写真・動画を EXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。"
+                   data-html-en="Displays aggregated folder sizes and file counts directly inside Google Drive.<br>New in v5.0: Organize scattered photos &amp; videos by EXIF date, GPS, and camera model with Google Photos staging—100% self-contained with zero external servers, scaling to 4M+ files.">
                     どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>
-                    外部サーバー送信ゼロで 400万ファイル・数TB規模に対応し、重複コピーの「0Bショートカット置換」や過去リビジョン整理まで完結します。
+                    v5.0 では新タブ「📸 メディア」で写真・動画を EXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。
                 </p>
                 <p class="hero-subtitle-en">
                     <strong>100% Self-Contained Architecture:</strong> Your private scanner runs strictly inside your own Google account, and all indexing runs locally in browser IndexedDB.
@@ -123,18 +123,18 @@
             <div class="hero-visual">
                 <div class="hero-screenshot-wrapper">
                     <div class="screenshot-glow"></div>
-                    <img src="store_screenshot_1.png"
-                         data-img-ja="store_screenshot_1.png"
-                         data-img-en="store_screenshot_en_1.png"
-                         data-alt-ja="Drive Size Pro のフォルダ容量表示とドーナツチャート分析画面"
-                         data-alt-en="Drive Size Pro inline folder sizes and breakdown chart"
-                         alt="Drive Size Pro のフォルダ容量表示とドーナツチャート分析画面"
+                    <img src="store_screenshots_v500/ja_01_breakdown.png"
+                         data-img-ja="store_screenshots_v500/ja_01_breakdown.png"
+                         data-img-en="store_screenshots_v500/en_01_breakdown.png"
+                         data-alt-ja="Drive Size Pro v5.0 のフォルダ容量表示と内訳ドーナツチャート画面"
+                         data-alt-en="Drive Size Pro v5.0 inline folder sizes and breakdown chart"
+                         alt="Drive Size Pro v5.0 のフォルダ容量表示と内訳ドーナツチャート画面"
                          class="hero-screenshot" loading="eager">
                     <div class="floating-card card-1">
-                        <span class="card-icon">📊</span>
+                        <span class="card-icon">📸</span>
                         <div>
-                            <span class="card-title" data-ja="2.37 TB · 400万件対応" data-en="2.37 TB · 4M+ Files">2.37 TB · 400万件対応</span>
-                            <span class="card-desc" data-ja="2回目以降は2秒差分更新" data-en="2s Fast Delta Refresh">2回目以降は2秒差分更新</span>
+                            <span class="card-title" data-ja="v5.0 メディア整理タブ" data-en="v5.0 Media Organizer">v5.0 メディア整理タブ</span>
+                            <span class="card-desc" data-ja="EXIF・GPS仕分け＆フォト移行" data-en="EXIF/GPS Filter &amp; Photos Staging">EXIF・GPS仕分け＆フォト移行</span>
                         </div>
                     </div>
                     <div class="floating-card card-2">
@@ -197,9 +197,20 @@
                     data-html-en='Visualize &amp; Clean Up<br><span class="gradient-text">Without Compromises</span>'>
                     Drive Size Pro で<br><span class="gradient-text">可視化も整理も完結</span>
                 </h2>
-                <p class="section-desc" data-ja="可視化から安全な容量解放まで揃った 6 つのコア機能" data-en="Six powerful capabilities engineered for speed, safety, and multi-TB Drives">可視化から安全な容量解放まで揃った 6 つのコア機能</p>
+                <p class="section-desc" data-ja="可視化・写真動画整理から安全な容量解放まで揃った 7 つのコア機能" data-en="Seven powerful capabilities engineered for speed, photo/video organization, and multi-TB Drives">可視化・写真動画整理から安全な容量解放まで揃った 7 つのコア機能</p>
             </div>
             <div class="features-grid">
+                <div class="feature-card feature-card-large">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">📸</div>
+                    </div>
+                    <h3 data-ja="メディア整理タブ ＆ Googleフォト移行準備（EXIF・GPS仕分け）" data-en="Media Organizer Tab &amp; Google Photos Staging (EXIF / GPS)">メディア整理タブ ＆ Googleフォト移行準備（EXIF・GPS仕分け）</h3>
+                    <p data-ja="Googleドライブ全体に散らばる写真・動画をサムネイル付きギャラリーで横断一覧。オンデマンド詳細解析で「撮影日(EXIF)あり／なし」「GPSあり／なし」「カメラ機種」「動画時間」「スクショ」「RAW」を一瞬で仕分け、選んだファイルだけを「移動（容量増えず・1クリック復元可）」または「コピー」で Googleフォト移行フォルダへまとめられます。"
+                       data-en="Browse all photos &amp; videos across your Drive in a thumbnail gallery or list. Run on-demand EXIF scanning to filter by capture date, GPS tag, camera model, video duration, screenshots, or RAW files—then stage selected items for Google Photos using Move mode (zero extra quota + 1-click restore) or Copy mode.">
+                        Googleドライブ全体に散らばる写真・動画をサムネイル付きギャラリーで横断一覧。オンデマンド詳細解析で「撮影日(EXIF)あり／なし」「GPSあり／なし」「カメラ機種」「動画時間」「スクショ」「RAW」を一瞬で仕分け、選んだファイルだけを「移動（容量増えず・1クリック復元可）」または「コピー」で Googleフォト移行フォルダへまとめられます。
+                    </p>
+                    <div class="feature-tag" data-ja="v5.0 新機能" data-en="New in v5.0">v5.0 新機能</div>
+                </div>
                 <div class="feature-card feature-card-large">
                     <div class="feature-icon-wrap">
                         <div class="feature-icon">🔗</div>
@@ -255,10 +266,10 @@
                     <div class="feature-icon-wrap">
                         <div class="feature-icon">⚡</div>
                     </div>
-                    <h3 data-ja="400万件対応 IndexedDB ＆ 超高速「複合詳細フィルタ」・2秒差分更新" data-en="4M+ File IndexedDB Engine, Instant Multi-Criteria Filter &amp; 2s Delta Sync">400万件対応 IndexedDB ＆ 超高速「複合詳細フィルタ」・2秒差分更新</h3>
-                    <p data-ja="ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、サイズ範囲×種類×放置期間×消費区分による複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。2回目以降は変更差分だけを約2秒で高速同期し、マルチアカウントも自動で分離保存します。"
-                       data-en="Powered by local IndexedDB (~50 MB RAM footprint on 4M+ files), enabling instant multi-criteria filtering (size range, file type, unmodified age, and quota usage) in milliseconds with zero extra API calls. Fast delta sync refreshes changes in 2–5 seconds with automatic per-account isolation.">
-                        ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、サイズ範囲×種類×放置期間×消費区分による複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。2回目以降は変更差分だけを約2秒で高速同期し、マルチアカウントも自動で分離保存します。
+                    <h3 data-ja="400万件対応 IndexedDB ＆ 複合詳細フィルタ・実画像PiPガイド・8方向リサイズ" data-en="4M+ File IndexedDB Engine, Instant Multi-Criteria Filter &amp; Visual PiP Setup">400万件対応 IndexedDB ＆ 複合詳細フィルタ・実画像PiPガイド・8方向リサイズ</h3>
+                    <p data-ja="ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、サイズ×種類×放置期間×消費区分による複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.0 では実画像付きPiPセットアップガイド・自動更新引き継ぎ・8方向リサイズパネルも搭載し、2回目以降は変更差分だけを約2秒で高速同期します。"
+                       data-en="Powered by local IndexedDB (~50 MB RAM footprint on 4M+ files), enabling instant multi-criteria filtering in milliseconds with zero extra API calls. v5.0 also adds visual Picture-in-Picture setup guides, seamless auto-sync handoff, 8-way panel resizing, and 2-second delta refresh across accounts.">
+                        ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、サイズ×種類×放置期間×消費区分による複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.0 では実画像付きPiPセットアップガイド・自動更新引き継ぎ・8方向リサイズパネルも搭載し、2回目以降は変更差分だけを約2秒で高速同期します。
                     </p>
                 </div>
             </div>
@@ -271,43 +282,43 @@
             <div class="section-header">
                 <span class="section-tag" data-ja="📸 スクリーンショット" data-en="📸 Screenshots">📸 スクリーンショット</span>
                 <h2 data-html-ja='実際の<span class="gradient-text">画面をチェック</span>' data-html-en='See It <span class="gradient-text">In Action</span>'>実際の<span class="gradient-text">画面をチェック</span></h2>
-                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル" data-en="Seamless floating analyzer integrated directly into Google Drive">Google Drive 上に違和感なく統合されるダークテーマ分析パネル</p>
+                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.0.0）" data-en="Seamless floating analyzer integrated directly into Google Drive (v5.0.0)">Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.0.0）</p>
             </div>
             <div class="carousel-container">
                 <div class="carousel-track" id="carousel-track">
                     <div class="carousel-slide active">
-                        <img src="store_screenshot_1.png" data-img-ja="store_screenshot_1.png" data-img-en="store_screenshot_en_1.png" data-alt-ja="フォルダ容量表示と内訳ドーナツチャート" data-alt-en="Folder sizes and category breakdown chart" alt="フォルダ容量表示と内訳ドーナツチャート" loading="lazy">
+                        <img src="store_screenshots_v500/ja_01_breakdown.png" data-img-ja="store_screenshots_v500/ja_01_breakdown.png" data-img-en="store_screenshots_v500/en_01_breakdown.png" data-alt-ja="フォルダ容量表示と内訳ドーナツチャート" data-alt-en="Folder sizes and category breakdown chart" alt="フォルダ容量表示と内訳ドーナツチャート" loading="lazy">
                         <div class="slide-caption">
                             <span class="caption-tag" data-ja="内訳・一覧表示" data-en="Breakdown">内訳・一覧表示</span>
                             <p data-ja="フォルダ横への合計容量＆ファイル数表示とカテゴリ別ドーナツチャート" data-en="Inline folder sizes &amp; item counts next to every folder plus category donut chart">フォルダ横への合計容量＆ファイル数表示とカテゴリ別ドーナツチャート</p>
                         </div>
                     </div>
                     <div class="carousel-slide">
-                        <img src="store_screenshot_2.png" data-img-ja="store_screenshot_2.png" data-img-en="store_screenshot_en_2.png" data-alt-ja="重複タブの0Bショートカット置換とUndoバー" data-alt-en="0-Byte Shortcut replacement and 30-day Undo bar" alt="重複タブの0Bショートカット置換とUndoバー" loading="lazy">
+                        <img src="store_screenshots_v500/ja_02_media_v5.png" data-img-ja="store_screenshots_v500/ja_02_media_v5.png" data-img-en="store_screenshots_v500/en_02_media_v5.png" data-alt-ja="v5.0新機能：メディア整理タブとGoogleフォト移行準備" data-alt-en="New in v5.0: Media Organizer tab and Google Photos staging" alt="v5.0新機能：メディア整理タブとGoogleフォト移行準備" loading="lazy">
+                        <div class="slide-caption">
+                            <span class="caption-tag" data-ja="v5.0 メディア整理" data-en="v5.0 Media Tab">v5.0 メディア整理</span>
+                            <p data-ja="ドライブ中の写真・動画を撮影日(EXIF)・GPS・カメラ機種別に仕分け＆Googleフォト移行まとめ" data-en="Organize scattered photos &amp; videos by EXIF date, GPS &amp; camera model with Google Photos staging">ドライブ中の写真・動画を撮影日(EXIF)・GPS・カメラ機種別に仕分け＆Googleフォト移行まとめ</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="store_screenshots_v500/ja_03_duplicates.png" data-img-ja="store_screenshots_v500/ja_03_duplicates.png" data-img-en="store_screenshots_v500/en_03_duplicates.png" data-alt-ja="重複タブの0Bショートカット置換とUndoバー" data-alt-en="0-Byte Shortcut replacement and 30-day Undo bar" alt="重複タブの0Bショートカット置換とUndoバー" loading="lazy">
                         <div class="slide-caption">
                             <span class="caption-tag" data-ja="重複 · 0B置換" data-en="0B Shortcuts">重複 · 0B置換</span>
                             <p data-ja="フルパス比較・ビルド系フォルダ自動保護・0Bショートカット置換＆30日間1クリック復元" data-en="Full folder paths, build-folder protection, 0-byte shortcut replacement &amp; 30-day 1-click Undo">フルパス比較・ビルド系フォルダ自動保護・0Bショートカット置換＆30日間1クリック復元</p>
                         </div>
                     </div>
                     <div class="carousel-slide">
-                        <img src="store_screenshot_3.png" data-img-ja="store_screenshot_3.png" data-img-en="store_screenshot_en_3.png" data-alt-ja="全階層ズーム対応サンバーストマップ" data-alt-en="Full-depth zoomable Sunburst storage map" alt="全階層ズーム対応サンバーストマップ" loading="lazy">
+                        <img src="store_screenshots_v500/ja_04_sunburst.png" data-img-ja="store_screenshots_v500/ja_04_sunburst.png" data-img-en="store_screenshots_v500/en_04_sunburst.png" data-alt-ja="全階層ズーム対応サンバーストマップ" data-alt-en="Full-depth zoomable Sunburst storage map" alt="全階層ズーム対応サンバーストマップ" loading="lazy">
                         <div class="slide-caption">
                             <span class="caption-tag" data-ja="マップタブ" data-en="Sunburst Map">マップタブ</span>
                             <p data-ja="マウスホイールで深い階層まで拡大できる全階層サンバーストマップ" data-en="Interactive scroll-zoom Sunburst Map covering every nested folder depth">マウスホイールで深い階層まで拡大できる全階層サンバーストマップ</p>
                         </div>
                     </div>
                     <div class="carousel-slide">
-                        <img src="store_screenshot_4.png" data-img-ja="store_screenshot_4.png" data-img-en="store_screenshot_en_4.png" data-alt-ja="過去リビジョン隠れ容量と小粒大量フォルダ" data-alt-en="Old revisions cleaner and small-file swarm detector" alt="過去リビジョン隠れ容量と小粒大量フォルダ" loading="lazy">
+                        <img src="store_screenshots_v500/ja_05_blindspots.png" data-img-ja="store_screenshots_v500/ja_05_blindspots.png" data-img-en="store_screenshots_v500/en_05_blindspots.png" data-alt-ja="隠れ容量ビュー・過去リビジョン整理・小粒大量フォルダ" data-alt-en="Hidden space view, old revisions cleaner and small-file swarms" alt="隠れ容量ビュー・過去リビジョン整理・小粒大量フォルダ" loading="lazy">
                         <div class="slide-caption">
-                            <span class="caption-tag" data-ja="死角スキャナー" data-en="Blind Spots">死角スキャナー</span>
-                            <p data-ja="最新版を100%保護したまま過去の古い版だけを削除 ＆ 小粒大量フォルダ抽出" data-en="Scan &amp; delete old revisions safely while keeping latest files, plus small-file swarm detection">最新版を100%保護したまま過去の古い版だけを削除 ＆ 小粒大量フォルダ抽出</p>
-                        </div>
-                    </div>
-                    <div class="carousel-slide">
-                        <img src="store_screenshot_5.png" data-img-ja="store_screenshot_5.png" data-img-en="store_screenshot_en_5.png" data-alt-ja="共有リスク監査とオーナー別実解放容量" data-alt-en="Sharing audit and true quota by owner" alt="共有リスク監査とオーナー別実解放容量" loading="lazy">
-                        <div class="slide-caption">
-                            <span class="caption-tag" data-ja="共有・安全性" data-en="Share Audit">共有・安全性</span>
-                            <p data-ja="公開リンク監査と「自分がオーナーで本当に空きが増えるか」の明確な判別" data-en="Audit public sharing links and see which items actually consume your own storage quota">公開リンク監査と「自分がオーナーで本当に空きが増えるか」の明確な判別</p>
+                            <span class="caption-tag" data-ja="死角・隠れ容量" data-en="Blind Spots">死角・隠れ容量</span>
+                            <p data-ja="過去リビジョン・ゴミ箱・迷子ファイル・0B破損・小粒大量フォルダを一画面で発見＆安全整理" data-en="Uncover old revisions, Trash quota, orphaned/0B files &amp; small-file swarms in one view">過去リビジョン・ゴミ箱・迷子ファイル・0B破損・小粒大量フォルダを一画面で発見＆安全整理</p>
                         </div>
                     </div>
                 </div>
