@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プライバシーポリシー (Privacy Policy) — Drive Size Pro</title>
+    <meta name="description" content="Chrome 拡張機能 Drive Size Pro のプライバシーポリシー。外部サーバー送信ゼロ・ユーザー専用 Apps Script ＆ ローカル IndexedDB 処理について。">
+    <link rel="canonical" href="https://os-g1.com/drive-size-pro/privacy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="icon32.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ナビゲーション -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="./" class="nav-logo">
+                <img src="icon48.png" alt="Drive Size Pro" class="nav-icon">
+                <span>Drive Size Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="./">ホーム (Home)</a>
+                <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
+                <a href="terms.html">利用規約 (Terms)</a>
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta">Chrome Web Store</a>
+            </div>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="メニュー">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <a href="./">ホーム (Home)</a>
+            <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
+            <a href="terms.html">利用規約 (Terms)</a>
+            <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta">Chrome Web Store</a>
+        </div>
+    </nav>
+
+    <!-- プライバシーポリシー本文 -->
+    <main class="legal-page">
+        <div class="container">
+            <article class="legal-card">
+                <header class="legal-header">
+                    <span class="legal-badge">100% Self-Contained · Zero External Servers</span>
+                    <h1>プライバシーポリシー / Privacy Policy</h1>
+                    <p class="legal-meta">
+                        対象アプリ（Application）: <strong>Drive Size Pro</strong>（Extension ID: <code>hoicecmnedhbmppcciljddgcfgcpcboc</code>）<br>
+                        最終更新日（Last Updated）: 2026年12月10日 / December 10, 2026
+                    </p>
+                </header>
+
+                <section class="legal-section">
+                    <h2>はじめに / Introduction</h2>
+                    <p>
+                        <strong>Drive Size Pro</strong>（以下「本拡張機能」）は、ユーザーの Google Drive 上でフォルダやファイルの容量を可視化し、安全な整理をサポートするブラウザ拡張機能です。本拡張機能はプライバシー保護を最優先に設計されており、<strong>開発者が運営する外部サーバーを一切使用せず、すべての処理をユーザー自身の Google アカウントおよびブラウザ内だけで完結</strong>させます。
+                    </p>
+                    <div class="legal-en">
+                        <strong>English Summary:</strong> Drive Size Pro is a privacy-first browser extension that analyzes Google Drive storage usage and assists with safe cleanup. We operate zero external backend servers—all scanning runs inside your own Google account and all indexing happens locally inside your browser.
+                    </div>
+                </section>
+
+                <section class="legal-section">
+                    <h2>1. データ処理の仕組み / How Data Is Processed</h2>
+                    <table class="scope-table">
+                        <thead>
+                            <tr>
+                                <th>構成要素 / Component</th>
+                                <th>処理内容とデータの所在 / Processing &amp; Data Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scope-code">Private Apps Script Scanner</span></td>
+                                <td>
+                                    ユーザーが自身の Google アカウント内にコピーして承認したプライベートな Google Apps Script スキャナーシートを通じて、ユーザー自身の Google Drive メタデータ（ファイル名、サイズ、消費容量、MIMEタイプ、更新日時、MD5チェックサム、親フォルダID、共有設定）のみを取得します。取得データはユーザー自身のドライブからユーザー自身のブラウザへ直接返され、開発者や第三者のサーバーを経由することは一切ありません。<br>
+                                    <em>(Your private copy of the Google Apps Script scanner runs strictly inside your own Google account, reading metadata—name, size, quota bytes, MIME type, modified date, MD5 checksum, parent ID, sharing status—and returning it directly to your own browser without passing through any developer or third-party server.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">Browser Storage (IndexedDB / chrome.storage.local)</span></td>
+                                <td>
+                                    集計されたフォルダ容量キャッシュ、ファイルインデックス、設定情報、およびゴミ箱・ショートカット整理の Undo 履歴（最大30日間）は、すべてユーザー端末のブラウザ内ストレージ（IndexedDB および <code>chrome.storage.local</code>）にのみアカウント別に保存されます。<br>
+                                    <em>(Folder size caches, file indexes, preferences, and 30-day Trash Undo histories are stored locally per account solely inside your browser's IndexedDB and <code>chrome.storage.local</code>.)</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="legal-section">
+                    <h2>1.5. 使用する具体的な権限（OAuth スコープ・拡張機能権限）と透明性 / Exact Permissions &amp; Code Transparency</h2>
+                    <p>
+                        本拡張機能およびユーザー専用スキャナーシートが要求する権限は以下の通りです。なお、スキャナーの Google Apps Script コードは<strong>ご自身のスプレッドシート内「拡張機能 → Apps Script」から全行そのまま目視で確認・監査</strong>できます。
+                    </p>
+                    <table class="scope-table">
+                        <thead>
+                            <tr>
+                                <th>権限 / Scope or Permission</th>
+                                <th>利用目的 / Exact Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/drive</span></td>
+                                <td>
+                                    ユーザー自身の Google ドライブ（マイドライブ）のメタデータ集計、およびユーザーが画面上で明示的に承認した「ゴミ箱移動」「0B ショートカット作成」「過去リビジョン削除」「Undo 復元」の実行。<br>
+                                    <em>(Reads file metadata in your My Drive, and executes user-confirmed Trash, 0-byte Shortcut creation, old revision deletion, and Undo restoration.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/spreadsheets</span></td>
+                                <td>
+                                    コピーした専用スキャナーシート上の進捗表示セルおよび結果出力セルの更新のみに使用します。<br>
+                                    <em>(Updates progress and output cells strictly inside your copied scanner spreadsheet.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">https://www.googleapis.com/auth/script.external_request</span></td>
+                                <td>
+                                    Advanced Drive Service（Drive v3）が無効な環境でのフォールバック API 呼び出し専用です。Drive v3 有効時はネイティブ API により <code>UrlFetchApp</code> クォータを消費せず（0回）動作します。<br>
+                                    <em>(Fallback API transport only when Advanced Drive Service v3 is disabled; consumes 0 UrlFetch quota when Drive v3 is enabled.)</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="scope-code">Chrome: storage / unlimitedStorage / alarms</span></td>
+                                <td>
+                                    ブラウザ内 IndexedDB / <code>chrome.storage.local</code> への大容量キャッシュ・Undo 履歴保存およびバックグラウンド差分同期スケジューリングに使用します。<br>
+                                    <em>(Local IndexedDB caching, 30-day Undo history storage, and lightweight delta-sync scheduling.)</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:12px;">
+                        <strong>対象範囲とクォータ設計（Scope &amp; Quotas）:</strong> 現在は個人の「マイドライブ（My Drive）」を対象としています（共有ドライブ／Shared Drives 対応は今後のロードマップで検討中）。Google Apps Script の 1 回 6 分実行上限に対しては、<strong>並列タイムシャード分割スキャン＋自動中断・再開（チェックポイント）＋2回目以降の約2秒差分同期</strong>により、数百万ファイル規模でも安全に完走する設計を採用しています。<br>
+                        <em>(Currently supports personal &amp; Workspace My Drive; Shared Drives support is on our roadmap. Apps Script's 6-minute execution limit is handled via parallel time-sharded scanning, checkpoint resume, and 2-second delta sync.)</em>
+                    </p>
+                </section>
+
+                <section class="legal-section">
+                    <h2>2. ユーザー操作による整理機能 / User-Initiated Cleanup Actions</h2>
+                    <ul>
+                        <li><strong>スキャン時の安全原則:</strong> 容量分析スキャン自体はメタデータの読み取りのみを行い、ユーザーのファイル内容（本文・画像・動画データ等）をダウンロード・閲覧したり、ファイルを勝手に変更・削除したりすることはありません。</li>
+                        <li><strong>明示的な確認時のみ実行:</strong> 「ゴミ箱への移動」「0B Google ドライブショートカットへの置換」「大容量バイナリファイルの過去リビジョン削除」などの整理機能は、ユーザーが画面上で対象ファイルを明示的に選択し、確認ダイアログで承認した場合にのみ、ユーザー自身の Apps Script 経由で実行されます。</li>
+                    </ul>
+                    <div class="legal-en">
+                        <strong>English:</strong> Scanning strictly reads file metadata without accessing file contents or altering files. Cleanup actions—such as moving selected files to Trash, replacing duplicates with 0-byte Google Drive shortcuts, or deleting old historical revisions—only execute via your own private Apps Script when you explicitly select items and confirm in the prompt.
+                    </div>
+                </section>
+
+                <section class="legal-section">
+                    <h2>3. データの共有・販売・外部送信の禁止 / Zero Sharing, Selling, or External Servers</h2>
+                    <div class="limited-use-box">
+                        <strong>Zero External Server &amp; Zero Data Collection Guarantee</strong>
+                        <p style="margin-bottom:8px;">
+                            Drive Size Pro does not operate any external analytics, tracking, ad networks, or remote storage servers. Your Google Drive metadata, file names, email addresses, and storage reports are NEVER transmitted to the developer or any third party, NEVER sold or shared, and NEVER used for advertising or training AI/ML models.
+                        </p>
+                        <p style="margin-bottom:0;">
+                            本拡張機能は外部の解析トラッキング、Cookie収集、広告配信、リモートデータベースを一切持ちません。ユーザーのドライブ情報・ファイル名・メールアドレス・容量データが開発者や第三者へ送信・共有・販売されたり、AI/ML モデルの学習に利用されたりすることは一切ありません。
+                        </p>
+                    </div>
+                </section>
+
+                <section class="legal-section">
+                    <h2>4. データの削除と連携解除の方法 / Data Deletion &amp; Revoking Access</h2>
+                    <ul>
+                        <li><strong>ブラウザ内キャッシュの削除:</strong> 分析パネル内「⚙️ 設定」タブの「キャッシュクリア・再計算」ボタンを押すことで、ブラウザ内（IndexedDB / <code>chrome.storage.local</code>）の解析データと連携設定をいつでも即座に削除できます。</li>
+                        <li><strong>拡張機能のアンインストール:</strong> ブラウザから本拡張機能を削除すると、端末内のすべての拡張機能ストレージデータは自動的に消去されます。</li>
+                        <li><strong>スキャナーシートの停止・削除:</strong> ご自身の Google Drive 上にあるコピー済みスキャナーシートを削除し、必要に応じて <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google アカウントの権限設定（myaccount.google.com/permissions）</a> からご自身で承認したスクリプトのアクセス権をいつでも取り消すことができます。</li>
+                    </ul>
+                    <div class="legal-en">
+                        <strong>English:</strong> You can delete all local data anytime via "Clear Cache" in the extension Settings tab or by uninstalling the extension. You can also delete your private scanner spreadsheet in Google Drive and revoke your Apps Script permissions at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.
+                    </div>
+                </section>
+
+                <section class="legal-section" style="margin-bottom:0;">
+                    <h2>5. お問い合わせ先 / Contact Us</h2>
+                    <p>
+                        本プライバシーポリシーやデータの取り扱いに関するご質問は、以下の連絡先メールアドレスまでお問い合わせください。<br>
+                        For any questions regarding this Privacy Policy or data handling, please contact:
+                    </p>
+                    <p style="margin-bottom:0;">
+                        <strong>開発者 / Developer:</strong> Drive Size Pro Developer<br>
+                        <strong>メールアドレス / Email:</strong> <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a>
+                    </p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="icon48.png" alt="Drive Size Pro" class="footer-icon">
+                    <span>Drive Size Pro</span>
+                </div>
+                <p class="footer-copy">&copy; 2026 Drive Size Pro. All rights reserved. Contact: <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a></p>
+                <div class="footer-links">
+                    <a href="./">ホーム (Home)</a>
+                    <a href="privacy.html">プライバシーポリシー (Privacy Policy)</a>
+                    <a href="terms.html">利用規約 (Terms of Service)</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
