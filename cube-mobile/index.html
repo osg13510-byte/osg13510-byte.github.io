@@ -15,8 +15,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-1WDxFtph.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CS61LUmq.css">
+    <script type="module" crossorigin src="./assets/index-BeuJzaJk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQJdXmTK.css">
   </head>
   <body>
     <div id="app" class="mobile-shell">
@@ -63,6 +63,13 @@
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <line x1="23" y1="9" x2="17" y2="15" />
               <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <button id="help-top-btn" type="button" class="icon-btn help-icon-btn" title="遊び方ガイド" aria-label="遊び方ガイド">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
           </button>
         </div>
@@ -356,7 +363,10 @@
               <h2 class="lb-title">⚔️ 1対1 VSバトル</h2>
               <span id="battle-profile-summary" class="lb-mode-badge online">Lv.1 · レート 1500 · 0勝/0戦</span>
             </div>
-            <button id="battle-lobby-close-btn" type="button" class="icon-btn lb-mini-btn" aria-label="閉じる">✕</button>
+            <div class="lb-header-actions">
+              <button id="battle-help-btn" type="button" class="icon-btn lb-mini-btn" title="バトルの遊び方" aria-label="バトルの遊び方">?</button>
+              <button id="battle-lobby-close-btn" type="button" class="icon-btn lb-mini-btn" aria-label="閉じる">✕</button>
+            </div>
           </div>
 
           <!-- ① バトル設定・開始メニュー -->
@@ -556,8 +566,83 @@
           </div>
 
           <div class="lb-footer-bar">
-            <span>3Dキューブバトル＆攻略 v1.6.6</span>
+            <span>3Dキューブバトル＆攻略 v1.6.7</span>
             <a href="https://os-g1.com/cube/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 遊び方・操作ガイドシート -->
+      <div id="help-sheet" class="sheet-backdrop" style="display: none;">
+        <div class="sheet-card help-card">
+          <div class="sheet-handle"></div>
+          <div class="lb-header">
+            <div>
+              <h2 class="lb-title">❓ 遊び方ガイド</h2>
+              <span class="lb-mode-badge online">3Dキューブバトル＆攻略 v1.6.7</span>
+            </div>
+            <button id="help-close-btn" type="button" class="icon-btn lb-mini-btn" aria-label="閉じる">✕</button>
+          </div>
+
+          <div class="help-tabs" role="tablist" aria-label="ガイドカテゴリ">
+            <button type="button" class="help-tab active" data-help-tab="battle" role="tab" aria-selected="true">⚔️ VSバトル</button>
+            <button type="button" class="help-tab" data-help-tab="solver" role="tab" aria-selected="false">📸 カメラ＆攻略</button>
+            <button type="button" class="help-tab" data-help-tab="controls" role="tab" aria-selected="false">👆 基本操作</button>
+          </div>
+
+          <div class="help-body">
+            <!-- タブ1: VSバトル -->
+            <div class="help-panel active" data-help-panel="battle">
+              <div class="help-item">
+                <div class="help-item-title">🖤 指1本で色をなぞって全消し対決！</div>
+                <p>3Dキューブ表面のパネルを指1本でなぞって色を入れ替え、縦・横の同色ラインや1面を揃えると<strong>ブラックアウト（黒化）</strong>して相手へ攻撃！先にすべて黒くするか、相手のHPを0にすると勝利です。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">🛡️ 相殺1.5倍カウンター＆⚡ 必殺バースト</div>
+                <p>敵の攻撃予告が出ている間に<strong>2連鎖以上</strong>を決めるとダメージを相殺し、1.5倍のカウンター反撃！画面下の必殺ゲージが100%になったらタップして一気に大ダメージを与えましょう。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">🎁 端数アイテム化＆🪐 惑星マルチCUBE</div>
+                <p>残り1〜2枚になった色はタップで発動できる強力アイテムに変化！バトルレベルが上がると<strong>2個・3個のCUBE同時バトル</strong>が解放され、CUBE同士の激突で衝撃波ビームが炸裂します。</p>
+              </div>
+            </div>
+
+            <!-- タブ2: カメラ＆攻略 -->
+            <div class="help-panel" data-help-panel="solver">
+              <div class="help-item">
+                <div class="help-item-title">📸 カメラ読取のコツ（2×2〜6×6全対応）</div>
+                <p>手元のキューブを明るい場所で枠に合わせて撮影するだけで6面を自動認識！光の反射が強い場合は角度を少し傾けるか、編集タブでタップ修正してから「適用」を押してください。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">🧭 完全オフライン解法ガイド</div>
+                <p>「解法ガイド」を押すと現在の盤面から最短手順を自動解析し、1手ずつ3Dアニメーションで案内します。3×3は<strong>最短（約20手）</strong>と<strong>CFOP</strong>切替、4×4〜6×6も完全オフラインで最後まで解けます。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">⏱️ タイムアタック＆📅 デイリー</div>
+                <p>WCA公式風の15秒観察タイマー付きでタイム計測！デイリーチャレンジは毎日同じスクランブルで世界中のプレイヤーとランキングを競えます。</p>
+              </div>
+            </div>
+
+            <!-- タブ3: 基本操作 -->
+            <div class="help-panel" data-help-panel="controls">
+              <div class="help-item">
+                <div class="help-item-title">🔄 キューブ回転＆視点変更</div>
+                <p><strong>面をスワイプ</strong>すると列が回転、<strong>背景（キューブの外側）をドラッグ</strong>すると360°自由に視点を回せます。2本指ピンチで拡大・縮小、上部の🏠ボタンで視点を正面に戻せます。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">◀️ Android 戻るボタン対応</div>
+                <p>メニューやランキングを開いているときに「戻る」を押すと画面を閉じます。バトル中・ホーム画面では誤終了防止のため、<strong>2回続けて戻る</strong>と退出・終了します。</p>
+              </div>
+              <div class="help-item">
+                <div class="help-item-title">🔒 プライバシー＆オフライン動作</div>
+                <p>カメラ映像は端末内での色判定のみに使用し外部へ送信しません。ランキングや対戦を使わなければ完全オフライン＆広告なしで遊べます。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="help-footer">
+            <a href="https://os-g1.com/cube/privacy.html" target="_blank" rel="noopener noreferrer" class="help-privacy-link">プライバシーポリシー</a>
+            <button id="help-ok-btn" type="button" class="primary-btn help-ok-btn">OK、わかった！</button>
           </div>
         </div>
       </div>
