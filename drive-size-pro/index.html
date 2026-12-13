@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drive Size Pro — Google Drive Folder Size Analyzer &amp; Smart 0B Cleanup</title>
-    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。v5.0.0では新タブ「📸 メディア」で写真・動画をEXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロの無料Chrome拡張機能。">
-    <meta name="keywords" content="Google Drive, フォルダサイズ, Folder Size, Chrome拡張機能, 容量管理, 重複ファイル, ショートカット置換, 過去リビジョン, 写真整理, Googleフォト移行, Drive Size Pro">
+    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。v5.1.0ではダウンロード不要でZIPの中身確認・1ファイル抽出ができる「🔍 万能クイックビューア」、サンバースト容量ヒートマップ、「📸 メディア整理」に対応。外部サーバー送信ゼロの無料Chrome拡張機能。">
+    <meta name="keywords" content="Google Drive, フォルダサイズ, Folder Size, Chrome拡張機能, 容量管理, 重複ファイル, ショートカット置換, 過去リビジョン, 写真整理, Googleフォト移行, クイックビューア, Drive Size Pro">
     <link rel="canonical" href="https://os-g1.com/drive-size-pro/">
-    <meta property="og:title" content="Drive Size Pro v5.0 — Google Drive Folder Size Analyzer &amp; Media Organizer">
-    <meta property="og:description" content="See Google Drive folder sizes inline, organize photos &amp; videos by EXIF date/GPS/camera with Google Photos staging, and replace duplicates with 0-byte shortcuts backed by 1-click Undo.">
+    <meta property="og:title" content="Drive Size Pro v5.1 — Google Drive Folder Size Analyzer &amp; Universal Quick Peek">
+    <meta property="og:description" content="See Google Drive folder sizes inline, peek inside large ZIP/RAR archives without downloading, organize photos &amp; videos by EXIF, and replace duplicates with 0-byte shortcuts backed by 1-click Undo.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://os-g1.com/drive-size-pro/">
     <meta property="og:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
@@ -67,7 +67,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
-                    <span data-ja="Chrome Web Store 公開中 · v5.0.0 大型アップデート" data-en="Live on Chrome Web Store · v5.0.0 Major Update">Chrome Web Store 公開中 · v5.0.0 大型アップデート</span>
+                    <span data-ja="Chrome Web Store 公開中 · v5.1.0 大型アップデート" data-en="Live on Chrome Web Store · v5.1.0 Major Update">Chrome Web Store 公開中 · v5.1.0 大型アップデート</span>
                 </div>
                 <h1 data-html-ja='Google Drive の<br><span class="gradient-text">容量の謎を</span><br>一瞬で解き明かす'
                     data-html-en='See Google Drive<br><span class="gradient-text">Folder Sizes</span><br>at a Glance'>
@@ -76,10 +76,10 @@
                     一瞬で解き明かす
                 </h1>
                 <p class="hero-subtitle"
-                   data-html-ja="どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>v5.0 では新タブ「📸 メディア」で写真・動画を EXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。"
-                   data-html-en="Displays aggregated folder sizes and file counts directly inside Google Drive.<br>New in v5.0: Organize scattered photos &amp; videos by EXIF date, GPS, and camera model with Google Photos staging—100% self-contained with zero external servers, scaling to 4M+ files.">
+                   data-html-ja="どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>v5.1 ではダウンロード不要でZIPの中身透視＆1ファイル抽出ができる「🔍 万能クイックビューア」とサーモグラフィー容量マップを追加。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。"
+                   data-html-en="Displays aggregated folder sizes and file counts directly inside Google Drive.<br>New in v5.1: Peek inside massive archives without downloading, extract a single needed file on the spot, and explore a thermography Storage Heatmap—100% self-contained with zero external servers, scaling to 4M+ files.">
                     どのフォルダが何GB使っているか、Google Drive の画面上に直接表示。<br>
-                    v5.0 では新タブ「📸 メディア」で写真・動画を EXIF撮影日・GPS・カメラ機種別に仕分け＆Googleフォト移行準備まで対応。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。
+                    v5.1 ではダウンロード不要でZIPの中身透視＆1ファイル抽出ができる「🔍 万能クイックビューア」とサーモグラフィー容量マップを追加。外部サーバー送信ゼロで 400万ファイル規模の整理を安全に完結します。
                 </p>
                 <p class="hero-subtitle-en">
                     <strong>100% Self-Contained Architecture:</strong> Your private scanner runs strictly inside your own Google account, and all indexing runs locally in browser IndexedDB.
@@ -91,6 +91,9 @@
                     <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="btn-primary" id="hero-cta">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
                         <span data-ja="Chrome に無料で追加" data-en="Add to Chrome — It's Free">Chrome に無料で追加</span>
+                    </a>
+                    <a href="https://youtu.be/W3n_hlJCgTE" data-href-ja="https://youtu.be/W3n_hlJCgTE" data-href-en="https://youtu.be/pP7CUTWiBuc" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <span data-ja="🎬 90秒動画で見る" data-en="🎬 Watch 90s Setup Guide">🎬 90秒動画で見る</span>
                     </a>
                     <a href="#features" class="btn-secondary">
                         <span data-ja="機能を見る" data-en="Explore Features">機能を見る</span>
@@ -131,10 +134,10 @@
                          alt="Drive Size Pro v5.0 のフォルダ容量表示と内訳ドーナツチャート画面"
                          class="hero-screenshot" loading="eager">
                     <div class="floating-card card-1">
-                        <span class="card-icon">📸</span>
+                        <span class="card-icon">👁️</span>
                         <div>
-                            <span class="card-title" data-ja="v5.0 メディア整理タブ" data-en="v5.0 Media Organizer">v5.0 メディア整理タブ</span>
-                            <span class="card-desc" data-ja="EXIF・GPS仕分け＆フォト移行" data-en="EXIF/GPS Filter &amp; Photos Staging">EXIF・GPS仕分け＆フォト移行</span>
+                            <span class="card-title" data-ja="v5.1 万能クイックビューア" data-en="v5.1 Universal Quick Peek">v5.1 万能クイックビューア</span>
+                            <span class="card-desc" data-ja="ZIP中身透視＆1ファイル抽出" data-en="Peek Archives &amp; Extract 1 File">ZIP中身透視＆1ファイル抽出</span>
                         </div>
                     </div>
                     <div class="floating-card card-2">
@@ -197,9 +200,20 @@
                     data-html-en='Visualize &amp; Clean Up<br><span class="gradient-text">Without Compromises</span>'>
                     Drive Size Pro で<br><span class="gradient-text">可視化も整理も完結</span>
                 </h2>
-                <p class="section-desc" data-ja="可視化・写真動画整理から安全な容量解放まで揃った 7 つのコア機能" data-en="Seven powerful capabilities engineered for speed, photo/video organization, and multi-TB Drives">可視化・写真動画整理から安全な容量解放まで揃った 7 つのコア機能</p>
+                <p class="section-desc" data-ja="可視化・クイックビューア・写真動画整理から安全な容量解放まで揃った 8 つのコア機能" data-en="Eight powerful capabilities engineered for speed, instant file preview, photo/video organization, and multi-TB Drives">可視化・クイックビューア・写真動画整理から安全な容量解放まで揃った 8 つのコア機能</p>
             </div>
             <div class="features-grid">
+                <div class="feature-card feature-card-large">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">👁️</div>
+                    </div>
+                    <h3 data-ja="万能クイックビューア（ZIP中身1秒透視 ＆ ピンポイント抽出）" data-en="Universal Quick Peek Viewer (1-Sec Archive Peek &amp; Single-File Extract)">万能クイックビューア（ZIP中身1秒透視 ＆ ピンポイント抽出）</h3>
+                    <p data-ja="巨大な圧縮アーカイブ（ZIP / RAR / TAR 等）を丸ごとダウンロードせず、HTTP Range 読み取りで約1秒で中身一覧を透視。必要な1ファイルだけをその場で表示・保存できます。巨大CSVの表表示、音声倍速再生、2D図面・3Dモデル回転プレビューにも対応しています。"
+                       data-en="Inspect the contents of massive compressed archives in ~1 second without downloading the entire file, and preview or save a single needed file on the spot. Also supports large CSV tables, multi-speed audio playback, 2D drawings, and interactive 3D model rotation.">
+                        巨大な圧縮アーカイブ（ZIP / RAR / TAR 等）を丸ごとダウンロードせず、HTTP Range 読み取りで約1秒で中身一覧を透視。必要な1ファイルだけをその場で表示・保存できます。巨大CSVの表表示、音声倍速再生、2D図面・3Dモデル回転プレビューにも対応しています。
+                    </p>
+                    <div class="feature-tag" data-ja="v5.1 新機能" data-en="New in v5.1">v5.1 新機能</div>
+                </div>
                 <div class="feature-card feature-card-large">
                     <div class="feature-icon-wrap">
                         <div class="feature-icon">📸</div>
@@ -209,7 +223,7 @@
                        data-en="Browse all photos &amp; videos across your Drive in a thumbnail gallery or list. Run on-demand EXIF scanning to filter by capture date, GPS tag, camera model, video duration, screenshots, or RAW files—then stage selected items for Google Photos using Move mode (zero extra quota + 1-click restore) or Copy mode.">
                         Googleドライブ全体に散らばる写真・動画をサムネイル付きギャラリーで横断一覧。オンデマンド詳細解析で「撮影日(EXIF)あり／なし」「GPSあり／なし」「カメラ機種」「動画時間」「スクショ」「RAW」を一瞬で仕分け、選んだファイルだけを「移動（容量増えず・1クリック復元可）」または「コピー」で Googleフォト移行フォルダへまとめられます。
                     </p>
-                    <div class="feature-tag" data-ja="v5.0 新機能" data-en="New in v5.0">v5.0 新機能</div>
+                    <div class="feature-tag" data-ja="人気機能" data-en="Popular">人気機能</div>
                 </div>
                 <div class="feature-card feature-card-large">
                     <div class="feature-icon-wrap">
@@ -246,10 +260,10 @@
                     <div class="feature-icon-wrap">
                         <div class="feature-icon">🗺️</div>
                     </div>
-                    <h3 data-ja="サンバーストマップ ＆ 内訳チャート" data-en="Sunburst Map &amp; Category Charts">サンバーストマップ ＆ 内訳チャート</h3>
-                    <p data-ja="全階層をホイールズームで探索できる鮮やかなサンバーストマップ、カテゴリ別ドーナツチャート、並び替えツリーで大容量箇所を即特定。"
-                       data-en="Explore every nested folder depth with an interactive scroll-zoom Sunburst Map, category donut charts, and a sortable Smart Folder Tree.">
-                        全階層をホイールズームで探索できる鮮やかなサンバーストマップ、カテゴリ別ドーナツチャート、並び替えツリーで大容量箇所を即特定。
+                    <h3 data-ja="サンバーストマップ（🔥容量ヒートマップ切替）＆ 内訳チャート" data-en="Sunburst Map (🔥 Storage Heatmap) &amp; Category Charts">サンバーストマップ（🔥容量ヒートマップ切替）＆ 内訳チャート</h3>
+                    <p data-ja="全階層をホイールズームで探索できるサンバーストマップに、色の濃淡で大容量箇所を直感的に示す「🔥 容量ヒートマップ（サーモグラフィー表示）」と凡例を搭載。カテゴリ別円グラフや並び替えツリーとも連携します。"
+                       data-en="Explore every nested folder depth with an interactive scroll-zoom Sunburst Map featuring a 1-click thermography Storage Heatmap with color legend, category donut charts, and a sortable Smart Folder Tree.">
+                        全階層をホイールズームで探索できるサンバーストマップに、色の濃淡で大容量箇所を直感的に示す「🔥 容量ヒートマップ（サーモグラフィー表示）」と凡例を搭載。カテゴリ別円グラフや並び替えツリーとも連携します。
                     </p>
                 </div>
                 <div class="feature-card">
@@ -282,7 +296,7 @@
             <div class="section-header">
                 <span class="section-tag" data-ja="📸 スクリーンショット" data-en="📸 Screenshots">📸 スクリーンショット</span>
                 <h2 data-html-ja='実際の<span class="gradient-text">画面をチェック</span>' data-html-en='See It <span class="gradient-text">In Action</span>'>実際の<span class="gradient-text">画面をチェック</span></h2>
-                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.0.0）" data-en="Seamless floating analyzer integrated directly into Google Drive (v5.0.0)">Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.0.0）</p>
+                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.0）" data-en="Seamless floating analyzer integrated directly into Google Drive (v5.1.0)">Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.0）</p>
             </div>
             <div class="carousel-container">
                 <div class="carousel-track" id="carousel-track">
@@ -374,6 +388,14 @@
                     <h3 data-ja="即可視化＆スマート整理！" data-en="Analyze &amp; Clean Safely">即可視化＆スマート整理！</h3>
                     <p data-ja="自動更新URLをつなげば、ドライブ上で2秒更新・0Bショートカット置換まで完結" data-en="Connect your Auto-Sync URL for 2s updates &amp; 0B shortcut cleanup right inside Drive">自動更新URLをつなげば、ドライブ上で2秒更新・0Bショートカット置換まで完結</p>
                 </div>
+            </div>
+            <div style="text-align:center; margin-top:32px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                <a href="https://youtu.be/W3n_hlJCgTE" data-href-ja="https://youtu.be/W3n_hlJCgTE" data-href-en="https://youtu.be/pP7CUTWiBuc" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <span data-ja="🎬 90秒セットアップ動画を YouTube で見る" data-en="🎬 Watch 90-Second Setup Guide on YouTube">🎬 90秒セットアップ動画を YouTube で見る</span>
+                </a>
+                <a href="gas.html" class="btn-secondary">
+                    <span data-ja="📄 GAS セットアップ詳細ガイド" data-en="📄 GAS Scanner Setup Guide">📄 GAS セットアップ詳細ガイド</span>
+                </a>
             </div>
         </div>
     </section>

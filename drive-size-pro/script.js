@@ -49,6 +49,12 @@ function initLanguageSwitcher() {
             if (nextAlt) img.setAttribute('alt', nextAlt);
         });
 
+        // 日英リンク先の切り替え（data-href-ja / data-href-en）
+        document.querySelectorAll('a[data-href-ja][data-href-en]').forEach(link => {
+            const nextHref = link.getAttribute(currentLang === 'en' ? 'data-href-en' : 'data-href-ja');
+            if (nextHref) link.setAttribute('href', nextHref);
+        });
+
         // 切替ボタンの表示を更新（今の反対言語を表示）
         document.querySelectorAll('.js-lang-toggle-btn').forEach(btn => {
             btn.textContent = currentLang === 'en' ? '🌐 日本語' : '🌐 EN';
