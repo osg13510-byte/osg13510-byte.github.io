@@ -336,7 +336,28 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-bottom: 34px;
+    margin-bottom: 18px;
+}
+
+.hero-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.trust-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -902,12 +923,133 @@ img {
     font-size: 16px;
 }
 
+.compare-note {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #93c5fd;
+    vertical-align: middle;
+}
+
+/* =====================================================
+   ユーザーの声・実績セクション
+   ===================================================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.reviews-grid > * {
+    min-width: 0;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-card-hover);
+    border-color: var(--border-accent);
+}
+
+.review-card-featured {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.08));
+    border-color: var(--border-accent);
+}
+
+.review-stars {
+    color: #fbbf24;
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.review-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.review-quote {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #cbd5e1;
+    flex: 1;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.review-avatar-alt {
+    background: linear-gradient(135deg, #059669, #34d399);
+}
+
+.review-avatar-dev {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.review-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.review-role {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.reviews-actions {
+    display: flex;
+    justify-content: center;
+}
+
 /* =====================================================
    プライバシー & Google API データ安全性概要セクション
    ===================================================== */
 .data-safety-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     margin-bottom: 28px;
 }
@@ -1057,6 +1199,14 @@ img {
     color: var(--text-secondary);
     font-size: 16px;
     margin-bottom: 26px;
+}
+
+.cta-content .cta-subnote {
+    margin-top: 16px;
+    margin-bottom: 0;
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
 }
 
 /* =====================================================
@@ -1258,6 +1408,7 @@ img {
 
     .problem-cards,
     .features-grid,
+    .reviews-grid,
     .data-safety-grid {
         grid-template-columns: 1fr 1fr;
     }
@@ -1287,6 +1438,7 @@ img {
 
     .problem-cards,
     .features-grid,
+    .reviews-grid,
     .data-safety-grid {
         grid-template-columns: 1fr;
     }
