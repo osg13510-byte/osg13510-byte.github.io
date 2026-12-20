@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Size Pro vs Filerev &amp; WinDirStat: Privacy-First Google Drive Comparison (2026)</title>
+    <meta name="description" content="Compare Drive Size Pro vs Filerev, third-party SaaS Drive cleaners, and WinDirStat + Drive for Desktop. Discover how to analyze multi-TB Google Drive folder sizes and clean duplicates for free with zero external servers.">
+    <meta name="keywords" content="Drive Size Pro vs Filerev, free Filerev alternative, Google Drive folder size without external server, WinDirStat Google Drive alternative, Google Drive duplicate finder free, Google Drive storage analyzer Chrome extension">
+    <link rel="canonical" href="https://os-g1.com/drive-size-pro/drive-size-pro-vs-filerev.html">
+    <link rel="alternate" hreflang="en" href="https://os-g1.com/drive-size-pro/drive-size-pro-vs-filerev.html">
+    <link rel="alternate" hreflang="ja" href="https://os-g1.com/drive-size-pro/guide-folder-size-ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://os-g1.com/drive-size-pro/drive-size-pro-vs-filerev.html">
+    <meta property="og:title" content="Drive Size Pro vs Filerev &amp; WinDirStat (2026 Comparison)">
+    <meta property="og:description" content="Zero external servers, 100% free &amp; unlimited, inline Google Drive folder sizes, and 0-byte shortcut deduplication. See the full architectural comparison.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://os-g1.com/drive-size-pro/drive-size-pro-vs-filerev.html">
+    <meta property="og:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="icon32.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .seo-article { max-width: 880px; margin: 110px auto 80px; padding: 0 20px; color: #e2e8f0; line-height: 1.85; }
+        .seo-breadcrumb { font-size: 13px; color: #94a3b8; margin-bottom: 18px; }
+        .seo-breadcrumb a { color: #7dd3fc; text-decoration: none; }
+        .seo-article h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.3; margin-bottom: 16px; color: #f8fafc; font-weight: 800; }
+        .seo-meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; color: #94a3b8; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .seo-lead { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 20px 24px; margin-bottom: 34px; font-size: 15px; color: #e0f2fe; }
+        .seo-article h2 { font-size: clamp(20px, 3vw, 26px); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 2px solid rgba(56,189,248,0.35); color: #f8fafc; }
+        .seo-article h3 { font-size: 18px; margin: 28px 0 10px; color: #7dd3fc; }
+        .seo-article p { margin-bottom: 16px; color: #cbd5e1; font-size: 15.5px; }
+        .seo-article ul, .seo-article ol { margin: 0 0 20px 22px; color: #cbd5e1; }
+        .seo-article li { margin-bottom: 8px; }
+        .seo-table-wrap { overflow-x: auto; margin: 24px 0 32px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 14px; background: rgba(15,23,42,0.7); }
+        .seo-table th, .seo-table td { padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; vertical-align: top; }
+        .seo-table th { background: rgba(30,41,59,0.95); color: #f8fafc; font-weight: 700; white-space: nowrap; }
+        .seo-table tr.highlight-row { background: rgba(16,185,129,0.12); }
+        .seo-quote-box { background: rgba(30,41,59,0.65); border-left: 4px solid #38bdf8; border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 24px 0; color: #e2e8f0; }
+        .seo-quote-meta { font-size: 13px; color: #94a3b8; margin-top: 8px; }
+        .seo-facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0 30px; }
+        .seo-fact-card { background: rgba(30,41,59,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px 18px; }
+        .seo-fact-card strong { display: block; color: #7dd3fc; font-size: 15px; margin-bottom: 6px; }
+        .seo-fact-card span { font-size: 13.5px; color: #cbd5e1; }
+        .seo-cta-box { margin: 36px 0; padding: 28px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(16,185,129,0.15)); border: 1px solid rgba(56,189,248,0.45); text-align: center; }
+        .seo-cta-box h3 { color: #f8fafc; margin-top: 0; font-size: 21px; }
+        .seo-cta-box p { color: #e2e8f0; margin-bottom: 18px; }
+        .seo-cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .seo-shot { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); margin: 20px 0 28px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+        .seo-faq-item { background: rgba(30,41,59,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+        .seo-faq-item h3 { margin: 0 0 8px; font-size: 16px; color: #f8fafc; }
+        .seo-faq-item p { margin: 0; font-size: 14.5px; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Drive Size Pro",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Chrome, Edge, Brave, Arc, Chromium",
+      "url": "https://os-g1.com/drive-size-pro/",
+      "downloadUrl": "https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Inline Google Drive folder sizes and file counts",
+        "Zero external developer servers (runs via private user Google Apps Script + browser IndexedDB)",
+        "Only 3 extension permissions: storage, unlimitedStorage, alarms",
+        "Full Sunburst map and 4M+ file support in ~50 MB RAM",
+        "0-byte Google Drive shortcut deduplication with 30-day 1-click Undo",
+        "Hidden old file revisions scanner and cleaner",
+        "Photo and Video EXIF/GPS inspection and Quick Peek preview"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is Drive Size Pro different from Filerev and other Google Drive cleaner web apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filerev and most cloud cleaner SaaS apps require granting OAuth permissions to an external web backend and enforce subscription plans or file caps for bulk cleanups. Drive Size Pro is a free Chrome extension with zero external servers: scanning executes inside a private Google Apps Script copied to your own Drive account, and indexing stays locally in your browser's IndexedDB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why use Drive Size Pro instead of WinDirStat with Google Drive for Desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scanning Google Drive through Drive for Desktop and WinDirStat requires mounting or mirroring gigabytes locally and frequently stalls or crashes on large Drives. Drive Size Pro scans directly through Google Drive API v3 inside your account without local file mirroring, handling 2.3 TB and 4M+ files in roughly 50 MB of browser memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What permissions does the Drive Size Pro Chrome extension request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Chrome extension manifest requests only 3 permissions: storage, unlimitedStorage, and alarms. It cannot read your browsing history, cookies, or non-Drive tabs. Every line of the Apps Script scanner is open for inspection inside Extensions > Apps Script in your Google Sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Drive Size Pro permanently delete files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The scanner contains zero permanent deletion API calls (never Files.remove or Files.delete). Cleanup actions move files to Google Drive Trash (reversible for 30 days) or replace duplicates with 0-byte Google Drive shortcuts, backed by a 30-day 1-click Undo history."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="./" class="nav-logo">
+                <img src="icon48.png" alt="Drive Size Pro" class="nav-icon">
+                <span>Drive Size Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="./">Home</a>
+                <a href="how-to-see-folder-size-google-drive.html">Folder Size Guide</a>
+                <a href="gas.html">GAS Setup</a>
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc?utm_source=osg1_seo&utm_medium=comparison&utm_campaign=en_vs_filerev_nav" target="_blank" rel="noopener noreferrer" class="nav-cta">Add to Chrome Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="seo-article">
+        <div class="seo-breadcrumb">
+            <a href="./">Home</a> &gt; <a href="how-to-see-folder-size-google-drive.html">Folder Size Guide</a> &gt; Drive Size Pro vs Filerev &amp; WinDirStat
+        </div>
+
+        <h1>Drive Size Pro vs Filerev &amp; WinDirStat: Privacy-First Google Drive Comparison (2026)</h1>
+        <div class="seo-meta">
+            <span>Updated: December 20, 2026</span>
+            <span>·</span>
+            <span>Privacy-First Architecture</span>
+            <span>·</span>
+            <span>5 min read</span>
+        </div>
+
+        <div class="seo-lead">
+            <strong>TL;DR Summary:</strong> If you want to see folder sizes directly inside Google Drive, find hidden duplicates, and clean multi-TB storage <strong>without paying monthly SaaS fees</strong>, <strong>without uploading your file list to a third-party server</strong>, and <strong>without mirroring terabytes to your SSD for WinDirStat</strong>, <strong>Drive Size Pro</strong> is purpose-built for that workflow. Everything runs inside your own Google account (private Apps Script + browser IndexedDB), 100% free with no file count caps.
+        </div>
+
+        <p>When your 15 GB, 200 GB, or 2 TB Google Drive fills up, Google's built-in Storage view only lists individual files—leaving every folder size blank (<code>—</code>). To fix that, most people compare three options: third-party cloud cleaner web apps such as <strong>Filerev</strong>, mounting Google Drive locally for desktop disk analyzers like <strong>WinDirStat</strong>, or installing a browser extension like <strong>Drive Size Pro</strong>.</p>
+
+        <p>Each approach makes very different trade-offs on <strong>data privacy, cost, multi-TB reliability, and duplicate safety</strong>. Here is an objective breakdown based on how each architecture actually works.</p>
+
+        <h2>Side-by-Side Comparison: Drive Size Pro vs Alternatives</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Feature / Architecture</th>
+                        <th>Drive Size Pro (Chrome Ext.)</th>
+                        <th>Cloud SaaS Cleaners (e.g., Filerev)</th>
+                        <th>WinDirStat + Drive for Desktop</th>
+                        <th>Google Drive Native UI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight-row">
+                        <td><strong>External Server Uploads</strong></td>
+                        <td><strong>None (0 bytes leave your account)</strong></td>
+                        <td>Required (3rd-party backend OAuth)</td>
+                        <td>None locally (requires Google sync client)</td>
+                        <td>N/A (Google first-party)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pricing &amp; File Caps</strong></td>
+                        <td><strong>100% Free &amp; Unlimited</strong></td>
+                        <td>Paid plans / caps on large cleanups</td>
+                        <td>Free (consumes local SSD/RAM)</td>
+                        <td>Free</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inline Folder Sizes in Drive UI</strong></td>
+                        <td><strong>Yes (inside Google Drive web UI)</strong></td>
+                        <td>No (separate external dashboard)</td>
+                        <td>No (external desktop window)</td>
+                        <td>No (shows <code>—</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Local Disk Mirroring Required?</strong></td>
+                        <td><strong>No (~50 MB browser RAM)</strong></td>
+                        <td>No</td>
+                        <td>Yes (caching/sync overhead)</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Duplicate 0B Shortcut Replace</strong></td>
+                        <td><strong>Yes (preserves folder paths + 30d Undo)</strong></td>
+                        <td>Trash / Delete only</td>
+                        <td>Manual file delete only</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quota vs 0-Byte Free Items</strong></td>
+                        <td><strong>Separated clearly</strong></td>
+                        <td>Varies by filter</td>
+                        <td>Often misreads cloud quota items</td>
+                        <td>Combined list</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hidden File Revisions Cleaner</strong></td>
+                        <td><strong>Yes (scans &amp; removes old versions)</strong></td>
+                        <td>No / Limited</td>
+                        <td>No</td>
+                        <td>Manual one-by-one</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Photo / Video EXIF &amp; GPS + Quick Peek</strong></td>
+                        <td><strong>Yes (built-in Media &amp; Range Preview)</strong></td>
+                        <td>Limited</td>
+                        <td>No</td>
+                        <td>Standard preview only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi-TB Scale (2TB+ / 4M+ Files)</strong></td>
+                        <td><strong>Tested 2.3TB / 4M+ files + 2s delta sync</strong></td>
+                        <td>Depends on tier &amp; server queue</td>
+                        <td>Prone to stalls/crashes on large Drives</td>
+                        <td>Flat list only</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>1. Drive Size Pro vs Cloud SaaS Cleaners (Filerev, etc.)</h2>
+        <p>Web-based Google Drive analyzers like Filerev offer a polished external dashboard for categorizing Drive files, which works well if you do not mind linking a third-party cloud service and paying for large-drive cleanups. However, two structural differences matter for heavy or privacy-conscious users:</p>
+        <ul>
+            <li><strong>Where Your Metadata Goes:</strong> Cloud SaaS cleaners must request OAuth access so their backend servers can index your Drive filenames, folder structure, and metadata. Drive Size Pro never operates a developer backend. Scanning executes inside a Google Apps Script sheet you copy into your <em>own</em> Drive, and every calculation runs locally inside Chrome's IndexedDB.</li>
+            <li><strong>No File Count Paywalls:</strong> Large personal archives and Google Workspace accounts easily cross 100,000 to 1,000,000+ files. Drive Size Pro imposes zero file caps and zero paid tiers—everything from full Sunburst heatmaps to duplicate MD5 matching and hidden revision scanning is included free.</li>
+            <li><strong>Stay Inside Google Drive:</strong> Instead of switching back and forth between Google Drive and a separate website, Drive Size Pro displays folder sizes and file counts right next to folder names inside <code>drive.google.com</code>, plus a quick popup modal for inspecting large folders without leaving the page.</li>
+        </ul>
+
+        <h2>2. Drive Size Pro vs WinDirStat + Google Drive for Desktop</h2>
+        <p>A common workaround on Reddit and technical forums is mounting Google Drive via Drive for Desktop and pointing a local disk analyzer such as WinDirStat or WizTree at the virtual drive letter. In practice, that approach breaks down quickly on large accounts:</p>
+
+        <div class="seo-quote-box">
+            “I tried using WinDirStat to get folder and file size information to organize my 800GB Google Drive, but it kept crashing after one or two changes. Drive Size Pro is vastly more useful and informative from a user perspective—and having the scan data in Google Sheets is super valuable too.”
+            <div class="seo-quote-meta">— Scot R., 800GB Google Drive user (direct feedback)</div>
+        </div>
+
+        <ul>
+            <li><strong>No Crashes or Drive for Desktop Throttling:</strong> Streaming filesystem metadata across a virtual FUSE/network mount causes Drive for Desktop to hammer local caches and freeze on tens of thousands of directories. Drive Size Pro uses Google's native Drive API v3 inside Apps Script (with 16 parallel time-shards and automatic checkpoint resume), storing the finished index cleanly in ~50 MB of IndexedDB memory.</li>
+            <li><strong>True Cloud Quota Accounting:</strong> Local tools cannot reliably tell whether a file inside a shared folder consumes <em>your</em> quota or the original owner's quota, nor can they scan hidden previous file revisions stored on Google's servers. Drive Size Pro separates quota-consuming files from 0-byte free items so every cleanup action visibly increases your available space.</li>
+        </ul>
+
+        <h2>3. Architecture &amp; Security Fact Sheet</h2>
+        <div class="seo-facts-grid">
+            <div class="seo-fact-card">
+                <strong>Minimal 3 Permissions</strong>
+                <span>The extension manifest asks only for <code>storage</code>, <code>unlimitedStorage</code>, and <code>alarms</code>. Zero access to browsing history, cookies, or non-Drive tabs.</span>
+            </div>
+            <div class="seo-fact-card">
+                <strong>100% Auditable Scanner</strong>
+                <span>Open <em>Extensions → Apps Script</em> in your copied Google Sheet to read every line—or paste it into an AI assistant to verify zero external endpoints.</span>
+            </div>
+            <div class="seo-fact-card">
+                <strong>40-Char Pairing Key Lock</strong>
+                <span>Optional Web App auto-sync enforces a 1-to-1 private 40-character key (<code>DRIVESIZE_PAIRED_CLIENT_KEY</code>). Unauthorized requests receive 0 bytes.</span>
+            </div>
+            <div class="seo-fact-card">
+                <strong>Zero Permanent Delete APIs</strong>
+                <span>Never invokes <code>Files.remove</code> or <code>Files.delete</code>. Cleanups only move items to reversible Trash or replace duplicates with 0B shortcuts.</span>
+            </div>
+        </div>
+
+        <img src="store_screenshot_en_2.png" alt="Drive Size Pro Sunburst storage map and duplicate finder inside Google Drive" class="seo-shot" loading="lazy">
+
+        <h2>How Safe Deduplication Works: 0-Byte Shortcuts + 30-Day Undo</h2>
+        <p>Deleting duplicate files manually often breaks shared links or removes files expected in another project folder. Drive Size Pro computes exact MD5 duplicates and lets you pick one master copy while replacing duplicate copies with native <strong>0-byte Google Drive shortcuts</strong>:</p>
+        <ol>
+            <li><strong>Keep the Master:</strong> Your chosen master copy remains intact in its original location.</li>
+            <li><strong>Replace Redundant Copies:</strong> Duplicate files consume 0 bytes after moving to Trash, while a native Google Drive shortcut keeps the filename reachable in every folder.</li>
+            <li><strong>30-Day Undo Safety Net:</strong> Every cleanup batch is recorded locally for 30 days (with JSON export/import backup across PCs) so you can restore mistakes in 1 click.</li>
+        </ol>
+
+        <div class="seo-cta-box">
+            <h3>Try the Privacy-First Alternative — 100% Free</h3>
+            <p>Install from the Chrome Web Store in 10 seconds, watch our 90-second English setup walkthrough, and inspect your entire Google Drive without external servers.</p>
+            <div class="seo-cta-actions">
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc?utm_source=osg1_seo&utm_medium=comparison&utm_campaign=en_vs_filerev_cta" target="_blank" rel="noopener noreferrer" class="btn-primary btn-large">
+                    Add Drive Size Pro to Chrome — Free ↗
+                </a>
+                <a href="https://youtu.be/pP7CUTWiBuc" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                    🎬 Watch 90s Setup Video
+                </a>
+                <a href="gas.html" class="btn-secondary">
+                    📄 View GAS Setup Guide
+                </a>
+            </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-item">
+            <h3>How is Drive Size Pro different from Filerev and other Google Drive cleaner web apps?</h3>
+            <p>Filerev and most cloud cleaner SaaS apps require granting OAuth access to an external web backend and enforce subscription plans or file caps for full cleanups. Drive Size Pro is a free Chrome extension with zero external servers: scanning runs inside your own private Google Apps Script sheet, and indexing stays locally in your browser's IndexedDB.</p>
+        </div>
+        <div class="seo-faq-item">
+            <h3>Why use Drive Size Pro instead of WinDirStat with Google Drive for Desktop?</h3>
+            <p>Scanning Google Drive through Drive for Desktop and WinDirStat requires local mounting/caching and frequently stalls or crashes on large Drives. Drive Size Pro queries your account directly via Apps Script and Drive API v3 without syncing files to your SSD, handling multi-TB Drives in ~50 MB of browser memory.</p>
+        </div>
+        <div class="seo-faq-item">
+            <h3>What permissions does the Chrome extension require?</h3>
+            <p>Only 3 manifest permissions: <code>storage</code>, <code>unlimitedStorage</code>, and <code>alarms</code>. It never accesses browsing history, cookies, or non-Drive tabs. You can also audit every line of the personal Apps Script scanner inside your copied Google Sheet.</p>
+        </div>
+        <div class="seo-faq-item">
+            <h3>If it helps you free up space, where can I leave feedback or a review?</h3>
+            <p>Drive Size Pro is independently developed with zero ads or paywalls. If it saves you time or money, a quick rating on the <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc/reviews" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Chrome Web Store Reviews page</a> helps other privacy-conscious users find it.</p>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="icon48.png" alt="Drive Size Pro" class="footer-icon">
+                    <span>Drive Size Pro</span>
+                </div>
+                <p class="footer-copy">&copy; 2026 Drive Size Pro. All rights reserved. Contact: <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a></p>
+                <div class="footer-links">
+                    <a href="./">Home</a>
+                    <a href="how-to-see-folder-size-google-drive.html">Folder Size Guide</a>
+                    <a href="guide-folder-size-ja.html">日本語ガイド</a>
+                    <a href="gas.html">GAS Setup</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
