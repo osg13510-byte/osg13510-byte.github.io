@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drive Size Pro — Google Drive Folder Size Analyzer &amp; Smart 0B Cleanup</title>
-    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。v5.1.4では3端末共通クラウド共有スナップショット（GAS v27）、サンバースト拡大表示の強化、ダウンロード不要でZIPの中身確認・1ファイル抽出ができる「🔍 万能クイックビューア」、5並列高速「📸 メディア整理」、オフライン完結の連携QRに対応。外部サーバー送信ゼロの無料Chrome拡張機能。">
+    <meta name="description" content="Googleドライブのフォルダ容量とファイル数を一覧画面に直接表示。v5.1.5ではGAS v28によるメディア完全差分EXIF同期、3端末共通クラウド共有スナップショット、サンバースト拡大表示の強化、ダウンロード不要でZIPの中身確認・1ファイル抽出ができる「🔍 万能クイックビューア」、5並列高速「📸 メディア整理」、オフライン完結の連携QRに対応。外部サーバー送信ゼロの無料Chrome拡張機能。">
     <meta name="keywords" content="Google Drive, フォルダサイズ, Folder Size, Chrome拡張機能, 容量管理, 重複ファイル, ショートカット置換, 過去リビジョン, 写真整理, Googleフォト移行, クイックビューア, Drive Size Pro">
     <link rel="canonical" href="https://os-g1.com/drive-size-pro/">
     <meta property="og:title" content="Drive Size Pro v5.1 — Google Drive Folder Size Analyzer &amp; Universal Quick Peek">
@@ -69,7 +69,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
-                    <span data-ja="Chrome Web Store 公開中 · v5.1.4 最新アップデート" data-en="Live on Chrome Web Store · v5.1.4 Latest Update">Chrome Web Store 公開中 · v5.1.4 最新アップデート</span>
+                    <span data-ja="Chrome Web Store 公開中 · v5.1.5 最新アップデート" data-en="Live on Chrome Web Store · v5.1.5 Latest Update">Chrome Web Store 公開中 · v5.1.5 最新アップデート</span>
                 </div>
                 <h1 data-html-ja='Google Drive の<br><span class="gradient-text">容量の謎を</span><br>一瞬で解き明かす'
                     data-html-en='See Google Drive<br><span class="gradient-text">Folder Sizes</span><br>at a Glance'>
@@ -292,9 +292,9 @@
                         <div class="feature-icon">⚡</div>
                     </div>
                     <h3 data-ja="400万件対応 IndexedDB ＆ 5並列メディア解析・オフライン連携QR・実画像PiPガイド" data-en="4M+ File IndexedDB Engine, 5x Parallel Media Scan &amp; Offline Pairing QR">400万件対応 IndexedDB ＆ 5並列メディア解析・オフライン連携QR・実画像PiPガイド</h3>
-                    <p data-ja="ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.1.4 では3端末共通クラウド共有キャッシュや強ズーム対応サンバーストマップ、80万件超でも止まらない5並列メディア詳細解析、外部通信ゼロの連携QRコード、実画像付きPiPガイド、8方向リサイズパネルを搭載し、2回目以降は変更差分だけを約2秒で高速同期します。"
-                       data-en="Powered by local IndexedDB (~50 MB RAM footprint on 4M+ files) with instant multi-criteria filtering. v5.1.4 adds enhanced sunburst zoom, cross-device shared cloud snapshots, 5x parallel media analysis scaling past 800k+ items, 100% offline device pairing QR codes, visual PiP setup guides, 8-way panel resizing, and 2-second delta refresh.">
-                        ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.1.4 では3端末共通クラウド共有キャッシュや強ズーム対応サンバーストマップ、80万件超でも止まらない5並列メディア詳細解析、外部通信ゼロの連携QRコード、実画像付きPiPガイド、8方向リサイズパネルを搭載し、2回目以降は変更差分だけを約2秒で高速同期します。
+                    <p data-ja="ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.1.5 では2〜5秒で追加・更新・移動・削除を反映するメディア完全差分EXIF同期（GAS v28）や3端末共通クラウド共有キャッシュ、強ズーム対応サンバーストマップ、80万件超でも止まらない5並列メディア詳細解析、外部通信ゼロの連携QRコード、実画像付きPiPガイド、8方向リサイズパネルを搭載しています。"
+                       data-en="Powered by local IndexedDB (~50 MB RAM footprint on 4M+ files) with instant multi-criteria filtering. v5.1.5 adds 2–5 second full delta EXIF media sync (GAS v28), enhanced sunburst zoom, cross-device shared cloud snapshots, 5x parallel media analysis scaling past 800k+ items, 100% offline device pairing QR codes, visual PiP setup guides, and 8-way panel resizing.">
+                        ブラウザ内 IndexedDB 基盤により 400万件超・2.3TB超のドライブでも約50MBの低メモリで完走し、複合詳細フィルタ検索が追加通信ゼロ・数ミリ秒で完了。v5.1.5 では2〜5秒で追加・更新・移動・削除を反映するメディア完全差分EXIF同期（GAS v28）や3端末共通クラウド共有キャッシュ、強ズーム対応サンバーストマップ、80万件超でも止まらない5並列メディア詳細解析、外部通信ゼロの連携QRコード、実画像付きPiPガイド、8方向リサイズパネルを搭載しています。
                     </p>
                 </div>
             </div>
@@ -307,7 +307,7 @@
             <div class="section-header">
                 <span class="section-tag" data-ja="📸 スクリーンショット" data-en="📸 Screenshots">📸 スクリーンショット</span>
                 <h2 data-html-ja='実際の<span class="gradient-text">画面をチェック</span>' data-html-en='See It <span class="gradient-text">In Action</span>'>実際の<span class="gradient-text">画面をチェック</span></h2>
-                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.4）" data-en="Seamless floating analyzer integrated directly into Google Drive (v5.1.4)">Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.4）</p>
+                <p class="section-desc" data-ja="Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.5）" data-en="Seamless floating analyzer integrated directly into Google Drive (v5.1.5)">Google Drive 上に違和感なく統合されるダークテーマ分析パネル（v5.1.5）</p>
             </div>
             <div class="carousel-container">
                 <div class="carousel-track" id="carousel-track">
