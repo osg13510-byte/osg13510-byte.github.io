@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS-G1 総合掲示板 / Community &amp; Roadmap Board</title>
+    <meta name="description" content="OS-G1 が制作するアプリ・Chrome拡張機能・開発中ツールの総合コミュニティ掲示板。「開発してほしいもの」「質問・バグ報告」「開発中の進捗」「雑談」を日英どちらでも気軽に投稿できます。">
+    <link rel="canonical" href="https://os-g1.com/community.html">
+    <meta property="og:title" content="OS-G1 Community &amp; Roadmap Board">
+    <meta property="og:description" content="Request new tools, check what's currently in development, ask questions, and chat about all OS-G1 projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://os-g1.com/community.html">
+    <meta property="og:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/drive-size-pro/icon32.png" type="image/png">
+    <link rel="stylesheet" href="/drive-size-pro/style.css">
+    <style>
+        .hub-hero {
+            padding: 112px 0 32px;
+            text-align: center;
+        }
+        .hub-hero h1 {
+            font-size: clamp(2rem, 4.2vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin: 14px 0 12px;
+        }
+        .hub-hero p {
+            color: var(--text-secondary);
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+        .hub-section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 34px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .project-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+        .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+        }
+        .status-live {
+            background: rgba(52, 168, 83, 0.16);
+            color: #86efac;
+            border: 1px solid rgba(52, 168, 83, 0.35);
+        }
+        .status-wip {
+            background: rgba(251, 188, 4, 0.14);
+            color: #fde68a;
+            border: 1px solid rgba(251, 188, 4, 0.35);
+        }
+        .status-idea {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .project-name {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        .project-desc {
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            flex: 1;
+        }
+        .project-link {
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .community-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 14px 0 30px;
+        }
+        .community-cat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .community-cat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-accent);
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+        .community-cat-icon { font-size: 1.5rem; line-height: 1; margin-bottom: 4px; }
+        .community-cat-title { font-weight: 700; font-size: 1.02rem; }
+        .community-cat-desc { color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
+        .giscus-shell {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .giscus-shell-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .giscus-shell-head h2 { font-size: 1.15rem; font-weight: 700; }
+        .giscus-note { font-size: 0.84rem; color: var(--text-secondary); }
+        .community-alt-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 64px;
+        }
+        .community-alt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .community-alt-card strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.96rem;
+        }
+        @media (max-width: 640px) {
+            .hub-hero { padding: 92px 0 24px; }
+            .giscus-shell { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーション -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="/drive-size-pro/" class="nav-logo">
+                <img src="/drive-size-pro/icon48.png" alt="OS-G1" class="nav-icon">
+                <span>OS-G1</span>
+            </a>
+            <div class="nav-links">
+                <a href="/drive-size-pro/" data-ja="Drive Size Pro" data-en="Drive Size Pro">Drive Size Pro</a>
+                <a href="/cube/" data-ja="Cube" data-en="Cube">Cube</a>
+                <a href="/community.html" data-ja="総合掲示板" data-en="Community" style="color:#fff;font-weight:700;">総合掲示板</a>
+                <button type="button" id="lang-toggle-btn" class="lang-toggle-btn js-lang-toggle-btn">🌐 EN</button>
+                <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta" data-ja="無料で追加" data-en="Add to Chrome">無料で追加</a>
+            </div>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="メニュー">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <a href="/drive-size-pro/" data-ja="Drive Size Pro" data-en="Drive Size Pro">Drive Size Pro</a>
+            <a href="/cube/" data-ja="Cube" data-en="Cube">Cube</a>
+            <a href="/community.html" data-ja="総合掲示板" data-en="Community">総合掲示板</a>
+            <button type="button" class="lang-toggle-btn js-lang-toggle-btn" style="align-self:flex-start;">🌐 EN</button>
+            <a href="https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc" target="_blank" rel="noopener noreferrer" class="nav-cta" data-ja="無料で追加" data-en="Add to Chrome Free">無料で追加</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hub-hero">
+            <span class="legal-badge" data-ja="OS-G1 公式コミュニティ · スパム対策済" data-en="OS-G1 Official Community · Powered by GitHub Discussions">OS-G1 公式コミュニティ · スパム対策済</span>
+            <h1 data-html-ja='<span class="gradient-text">OS-G1</span> 総合掲示板' data-html-en='<span class="gradient-text">OS-G1</span> Community Board'>
+                <span class="gradient-text">OS-G1</span> 総合掲示板
+            </h1>
+            <p data-ja="「こんなツールを開発してほしい！」「いま作っているアプリへの意見」「質問・バグ報告」「雑談」など、OS-G1 のプロジェクト全部をまとめて話せる場所です。日本語・英語どちらでもOK！"
+               data-en="A single hub for all OS-G1 apps and extensions. Request new tools you'd love built, follow what's in development, ask questions, or chat—in English or Japanese!">
+                「こんなツールを開発してほしい！」「いま作っているアプリへの意見」「質問・バグ報告」「雑談」など、OS-G1 のプロジェクト全部をまとめて話せる場所です。日本語・英語どちらでもOK！
+            </p>
+        </section>
+
+        <!-- 開発中・公開中プロジェクト一覧 -->
+        <h2 class="hub-section-title" data-ja="🚧 公開中・開発中プロジェクト" data-en="🚧 Live &amp; In-Development Projects">🚧 公開中・開発中プロジェクト</h2>
+        <section class="project-grid">
+            <div class="project-card">
+                <span class="project-status status-live" data-ja="● 公開中 v5.1.5" data-en="● Live v5.1.5">● 公開中 v5.1.5</span>
+                <div class="project-name">Drive Size Pro</div>
+                <div class="project-desc" data-ja="Googleドライブのフォルダ容量表示・ZIP中身透視・重複0B置換・EXIF高速差分同期のChrome拡張。" data-en="Zero-server Chrome extension for Google Drive folder sizes, archive peek, 0B shortcut cleanup, and fast EXIF sync.">Googleドライブのフォルダ容量表示・ZIP中身透視・重複0B置換・EXIF高速差分同期のChrome拡張。</div>
+                <a class="project-link" href="/drive-size-pro/" data-ja="公式サイトを見る →" data-en="Visit page →">公式サイトを見る →</a>
+            </div>
+            <div class="project-card">
+                <span class="project-status status-wip" data-ja="● 開発中" data-en="● In Development">● 開発中</span>
+                <div class="project-name">Drive Size Pro Desktop</div>
+                <div class="project-desc" data-ja="Windows 向けネイティブデスクトップ版。大容量ドライブを爆速分析＆共有キャッシュで拡張・スマホと連携。" data-en="Native Windows desktop app for blazing-fast large drive analysis, synced with Chrome and Mobile via shared snapshots.">Windows 向けネイティブデスクトップ版。大容量ドライブを爆速分析＆共有キャッシュで拡張・スマホと連携。</div>
+                <span class="project-link" style="color:var(--text-muted);" data-ja="意見・要望は下の掲示板へ" data-en="Share feedback below">意見・要望は下の掲示板へ</span>
+            </div>
+            <div class="project-card">
+                <span class="project-status status-wip" data-ja="● 開発中" data-en="● In Development">● 開発中</span>
+                <div class="project-name">Drive Size Pro Mobile</div>
+                <div class="project-desc" data-ja="Android 向けコンパニオンアプリ。外出先から容量確認・メディア整理・安全なファイル操作に対応。" data-en="Android companion app for browsing storage, organizing media, and safe file management on the go.">Android 向けコンパニオンアプリ。外出先から容量確認・メディア整理・安全なファイル操作に対応。</div>
+                <span class="project-link" style="color:var(--text-muted);" data-ja="意見・要望は下の掲示板へ" data-en="Share feedback below">意見・要望は下の掲示板へ</span>
+            </div>
+            <div class="project-card">
+                <span class="project-status status-idea" data-ja="● 募集中" data-en="● Open for Ideas">● 募集中</span>
+                <div class="project-name" data-ja="次に作ってほしいツール？" data-en="What should we build next?">次に作ってほしいツール？</div>
+                <div class="project-desc" data-ja="「こんな不便を解決する拡張・アプリが欲しい！」というアイデアをぜひ書き込んでください。" data-en="Got an annoying daily problem? Suggest a new extension or app idea in the board below!">「こんな不便を解決する拡張・アプリが欲しい！」というアイデアをぜひ書き込んでください。</div>
+                <a class="project-link" href="#giscus-board" data-ja="アイデアを書く ↓" data-en="Post an idea ↓">アイデアを書く ↓</a>
+            </div>
+        </section>
+
+        <!-- カテゴリ別直行カード（GitHub Discussions） -->
+        <h2 class="hub-section-title" data-ja="🗂️ カテゴリ別にスレッドを見る" data-en="🗂️ Browse by Category">🗂️ カテゴリ別にスレッドを見る</h2>
+        <section class="community-cards" aria-label="掲示板カテゴリ">
+            <a class="community-cat-card" href="https://github.com/osg13510-byte/osg13510-byte.github.io/discussions/categories/ideas" target="_blank" rel="noopener noreferrer">
+                <div class="community-cat-icon">💡</div>
+                <div class="community-cat-title" data-ja="開発してほしい！（Ideas）" data-en="Feature &amp; App Ideas">開発してほしい！（Ideas）</div>
+                <div class="community-cat-desc" data-ja="新しいアプリ案・機能リクエスト・投票はこちら" data-en="Pitch new app ideas, request features, or upvote favorites.">新しいアプリ案・機能リクエスト・投票はこちら</div>
+            </a>
+            <a class="community-cat-card" href="https://github.com/osg13510-byte/osg13510-byte.github.io/discussions/categories/q-a" target="_blank" rel="noopener noreferrer">
+                <div class="community-cat-icon">❓</div>
+                <div class="community-cat-title" data-ja="質問・バグ報告（Q&amp;A）" data-en="Q&amp;A / Bug Reports">質問・バグ報告（Q&amp;A）</div>
+                <div class="community-cat-desc" data-ja="使い方・トラブル・不具合報告はこちら" data-en="Ask setup questions or report issues across any OS-G1 tool.">使い方・トラブル・不具合報告はこちら</div>
+            </a>
+            <a class="community-cat-card" href="https://github.com/osg13510-byte/osg13510-byte.github.io/discussions/categories/show-and-tell" target="_blank" rel="noopener noreferrer">
+                <div class="community-cat-icon">🚀</div>
+                <div class="community-cat-title" data-ja="開発中・成果報告（Show &amp; Tell）" data-en="WIP &amp; Showcase">開発中・成果報告（Show &amp; Tell）</div>
+                <div class="community-cat-desc" data-ja="開発進捗シェアや「何GB空いた！」報告はこちら" data-en="Follow dev updates or share how much space you cleaned up!">開発進捗シェアや「何GB空いた！」報告はこちら</div>
+            </a>
+            <a class="community-cat-card" href="https://github.com/osg13510-byte/osg13510-byte.github.io/discussions/categories/general" target="_blank" rel="noopener noreferrer">
+                <div class="community-cat-icon">💬</div>
+                <div class="community-cat-title" data-ja="雑談・ひとこと（General）" data-en="General Chat">雑談・ひとこと（General）</div>
+                <div class="community-cat-desc" data-ja="感想・応援メッセージ・雑談なんでもどうぞ" data-en="Say hello, share feedback, or chat about anything.">感想・応援メッセージ・雑談なんでもどうぞ</div>
+            </a>
+        </section>
+
+        <!-- giscus 埋め込みコメント／掲示板本体 -->
+        <section id="giscus-board" class="giscus-shell">
+            <div class="giscus-shell-head">
+                <h2 data-ja="💬 みんなの総合掲示板（即時投稿 OK）" data-en="💬 Live Community Board">💬 みんなの総合掲示板（即時投稿 OK）</h2>
+                <span class="giscus-note" data-ja="投稿・リアクションには無料の GitHub ログインを使用します（閲覧は誰でも自由）" data-en="Free GitHub login is used to post or react (anyone can read).">投稿・リアクションには無料の GitHub ログインを使用します（閲覧は誰でも自由）</span>
+            </div>
+            <div id="giscus-container"></div>
+        </section>
+
+        <!-- GitHub アカウントがない方向けの導線 -->
+        <section class="community-alt-box">
+            <div class="community-alt-card">
+                <strong data-ja="📧 GitHub アカウントをお持ちでない方へ" data-en="📧 Don't have a GitHub account?">📧 GitHub アカウントをお持ちでない方へ</strong>
+                <span data-ja="ご質問・開発リクエストはメールでもお気軽にどうぞ！" data-en="Send questions or app ideas directly by email anytime.">ご質問・開発リクエストはメールでもお気軽にどうぞ！</span>
+                <div style="margin-top:8px;">
+                    <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a>
+                </div>
+            </div>
+            <div class="community-alt-card">
+                <strong data-ja="🐦 最新の開発進捗は X でも発信中" data-en="🐦 Follow dev updates on X">🐦 最新の開発進捗は X でも発信中</strong>
+                <span data-ja="アップデート速報や開発中のつぶやきはこちら！" data-en="Quick updates and behind-the-scenes progress posts.">アップデート速報や開発中のつぶやきはこちら！</span>
+                <div style="margin-top:8px;">
+                    <a href="https://x.com/OS90078364" target="_blank" rel="noopener noreferrer">@OS90078364 →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="/drive-size-pro/icon48.png" alt="OS-G1" class="footer-icon">
+                    <span>OS-G1</span>
+                </div>
+                <p class="footer-copy">&copy; 2026 OS-G1. All rights reserved. Contact: <a href="mailto:os.g1.3510.02@gmail.com">os.g1.3510.02@gmail.com</a></p>
+                <div class="footer-links">
+                    <a href="/drive-size-pro/">Drive Size Pro</a>
+                    <a href="/cube/">Cube</a>
+                    <a href="/community.html" data-ja="総合掲示板" data-en="Community Board">総合掲示板</a>
+                    <a href="/drive-size-pro/privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
+                    <a href="/drive-size-pro/terms.html" data-ja="利用規約" data-en="Terms of Service">利用規約</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/drive-size-pro/script.js"></script>
+    <script>
+        (function mountGiscus() {
+            const container = document.getElementById('giscus-container');
+            if (!container) return;
+
+            const getLang = () => (document.documentElement.lang === 'en' ? 'en' : 'ja');
+            const loadScript = () => {
+                container.innerHTML = '';
+                const s = document.createElement('script');
+                s.src = 'https://giscus.app/client.js';
+                s.async = true;
+                s.crossOrigin = 'anonymous';
+                s.setAttribute('data-repo', 'osg13510-byte/osg13510-byte.github.io');
+                s.setAttribute('data-repo-id', 'R_kgDOVu4zBA');
+                s.setAttribute('data-category', 'General');
+                s.setAttribute('data-category-id', 'DIC_kwDOVu4zBM4DOQgB');
+                s.setAttribute('data-mapping', 'specific');
+                s.setAttribute('data-term', 'os-g1-community');
+                s.setAttribute('data-strict', '0');
+                s.setAttribute('data-reactions-enabled', '1');
+                s.setAttribute('data-emit-metadata', '0');
+                s.setAttribute('data-input-position', 'top');
+                s.setAttribute('data-theme', 'dark_dimmed');
+                s.setAttribute('data-lang', getLang());
+                s.setAttribute('data-loading', 'lazy');
+                container.appendChild(s);
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => setTimeout(loadScript, 0));
+            } else {
+                setTimeout(loadScript, 0);
+            }
+
+            document.addEventListener('click', (e) => {
+                if (e.target && e.target.closest && e.target.closest('.js-lang-toggle-btn')) {
+                    setTimeout(() => {
+                        const iframe = document.querySelector('iframe.giscus-frame');
+                        if (iframe && iframe.contentWindow) {
+                            iframe.contentWindow.postMessage(
+                                { giscus: { setConfig: { lang: getLang() } } },
+                                'https://giscus.app'
+                            );
+                        }
+                    }, 50);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
