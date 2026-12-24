@@ -169,9 +169,29 @@
             margin-bottom: 6px;
             font-size: 0.96rem;
         }
+        .form-shell {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .form-shell-frame {
+            width: 100%;
+            height: 780px;
+            border: 0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+        .form-open-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
         @media (max-width: 640px) {
             .hub-hero { padding: 92px 0 24px; }
-            .giscus-shell { padding: 16px; }
+            .giscus-shell, .form-shell { padding: 16px; }
+            .form-shell-frame { height: 860px; }
         }
     </style>
 </head>
@@ -273,6 +293,22 @@
                 <div class="community-cat-title" data-ja="雑談・ひとこと（General）" data-en="General Chat">雑談・ひとこと（General）</div>
                 <div class="community-cat-desc" data-ja="感想・応援メッセージ・雑談なんでもどうぞ" data-en="Say hello, share feedback, or chat about anything.">感想・応援メッセージ・雑談なんでもどうぞ</div>
             </a>
+        </section>
+
+        <!-- ログイン不要・匿名OK Google フォーム要望ボックス -->
+        <section id="anonymous-feedback" class="form-shell">
+            <div class="giscus-shell-head">
+                <div>
+                    <h2 data-ja="📮 ログイン不要・匿名OK！要望・質問ボックス" data-en="📮 No Login Required — Anonymous Feedback Box">📮 ログイン不要・匿名OK！要望・質問ボックス</h2>
+                    <span class="giscus-note" data-ja="GitHub アカウントがなくても 10 秒で送れます（開発リクエスト・バグ報告・質問・応援なんでもOK）" data-en="Send feature requests, bug reports, questions, or ideas in 10 seconds—no GitHub account needed.">GitHub アカウントがなくても 10 秒で送れます（開発リクエスト・バグ報告・質問・応援なんでもOK）</span>
+                </div>
+                <a class="form-open-link" href="https://docs.google.com/forms/d/e/1FAIpQLScXACPhAFQA3evN8ETIC7IaPm6EBk_bMq9Z8HEl6_Qp8S9tvA/viewform" target="_blank" rel="noopener noreferrer" data-ja="別タブで開く →" data-en="Open in new tab →">別タブで開く →</a>
+            </div>
+            <iframe
+                class="form-shell-frame"
+                src="https://docs.google.com/forms/d/e/1FAIpQLScXACPhAFQA3evN8ETIC7IaPm6EBk_bMq9Z8HEl6_Qp8S9tvA/viewform?embedded=true"
+                loading="lazy"
+                title="OS-G1 Feedback &amp; Request Box">読み込んでいます…</iframe>
         </section>
 
         <!-- giscus 埋め込みコメント／掲示板本体 -->
