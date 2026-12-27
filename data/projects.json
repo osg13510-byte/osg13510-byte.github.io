@@ -43,14 +43,15 @@
       "progress": 100,
       "updatedAt": "2026-12-27",
       "summary": {
-        "ja": "指1本で色スライド＆惑星マルチCUBE激突の1対1 VSバトルと、2×2〜6×6カメラ読取＆最短解法ガイドを搭載。完全無料・広告なしで全国公開中（Android版 / PWA Web版）。",
-        "en": "1v1 3D cube battle with one-finger color slides and multi-cube clashes, plus 2×2–6×6 camera scanning & offline solver. Free and ad-free on Android & PWA."
+        "ja": "指1本で色スライド＆惑星マルチCUBE激突の1対1 VSバトルと、2×2〜6×6カメラ読取＆最短解法ガイドを搭載。完全無料・広告なしで Google Play ＆ PWA Web 版を公開中。",
+        "en": "1v1 3D cube battle with one-finger color slides and multi-cube clashes, plus 2×2–6×6 camera scanning & offline solver. Free and ad-free on Google Play & Web PWA."
       },
-      "tags": ["Android", "PWA", "3D Game", "Free"],
+      "tags": ["Google Play", "Android", "PWA", "3D Game", "Free"],
       "links": [
-        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/cube/", "primary": true },
+        { "label": { "ja": "Google Play で入手", "en": "Google Play" }, "url": "https://play.google.com/store/apps/details?id=com.osg1.cubesolver", "primary": true },
+        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/cube/" },
         { "label": { "ja": "ブラウザで遊ぶ", "en": "Play on Web" }, "url": "/cube-mobile/" },
-        { "label": { "ja": "APK ダウンロード", "en": "Download APK" }, "url": "/cube-mobile/cube-mobile.apk" },
+        { "label": { "ja": "APK 直接DL", "en": "Direct APK" }, "url": "/cube-mobile/cube-mobile.apk" },
         { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/cube/privacy.html" }
       ]
     },
@@ -128,6 +129,15 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-27",
+      "project": "3Dキューブバトル＆攻略",
+      "status": "live",
+      "text": {
+        "ja": "Google Play ストア公開ページ（com.osg1.cubesolver）の直通リンクをポータルおよび紹介ページへ反映しました。",
+        "en": "Added the official Google Play Store link (com.osg1.cubesolver) to the portal and app overview page."
+      }
+    },
     {
       "date": "2026-12-27",
       "project": "OS-G1 Portal",
