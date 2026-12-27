@@ -6,6 +6,7 @@
       "id": "drive-size-pro",
       "group": "Drive Size Pro Suite",
       "icon": "📊",
+      "iconImage": "/drive-size-pro/icon128.png",
       "name": {
         "ja": "Drive Size Pro",
         "en": "Drive Size Pro"
@@ -21,15 +22,17 @@
       },
       "tags": ["Google Drive", "Chrome Web Store", "Zero Server"],
       "links": [
-        { "label": { "ja": "公式サイト", "en": "Official Site" }, "url": "/drive-size-pro/", "primary": true },
+        { "label": { "ja": "Chrome に追加", "en": "Chrome Web Store" }, "url": "https://chromewebstore.google.com/detail/drive-size-pro/hoicecmnedhbmppcciljddgcfgcpcboc", "primary": true },
+        { "label": { "ja": "公式サイト", "en": "Official Site" }, "url": "/drive-size-pro/" },
         { "label": { "ja": "GAS 導入", "en": "GAS Setup" }, "url": "/drive-size-pro/gas.html" },
-        { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/drive-size-pro/privacy.html" }
+        { "label": { "ja": "紹介動画", "en": "Video" }, "url": "https://youtu.be/W3n_hlJCgTE" }
       ]
     },
     {
       "id": "rubiks-cube",
       "group": "Apps",
       "icon": "🧩",
+      "iconImage": "/cube-mobile/icon-192.png",
       "name": {
         "ja": "3Dキューブバトル＆攻略",
         "en": "3D Cube Battle & Solver"
@@ -47,6 +50,7 @@
       "links": [
         { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/cube/", "primary": true },
         { "label": { "ja": "ブラウザで遊ぶ", "en": "Play on Web" }, "url": "/cube-mobile/" },
+        { "label": { "ja": "APK ダウンロード", "en": "Download APK" }, "url": "/cube-mobile/cube-mobile.apk" },
         { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/cube/privacy.html" }
       ]
     },
@@ -54,6 +58,7 @@
       "id": "drive-size-pro-desktop",
       "group": "Drive Size Pro Suite",
       "icon": "🖥️",
+      "iconImage": "/assets/icons/drive-size-pro-desktop.png",
       "name": {
         "ja": "Drive Size Pro Desktop",
         "en": "Drive Size Pro Desktop"
@@ -77,6 +82,7 @@
       "id": "drive-size-pro-mobile",
       "group": "Drive Size Pro Suite",
       "icon": "📱",
+      "iconImage": "/assets/icons/drive-size-pro-mobile.png",
       "name": {
         "ja": "Drive Size Pro Mobile",
         "en": "Drive Size Pro Mobile"
@@ -100,6 +106,7 @@
       "id": "ninja-viewer",
       "group": "Apps",
       "icon": "🥷",
+      "iconImage": "/assets/icons/ninja-viewer.png",
       "name": {
         "ja": "Ninja-Viewer",
         "en": "Ninja-Viewer"
@@ -126,8 +133,8 @@
       "project": "OS-G1 Portal",
       "status": "live",
       "text": {
-        "ja": "os-g1.com のトップページを OS-G1 総合ポータル＆進捗ボードへ刷新。公開中の「3Dキューブバトル＆攻略 v1.6.8」を含む主要5プロジェクトの最新状況へ整理しました。",
-        "en": "Launched the OS-G1 Portal & Progress Board at os-g1.com, highlighting the 5 core projects including 3D Cube Battle & Solver v1.6.8."
+        "ja": "各プロジェクトの本物のアプリアイコンとストア・動画・APK直通リンクをポータルに反映しました。",
+        "en": "Added official app icons and direct links (Chrome Web Store, YouTube guide, APK download) to the portal."
       }
     },
     {

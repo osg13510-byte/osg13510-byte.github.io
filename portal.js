@@ -133,10 +133,17 @@
             const st = STATUS_LABELS[p.status] || STATUS_LABELS.lab;
             const statusText = `${st.icon} ${st[currentLang]}`;
             const progress = Math.max(0, Math.min(100, Number(p.progress) || 0));
+            const iconHtml = p.iconImage
+                ? `<img src="${esc(p.iconImage)}" alt="${esc(pick(p.name))} icon" loading="lazy">`
+                : esc(p.icon || '📦');
+
             const linksHtml = (p.links && p.links.length > 0)
                 ? p.links.map((link) => {
                     const cls = link.primary ? 'card-link primary' : 'card-link';
-                    return `<a class="${cls}" href="${esc(link.url)}">${esc(pick(link.label))} →</a>`;
+                    const isExternal = /^https?:\/\//.test(link.url || '');
+                    const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    const arrow = isExternal ? ' ↗' : ' →';
+                    return `<a class="${cls}" href="${esc(link.url)}"${attrs}>${esc(pick(link.label))}${arrow}</a>`;
                 }).join('')
                 : `<span class="card-local-note">${esc(t.localOnly)}</span>`;
 
@@ -147,7 +154,7 @@
             return `
                 <article class="project-card">
                     <div class="card-top">
-                        <div class="card-icon" aria-hidden="true">${esc(p.icon || '📦')}</div>
+                        <div class="card-icon">${iconHtml}</div>
                         <span class="status-badge status-${esc(p.status)}">${esc(statusText)}</span>
                     </div>
                     <div>
