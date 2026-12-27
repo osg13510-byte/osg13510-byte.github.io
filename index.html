@@ -3,22 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drive Size Pro — Redirecting...</title>
-    <link rel="canonical" href="https://os-g1.com/drive-size-pro/">
-    <meta http-equiv="refresh" content="0; url=/drive-size-pro/">
-    <meta property="og:title" content="Drive Size Pro — Google Drive Folder Size Analyzer &amp; 0B Cleanup">
-    <meta property="og:description" content="See Google Drive folder sizes inline, scale to 4M+ files with zero external servers, and replace duplicates with 0-byte shortcuts backed by 1-click Undo.">
+    <title>OS-G1 — 公式ポータル &amp; プロジェクト進捗ボード</title>
+    <meta name="description" content="OS-G1 が開発・公開しているアプリ（Drive Size Pro 拡張機能 / Desktop / Mobile、Ninja-Viewer、ルービックキューブ攻略ツール等）の公式ポータルおよび進捗ボードです。">
+    <link rel="canonical" href="https://os-g1.com/">
+    <meta property="og:title" content="OS-G1 — Official Portal &amp; Project Progress">
+    <meta property="og:description" content="Drive Size Pro Suite (Chrome Extension, Windows, Android), Ninja-Viewer, Rubik's Cube Solver, and R&amp;D lab updates.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://os-g1.com/drive-size-pro/">
+    <meta property="og:url" content="https://os-g1.com/">
     <meta property="og:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://os-g1.com/drive-size-pro/ogp_banner.png">
-    <script>
-        // クエリパラメータ（UTM等）とハッシュを引き継いで即座に新URLへ転送
-        window.location.replace('/drive-size-pro/' + window.location.search + window.location.hash);
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/drive-size-pro/icon32.png" type="image/png">
+    <link rel="stylesheet" href="/portal.css">
 </head>
-<body style="background:#0a0f1e;color:#e2e8f0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
-    <p>Redirecting to <a href="/drive-size-pro/" style="color:#38bdf8;">https://os-g1.com/drive-size-pro/</a> ...</p>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark">OS</span>
+                <span>OS-G1</span>
+            </a>
+            <nav class="nav-links" aria-label="メインナビゲーション">
+                <a class="hide-mobile" href="#projects" data-i18n="navApps">プロジェクト</a>
+                <a class="hide-mobile" href="#updates" data-i18n="navUpdates">更新ログ</a>
+                <a href="/community.html" data-i18n="navBoard">掲示板</a>
+                <button id="lang-toggle" class="lang-btn" type="button" aria-label="言語切替">🌐 EN</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge" data-i18n="heroBadge">OS-G1 公式ポータル &amp; 進捗ボード</div>
+                <h1>
+                    <span data-i18n="heroTitleA">作って、動かして、</span><br>
+                    <span class="gradient-text" data-i18n="heroTitleB">進捗を見える化する。</span>
+                </h1>
+                <p class="hero-desc" data-i18n="heroDesc">
+                    Drive Size Pro シリーズ（拡張機能・Windows・Android）をはじめ、Ninja-Viewer やルービックキューブ攻略ツールなど、OS-G1 が制作しているアプリの公式ハブです。
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projects" data-i18n="ctaApps">プロジェクト一覧を見る</a>
+                    <a class="btn btn-ghost" href="/drive-size-pro/" data-i18n="ctaDsp">Drive Size Pro へ</a>
+                    <a class="btn btn-ghost" href="/community.html" data-i18n="ctaBoard">総合掲示板</a>
+                </div>
+
+                <div class="stats-grid" aria-label="プロジェクト集計">
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-total">-</div>
+                        <div class="stat-label" data-i18n="statTotal">登録プロジェクト</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-live">-</div>
+                        <div class="stat-label" data-i18n="statLive">公開中</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-active">-</div>
+                        <div class="stat-label" data-i18n="statActive">ベータ / 開発中</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-lab">-</div>
+                        <div class="stat-label" data-i18n="statLab">研究開発</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="secProjects">プロジェクト一覧 &amp; 進捗</h2>
+                        <p class="section-sub" data-i18n="secProjectsSub">data/projects.json から自動生成しています。アプリが増えてもここへ1件足すだけで反映されます。</p>
+                    </div>
+                    <div class="filter-bar" role="group" aria-label="ステータス絞り込み">
+                        <button class="filter-btn active" type="button" data-filter="all" data-i18n="filterAll">すべて</button>
+                        <button class="filter-btn" type="button" data-filter="live" data-i18n="filterLive">公開中</button>
+                        <button class="filter-btn" type="button" data-filter="active" data-i18n="filterActive">ベータ / 開発中</button>
+                        <button class="filter-btn" type="button" data-filter="lab" data-i18n="filterLab">研究開発</button>
+                    </div>
+                </div>
+
+                <div class="project-grid" id="project-grid">
+                    <!-- portal.js で描画 -->
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="updates">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title" data-i18n="secUpdates">最近の進捗ログ</h2>
+                        <p class="section-sub" data-i18n="secUpdatesSub">各プロジェクトの最新リリース・開発トピック</p>
+                    </div>
+                </div>
+
+                <div class="timeline" id="update-list">
+                    <!-- portal.js で描画 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© 2026 OS-G1 · Last updated: <span id="last-updated">2026-12-27</span></div>
+            <div class="footer-links">
+                <a href="/drive-size-pro/">Drive Size Pro</a>
+                <a href="/cube/">Cube Solver</a>
+                <a href="/ninja-viewer/privacy.html">Ninja-Viewer Privacy</a>
+                <a href="/community.html">Community</a>
+                <a href="mailto:os.g1.3510.02@gmail.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/portal.js"></script>
 </body>
 </html>

@@ -1,0 +1,221 @@
+{
+  "siteTitle": "OS-G1",
+  "lastUpdated": "2026-12-27",
+  "projects": [
+    {
+      "id": "drive-size-pro",
+      "group": "Drive Size Pro Suite",
+      "icon": "📊",
+      "name": {
+        "ja": "Drive Size Pro",
+        "en": "Drive Size Pro"
+      },
+      "platform": "Chrome Extension / GAS v29",
+      "version": "v5.2.1",
+      "status": "live",
+      "progress": 100,
+      "updatedAt": "2026-12-27",
+      "summary": {
+        "ja": "Google ドライブのフォルダ容量をインライン表示。400万件超を外部サーバーゼロで高速分析し、重複ファイルの0Bショートカット置換・30日Undoに対応。",
+        "en": "Inline folder sizes for Google Drive. Analyze 4M+ files with zero external servers, plus 0-byte shortcut deduplication with 30-day Undo."
+      },
+      "tags": ["Google Drive", "Chrome", "Zero Server"],
+      "links": [
+        { "label": { "ja": "公式サイト", "en": "Official Site" }, "url": "/drive-size-pro/", "primary": true },
+        { "label": { "ja": "GAS 導入", "en": "GAS Setup" }, "url": "/drive-size-pro/gas.html" },
+        { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/drive-size-pro/privacy.html" }
+      ]
+    },
+    {
+      "id": "drive-size-pro-desktop",
+      "group": "Drive Size Pro Suite",
+      "icon": "🖥️",
+      "name": {
+        "ja": "Drive Size Pro Desktop",
+        "en": "Drive Size Pro Desktop"
+      },
+      "platform": "Windows (Tauri v2 / Rust)",
+      "version": "v0.1.0 Beta",
+      "status": "beta",
+      "progress": 75,
+      "updatedAt": "2026-12-26",
+      "summary": {
+        "ja": "Google ドライブ専用の大画面3ペイン可視化・整理アプリ。2.3MBの軽量設計で、マルチアカウント横断・高速検索・モバイルQR自動起動連携を開発中。",
+        "en": "Lightweight 3-pane desktop visualizer for Google Drive built with Tauri v2 & Rust. Multi-account overview, fast search, and QR pairing with mobile."
+      },
+      "tags": ["Windows", "Tauri v2", "Rust"],
+      "links": [
+        { "label": { "ja": "ベータ版案内・DL", "en": "Beta Info & DL" }, "url": "/drive-size-pro/#desktop-beta", "primary": true },
+        { "label": { "ja": "掲示板で要望", "en": "Feedback" }, "url": "/community.html" }
+      ]
+    },
+    {
+      "id": "drive-size-pro-mobile",
+      "group": "Drive Size Pro Suite",
+      "icon": "📱",
+      "name": {
+        "ja": "Drive Size Pro Mobile",
+        "en": "Drive Size Pro Mobile"
+      },
+      "platform": "Android (Capacitor / TS)",
+      "version": "v0.9.0",
+      "status": "wip",
+      "progress": 85,
+      "updatedAt": "2026-12-26",
+      "summary": {
+        "ja": "親指スワイプで Google ドライブとスマホの容量を安全に整理する Android アプリ。QRコード1秒連携・フォルダ容量ランキング・30日Undoを搭載。",
+        "en": "Android cleaner for Google Drive & device storage using thumb-swipe gestures. 1-second QR pairing, folder rankings, and 30-day Undo."
+      },
+      "tags": ["Android", "Capacitor", "QR Sync"],
+      "links": [
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/drive-size-pro/mobile-privacy.html", "primary": true },
+        { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
+      ]
+    },
+    {
+      "id": "ninja-viewer",
+      "group": "Apps",
+      "icon": "🥷",
+      "name": {
+        "ja": "Ninja-Viewer",
+        "en": "Ninja-Viewer"
+      },
+      "platform": "Android (Kotlin / Compose)",
+      "version": "v0.3.57",
+      "status": "wip",
+      "progress": 80,
+      "updatedAt": "2026-12-26",
+      "summary": {
+        "ja": "「完全オフライン・通信権限ゼロ・脱人質」を掲げる暗号金庫・SAFファイル管理・統合メディアビューア。ビルド時の通信権限ゼロ検査を自動化。",
+        "en": "Fully offline encrypted vault, SAF file manager, and unified media viewer for Android with automated zero-network permission checks."
+      },
+      "tags": ["Android", "Offline", "Privacy"],
+      "links": [
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/ninja-viewer/privacy.html", "primary": true },
+        { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
+      ]
+    },
+    {
+      "id": "rubiks-cube",
+      "group": "Apps",
+      "icon": "🧩",
+      "name": {
+        "ja": "ルービックキューブ攻略ツール",
+        "en": "Rubik's Cube Solver"
+      },
+      "platform": "Web / PWA / Android",
+      "version": "v1.0",
+      "status": "live",
+      "progress": 100,
+      "updatedAt": "2026-12-14",
+      "summary": {
+        "ja": "3D表示・解法ナビゲートを備えたルービックキューブ攻略ツール。PC・スマホのブラウザ版（PWA）と Android 版を公開中。",
+        "en": "Interactive 3D Rubik's Cube solver and guide available as a web app (PWA) and Android package."
+      },
+      "tags": ["3D", "PWA", "Android"],
+      "links": [
+        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/cube/", "primary": true },
+        { "label": { "ja": "モバイル版", "en": "Mobile Web" }, "url": "/cube-mobile/" },
+        { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/cube/privacy.html" }
+      ]
+    },
+    {
+      "id": "sar-tracker",
+      "group": "R&D Lab",
+      "icon": "🛰️",
+      "name": {
+        "ja": "全民間SAR衛星コンステレーション 3Dトラッカー",
+        "en": "SAR Satellite 3D Tracker"
+      },
+      "platform": "Web 3D (Cesium / satellite.js)",
+      "version": "v1.0.0 (Local)",
+      "status": "lab",
+      "progress": 60,
+      "updatedAt": "2026-12-14",
+      "summary": {
+        "ja": "民間SAR衛星の軌道・コンステレーションを3D地球儀上でリアルタイム可視化するローカル試作プロジェクト。",
+        "en": "Local prototype visualizing commercial SAR satellite constellations in real time on a 3D globe."
+      },
+      "tags": ["3D Globe", "Cesium", "Prototype"],
+      "links": []
+    },
+    {
+      "id": "3d-coloring",
+      "group": "R&D Lab",
+      "icon": "🎨",
+      "name": {
+        "ja": "3Dモデリング（塗り絵）",
+        "en": "3D Modeling (Coloring)"
+      },
+      "platform": "AI / 3D (TripoSR / TRELLIS)",
+      "version": "Research",
+      "status": "lab",
+      "progress": 35,
+      "updatedAt": "2026-12-14",
+      "summary": {
+        "ja": "画像・塗り絵から3Dモデルを生成するワークフローを検証中の実験プロジェクト。",
+        "en": "Experimental pipeline exploring image-to-3D generation with open-source 3D models."
+      },
+      "tags": ["AI", "3D", "Experiment"],
+      "links": []
+    },
+    {
+      "id": "usd-brep",
+      "group": "R&D Lab",
+      "icon": "📐",
+      "name": {
+        "ja": "USD BRep",
+        "en": "USD BRep"
+      },
+      "platform": "CAD / 3D",
+      "version": "Research",
+      "status": "lab",
+      "progress": 20,
+      "updatedAt": "2026-12-14",
+      "summary": {
+        "ja": "USD と B-Rep（境界表現）CAD データの連携・検証に向けた調査プロジェクト。",
+        "en": "Early-stage research investigating USD and B-Rep CAD data interoperability."
+      },
+      "tags": ["CAD", "USD", "Research"],
+      "links": []
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-27",
+      "project": "OS-G1 Portal",
+      "status": "live",
+      "text": {
+        "ja": "os-g1.com のトップページを OS-G1 総合ポータル＆進捗ボードへ刷新しました（Drive Size Pro Mobile / Desktop を追加）。",
+        "en": "Launched the new OS-G1 Portal & Progress Board at os-g1.com, including Drive Size Pro Mobile and Desktop."
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "project": "Drive Size Pro",
+      "status": "live",
+      "text": {
+        "ja": "Chrome ウェブストアで v5.2.1 をライブ公開。全画面ガイド矢印ナビ・自動統合・GAS Engine v29 に対応。",
+        "en": "Released Drive Size Pro v5.2.1 on Chrome Web Store with guided setup navigation and GAS Engine v29."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "project": "Drive Size Pro Mobile / Desktop",
+      "status": "wip",
+      "text": {
+        "ja": "Mobile v0.9.0 のプライバシーポリシー公開と、Desktop v0.1.0 Beta との QR 自動起動連携・並列スキャン安定化を実装。",
+        "en": "Published Mobile v0.9.0 privacy policy and added QR auto-launch pairing & parallel scan stability with Desktop v0.1.0 Beta."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "project": "Ninja-Viewer",
+      "status": "wip",
+      "text": {
+        "ja": "v0.3.57 へ更新。通信権限ゼロ検査を継続しつつプライバシーポリシー（com.osg1.ninjaviewer）を公開。",
+        "en": "Updated to v0.3.57 and published the privacy policy for com.osg1.ninjaviewer."
+      }
+    }
+  ]
+}
