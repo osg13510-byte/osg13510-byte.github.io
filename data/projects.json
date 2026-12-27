@@ -12,7 +12,7 @@
         "en": "Drive Size Pro"
       },
       "platform": "Chrome Extension / GAS v29",
-      "version": "v5.2.1",
+      "version": "v5.2.2",
       "status": "live",
       "progress": 100,
       "updatedAt": "2026-12-27",
@@ -113,7 +113,7 @@
         "en": "Ninja-Viewer"
       },
       "platform": "Android (Kotlin / Compose)",
-      "version": "v0.3.57",
+      "version": "v0.3.59",
       "status": "wip",
       "progress": 85,
       "updatedAt": "2026-12-26",
@@ -152,8 +152,8 @@
       "project": "Drive Size Pro",
       "status": "live",
       "text": {
-        "ja": "Chrome ウェブストアで v5.2.1 をライブ公開。全画面ガイド矢印ナビ・自動統合・GAS Engine v29 に対応。",
-        "en": "Released Drive Size Pro v5.2.1 on Chrome Web Store with guided setup navigation and GAS Engine v29."
+        "ja": "Drive Size Pro を v5.2.2、Ninja-Viewer を v0.3.59 に更新し、「3Dキューブバトル＆攻略 v1.6.8」の Google Play ストア直通リンクを追加しました。",
+        "en": "Updated Drive Size Pro to v5.2.2 and Ninja-Viewer to v0.3.59, and added the Google Play link for 3D Cube Battle & Solver v1.6.8."
       }
     },
     {
