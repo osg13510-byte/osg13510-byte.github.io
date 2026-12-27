@@ -16,7 +16,7 @@
             heroBadge: 'OS-G1 公式ポータル & 進捗ボード',
             heroTitleA: '作って、動かして、',
             heroTitleB: '進捗を見える化する。',
-            heroDesc: 'Drive Size Pro シリーズ（拡張機能・Windows・Android）をはじめ、Ninja-Viewer やルービックキューブ攻略ツールなど、OS-G1 が制作しているアプリの公式ハブです。',
+            heroDesc: 'Drive Size Pro シリーズ（拡張機能・Windows・Android）をはじめ、全国公開中の「3Dキューブバトル＆攻略」や Ninja-Viewer など、OS-G1 が制作しているアプリの公式ハブです。',
             ctaApps: 'プロジェクト一覧を見る',
             ctaDsp: 'Drive Size Pro へ',
             ctaBoard: '総合掲示板',
