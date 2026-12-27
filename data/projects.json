@@ -118,66 +118,6 @@
         { "label": { "ja": "モバイル版", "en": "Mobile Web" }, "url": "/cube-mobile/" },
         { "label": { "ja": "プライバシー", "en": "Privacy" }, "url": "/cube/privacy.html" }
       ]
-    },
-    {
-      "id": "sar-tracker",
-      "group": "R&D Lab",
-      "icon": "🛰️",
-      "name": {
-        "ja": "全民間SAR衛星コンステレーション 3Dトラッカー",
-        "en": "SAR Satellite 3D Tracker"
-      },
-      "platform": "Web 3D (Cesium / satellite.js)",
-      "version": "v1.0.0 (Local)",
-      "status": "lab",
-      "progress": 60,
-      "updatedAt": "2026-12-14",
-      "summary": {
-        "ja": "民間SAR衛星の軌道・コンステレーションを3D地球儀上でリアルタイム可視化するローカル試作プロジェクト。",
-        "en": "Local prototype visualizing commercial SAR satellite constellations in real time on a 3D globe."
-      },
-      "tags": ["3D Globe", "Cesium", "Prototype"],
-      "links": []
-    },
-    {
-      "id": "3d-coloring",
-      "group": "R&D Lab",
-      "icon": "🎨",
-      "name": {
-        "ja": "3Dモデリング（塗り絵）",
-        "en": "3D Modeling (Coloring)"
-      },
-      "platform": "AI / 3D (TripoSR / TRELLIS)",
-      "version": "Research",
-      "status": "lab",
-      "progress": 35,
-      "updatedAt": "2026-12-14",
-      "summary": {
-        "ja": "画像・塗り絵から3Dモデルを生成するワークフローを検証中の実験プロジェクト。",
-        "en": "Experimental pipeline exploring image-to-3D generation with open-source 3D models."
-      },
-      "tags": ["AI", "3D", "Experiment"],
-      "links": []
-    },
-    {
-      "id": "usd-brep",
-      "group": "R&D Lab",
-      "icon": "📐",
-      "name": {
-        "ja": "USD BRep",
-        "en": "USD BRep"
-      },
-      "platform": "CAD / 3D",
-      "version": "Research",
-      "status": "lab",
-      "progress": 20,
-      "updatedAt": "2026-12-14",
-      "summary": {
-        "ja": "USD と B-Rep（境界表現）CAD データの連携・検証に向けた調査プロジェクト。",
-        "en": "Early-stage research investigating USD and B-Rep CAD data interoperability."
-      },
-      "tags": ["CAD", "USD", "Research"],
-      "links": []
     }
   ],
   "updates": [

@@ -44,7 +44,7 @@
             heroBadge: 'OS-G1 Official Portal & Progress Board',
             heroTitleA: 'Build, ship, and',
             heroTitleB: 'track every milestone.',
-            heroDesc: 'The central hub for OS-G1 apps including the Drive Size Pro Suite (Chrome Extension, Windows, Android), Ninja-Viewer, Rubik\'s Cube Solver, and R&D prototypes.',
+            heroDesc: 'The central hub for OS-G1 apps including the Drive Size Pro Suite (Chrome Extension, Windows, Android), Ninja-Viewer, and Rubik\'s Cube Solver.',
             ctaApps: 'Browse Projects',
             ctaDsp: 'Go to Drive Size Pro',
             ctaBoard: 'Community Board',
@@ -107,12 +107,12 @@
         const projects = portalData.projects || [];
         const liveCount = projects.filter((p) => p.status === 'live').length;
         const activeCount = projects.filter((p) => p.status === 'beta' || p.status === 'wip').length;
-        const labCount = projects.filter((p) => p.status === 'lab').length;
 
         document.getElementById('stat-total').textContent = projects.length;
         document.getElementById('stat-live').textContent = liveCount;
         document.getElementById('stat-active').textContent = activeCount;
-        document.getElementById('stat-lab').textContent = labCount;
+        const labEl = document.getElementById('stat-lab');
+        if (labEl) labEl.textContent = projects.filter((p) => p.status === 'lab').length;
     }
 
     function matchesFilter(project) {
