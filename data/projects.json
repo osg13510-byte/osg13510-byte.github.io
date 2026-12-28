@@ -1,6 +1,6 @@
 {
   "siteTitle": "OS-G1",
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "projects": [
     {
       "id": "drive-size-pro",
@@ -15,7 +15,7 @@
       "version": "v5.2.2",
       "status": "live",
       "progress": 100,
-      "updatedAt": "2026-12-27",
+      "updatedAt": "2026-12-28",
       "summary": {
         "ja": "Google ドライブのフォルダ容量をインライン表示。400万件超を外部サーバーゼロで高速分析し、重複ファイルの0Bショートカット置換・30日Undo・全画面ガイドナビに対応（Chrome ウェブストア公開中）。",
         "en": "Inline folder sizes for Google Drive. Analyze 4M+ files with zero external servers, 0-byte shortcut deduplication with 30-day Undo, and guided setup navigation (Live on Chrome Web Store)."
@@ -129,6 +129,15 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-28",
+      "project": "Drive Size Pro",
+      "status": "live",
+      "text": {
+        "ja": "v5.2.2 を Chrome ウェブストアで公開（GAS API v29）。Google ドライブを開いた直後に、まれに一覧のフォルダサイズ列が「—」のまま表示されない現象を修正（ページを再読み込みしなくても確実に即時表示されるよう改善）。",
+        "en": "Released v5.2.2 on Chrome Web Store (GAS API v29). Fixed an issue where folder sizes in the Google Drive file list occasionally remained \"—\" until page reload; cached folder sizes now render reliably on initial load."
+      }
+    },
     {
       "date": "2026-12-27",
       "project": "3Dキューブバトル＆攻略",
