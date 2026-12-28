@@ -90,18 +90,18 @@
       },
       "platform": "Android (Capacitor / TS)",
       "version": "v0.9.0",
-      "status": "wip",
+      "status": "beta",
       "progress": 90,
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-28",
       "summary": {
-        "ja": "親指スワイプで Google ドライブとスマホの容量を安全に整理する Android アプリ。QRコード1秒連携・ホバープレビュー・30日Undoを搭載し、ストア公開準備中（素材・規約整備済）。",
-        "en": "Android cleaner for Google Drive & device storage using thumb-swipe gestures. 1-second QR pairing, hover preview, and 30-day Undo. Store assets & privacy policy ready."
+        "ja": "親指スワイプで Google ドライブとスマホの容量を安全に整理する Android アプリ。ホームページ上で先行公開中（APK 直接ダウンロード対応・QRコード1秒連携・30日Undo）。",
+        "en": "Android cleaner for Google Drive & device storage using thumb-swipe gestures. Early-access APK available now on os-g1.com with 1-second QR pairing and 30-day Undo."
       },
-      "tags": ["Android", "Google Play 準備中", "QR Sync"],
+      "tags": ["Android", "先行公開中", "APK", "QR Sync"],
       "links": [
-        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/drive-size-pro/mobile.html", "primary": true },
-        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/drive-size-pro/mobile-privacy.html" },
-        { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
+        { "label": { "ja": "アプリ紹介・DL", "en": "Overview & DL" }, "url": "/drive-size-pro/mobile.html", "primary": true },
+        { "label": { "ja": "APK 直接DL", "en": "Direct APK" }, "url": "/drive-size-pro/downloads/DriveSizePro-Mobile-0.9.0-EarlyAccess.apk" },
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/drive-size-pro/mobile-privacy.html" }
       ]
     },
     {
@@ -114,23 +114,32 @@
         "en": "Ninja-Viewer"
       },
       "platform": "Android (Kotlin / Compose)",
-      "version": "v0.3.59",
-      "status": "wip",
-      "progress": 85,
-      "updatedAt": "2026-12-26",
+      "version": "v0.3.57",
+      "status": "beta",
+      "progress": 88,
+      "updatedAt": "2026-12-28",
       "summary": {
-        "ja": "「完全オフライン・通信権限ゼロ・脱人質」を掲げる暗号金庫・SAFファイル管理・統合メディアビューア。ビルド時の通信権限ゼロ検査を自動化し、日英ストア素材・規約を整備済。",
-        "en": "Fully offline encrypted vault, SAF file manager, and unified media viewer with automated zero-network permission checks. Store assets & privacy policy ready."
+        "ja": "「完全オフライン・通信権限ゼロ・脱人質」を掲げる暗号金庫・SAFファイル管理・統合メディアビューア。通信権限ゼロ検査通過済みの署名 APK をホームページで先行公開中。",
+        "en": "Fully offline encrypted vault, SAF file manager, and unified media viewer with automated zero-network permission checks. Early-access signed APK available now."
       },
-      "tags": ["Android", "Google Play 準備中", "Offline"],
+      "tags": ["Android", "先行公開中", "APK", "Offline"],
       "links": [
-        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/ninja-viewer/", "primary": true },
-        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/ninja-viewer/privacy.html" },
-        { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
+        { "label": { "ja": "アプリ紹介・DL", "en": "Overview & DL" }, "url": "/ninja-viewer/", "primary": true },
+        { "label": { "ja": "APK 直接DL", "en": "Direct APK" }, "url": "/ninja-viewer/downloads/Ninja-Viewer-0.3.57-EarlyAccess.apk" },
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/ninja-viewer/privacy.html" }
       ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-28",
+      "project": "Drive Size Pro Mobile / Ninja-Viewer",
+      "status": "beta",
+      "text": {
+        "ja": "両 Android アプリをホームページ（os-g1.com）上で先行公開しました。各紹介ページおよびポータルから APK を直接ダウンロードできます。",
+        "en": "Launched early-access APK downloads for Drive Size Pro Mobile (v0.9.0) and Ninja-Viewer (v0.3.57) directly on os-g1.com."
+      }
+    },
     {
       "date": "2026-12-28",
       "project": "OS-G1 Portal / Desktop / Mobile / Ninja-Viewer",
