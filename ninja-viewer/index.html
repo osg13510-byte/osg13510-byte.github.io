@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja-Viewer — 完全オフライン・通信権限ゼロの暗号金庫＆統合ビューア</title>
+    <meta name="description" content="Ninja-Viewer（Android）は、完全オフライン・通信権限ゼロをビルド時に機械証明するプライベート暗号金庫・SAFファイルマネージャー・統合メディアビューアです。">
+    <link rel="canonical" href="https://os-g1.com/ninja-viewer/">
+    <meta property="og:title" content="Ninja-Viewer — Offline Encrypted Vault & Unified Media Viewer">
+    <meta property="og:description" content="Zero-network-permission encrypted vault, SAF file manager, and unified viewer for video, archives, and PDFs on Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://os-g1.com/ninja-viewer/">
+    <meta property="og:image" content="https://os-g1.com/assets/icons/ninja-viewer.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/icons/ninja-viewer.png" type="image/png">
+    <link rel="stylesheet" href="/portal.css">
+    <style>
+        .app-hero {
+            padding: 68px 0 40px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 28px;
+            align-items: center;
+        }
+        .app-hero-icon {
+            width: 112px;
+            height: 112px;
+            border-radius: 26px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 720px) {
+            .app-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .app-hero-icon {
+                margin: 0 auto;
+                order: -1;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark">OS</span>
+                <span>OS-G1</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/">ポータル</a>
+                <a href="/ninja-viewer/privacy.html">プライバシー</a>
+                <a href="/community.html">掲示板</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="app-hero">
+            <div>
+                <div class="hero-badge">🟡 Android アプリ · v0.3.59（Google Play 公開準備中）</div>
+                <h1 style="font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.2; margin-bottom: 14px;">
+                    <span class="gradient-text">Ninja-Viewer</span>
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 1rem; max-width: 660px; margin-bottom: 24px;">
+                    <strong>「完全オフライン・通信権限ゼロ・脱人質」</strong>を設計原則とする、Android 向けプライベート暗号金庫・SAF ファイルマネージャー・統合メディアビューアです。
+                </p>
+                <div class="hero-actions" style="justify-content: flex-start; margin-bottom: 0;">
+                    <a class="btn btn-primary" href="/ninja-viewer/privacy.html">プライバシーポリシー</a>
+                    <a class="btn btn-ghost" href="/community.html">掲示板・要望</a>
+                    <a class="btn btn-ghost" href="/">OS-G1 ポータルへ</a>
+                </div>
+            </div>
+            <img class="app-hero-icon" src="/assets/icons/ninja-viewer.png" alt="Ninja-Viewer icon">
+        </section>
+
+        <section class="section">
+            <h2 class="section-title" style="margin-bottom: 18px;">主な特徴</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>🔒 通信権限ゼロを自動検査</h3>
+                    <p><code>INTERNET</code> 等の通信権限や過剰なストレージ権限が混入するとビルド自体を失敗させる検査（<code>VerifyPrivacyManifestTask</code>）を搭載。完全に端末内で完結します。</p>
+                </article>
+                <article class="feature-card">
+                    <h3>🗝️ 暗号金庫 &amp; 脱人質設計</h3>
+                    <p><code>Argon2id</code> + <code>Google Tink</code> で安全に暗号化保存しつつ、12単語リカバリー・一括平文書き出し・PC 単体復号ツールでデータを人質にしません。</p>
+                </article>
+                <article class="feature-card">
+                    <h3>🎬 統合メディアビューア</h3>
+                    <p>動画（A-Bリピート・ジェスチャー・ピン留め）、無解凍 ZIP/CBZ/7Z/RAR/PDF、差分CGズーム固定比較、長押しホバープレビューを片手操作で快適に扱えます。</p>
+                </article>
+                <article class="feature-card">
+                    <h3>🛡️ OS 境界のプライバシー防衛</h3>
+                    <p>画面キャプチャ遮断、<code>onPause</code> 純黒カーテン、4桁 PIN＋生体認証、デコイ PIN、イヤホン切断時の即時停止＆ミュートを標準搭載しています。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="feature-card">
+                <h2 class="section-title" style="font-size: 1.2rem; margin-bottom: 10px;">現在のステータス（2026-12-28）</h2>
+                <p>
+                    <strong>バージョン：</strong>v0.3.59（<code>com.osg1.ninjaviewer</code> / <code>minSdk 29</code>・<code>targetSdk 36</code>）<br>
+                    <strong>状況：</strong>Google Play 公開準備中（日英ストア素材・スクリーンショット・プライバシーポリシー整備済）。<br>
+                    公開開始やテスト募集の案内は <a href="/community.html">OS-G1 総合掲示板</a> でお知らせします。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© 2026 OS-G1</div>
+            <div class="footer-links">
+                <a href="/">OS-G1 ポータル</a>
+                <a href="/ninja-viewer/privacy.html">Privacy Policy</a>
+                <a href="/community.html">Community</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

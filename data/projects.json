@@ -67,8 +67,8 @@
       "platform": "Windows (Tauri v2 / Rust)",
       "version": "v0.1.0 Beta",
       "status": "beta",
-      "progress": 75,
-      "updatedAt": "2026-12-26",
+      "progress": 80,
+      "updatedAt": "2026-12-28",
       "summary": {
         "ja": "Google ドライブ専用の大画面3ペイン可視化・整理アプリ（ベータ配布中）。2.3MBの超軽量設計で、マルチアカウント横断・並列スキャン・モバイルQR自動起動連携に対応。",
         "en": "Lightweight 2.3 MB 3-pane desktop visualizer for Google Drive built with Tauri v2 & Rust (Beta available). Multi-account overview, parallel scan, and QR pairing with mobile."
@@ -99,7 +99,8 @@
       },
       "tags": ["Android", "Google Play 準備中", "QR Sync"],
       "links": [
-        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/drive-size-pro/mobile-privacy.html", "primary": true },
+        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/drive-size-pro/mobile.html", "primary": true },
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/drive-size-pro/mobile-privacy.html" },
         { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
       ]
     },
@@ -123,12 +124,22 @@
       },
       "tags": ["Android", "Google Play 準備中", "Offline"],
       "links": [
-        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/ninja-viewer/privacy.html", "primary": true },
+        { "label": { "ja": "アプリ紹介", "en": "Overview" }, "url": "/ninja-viewer/", "primary": true },
+        { "label": { "ja": "プライバシー", "en": "Privacy Policy" }, "url": "/ninja-viewer/privacy.html" },
         { "label": { "ja": "掲示板で進捗", "en": "Community" }, "url": "/community.html" }
       ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-28",
+      "project": "OS-G1 Portal / Desktop / Mobile / Ninja-Viewer",
+      "status": "live",
+      "text": {
+        "ja": "Drive Size Pro Desktop の最新インストーラー（2.31 MB・QR自動起動連携・並列スキャン安定化反映）を再ビルド差し替え。Drive Size Pro Mobile と Ninja-Viewer の専用紹介ページも新設し、Drive Size Pro LP を v5.2.2 へ統一しました。",
+        "en": "Rebuilt and updated the Drive Size Pro Desktop beta installer (2.31 MB), launched dedicated overview pages for Drive Size Pro Mobile and Ninja-Viewer, and synced the Drive Size Pro LP to v5.2.2."
+      }
+    },
     {
       "date": "2026-12-28",
       "project": "Drive Size Pro",

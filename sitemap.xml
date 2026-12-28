@@ -14,6 +14,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://os-g1.com/drive-size-pro/mobile.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://os-g1.com/drive-size-pro/mobile-privacy.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -23,6 +29,12 @@
     <loc>https://os-g1.com/cube/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://os-g1.com/ninja-viewer/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
