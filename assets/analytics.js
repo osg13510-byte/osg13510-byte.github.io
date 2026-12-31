@@ -13,14 +13,14 @@
     'use strict';
 
     const ANALYTICS_CONFIG = {
-        CLOUDFLARE_BEACON_TOKEN: '', // 例: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+        CLOUDFLARE_BEACON_TOKEN: '60f17bb7105644fa8e572ce634225afb',
         GA4_MEASUREMENT_ID: ''       // 例: 'G-XXXXXXXXXX'
     };
 
     // 1. Cloudflare Web Analytics
     if (ANALYTICS_CONFIG.CLOUDFLARE_BEACON_TOKEN) {
         const cfScript = document.createElement('script');
-        cfScript.defer = true;
+        cfScript.type = 'module';
         cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
         cfScript.setAttribute(
             'data-cf-beacon',
